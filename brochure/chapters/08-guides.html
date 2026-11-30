@@ -16,6 +16,8 @@
   .ch-guide .g-read span.u { color: var(--blue); font-weight: 600; }
   .ch-guide .g-q { list-style: none; display: flex; flex-direction: column; gap: 1.6mm; font-size: 9.5pt; }
   .ch-guide .g-q b { color: var(--blue); font-family: var(--font-heading); margin-right: 1.5mm; }
+  .ch-guide .g-q li > span { display: grid; grid-template-columns: 6mm 1fr; }
+  .ch-guide .g-roi { grid-template-columns: 0.8fr 1.45fr 0.85fr; }
 </style>
 </head>
 <body>
@@ -45,7 +47,7 @@
 <!-- ============ CHAPTER INTRO ============ -->
 <section class="page page--grid ch-guide" data-chapter="Solar Guide">
   <p class="eyebrow">14 guides · Solar Basics · Subsidy &amp; Policy · Savings &amp; ROI · Local Guides</p>
-  <h1>Know the numbers <span class="hl">before you sign</span> a solar quote</h1>
+  <h1>Know the numbers <span class="hl">before you sign</span><br>a solar quote</h1>
   <p class="lead">Each guide on the following pages gives you the essentials of one blog post: what it covers, its most useful table or worked example, and the one takeaway to act on. The full articles, with FAQs and updates, live at ray2voltsolar.com/blog.</p>
   <div class="stack">
     <span class="kicker">Three planning numbers the guides keep coming back to</span>
@@ -89,7 +91,7 @@
       <ul class="g-q">
         <li><span><b>14</b>Going Solar in Tirupati and Srikalahasti</span></li>
       </ul>
-      <p>Monthly generation, APSPDCL steps and dust, wind and monsoon checks for roofs around our Srikalahasti HQ.</p>
+      <p>Monthly generation, APSPDCL steps, and dust, wind and monsoon checks for roofs near our Srikalahasti&nbsp;HQ.</p>
     </div>
   </div>
   <div class="note push"><strong>Before you rely on a figure:</strong> subsidy amounts, tariffs and savings in these guides are indicative, and scheme, DISCOM and net-metering rules can change. Confirm eligibility and current terms for your own connection through a site audit and the official portal. Ray2Volt does not give tax or investment advice.</div>
@@ -116,7 +118,7 @@
         <li>The five parts, from panels and frame to inverter, switchgear and meter</li>
         <li>How daylight on silicon becomes AC power at your distribution board</li>
         <li>How net metering records imports and surplus exports separately</li>
-        <li>How much shade-free roof each kW needs, and what a 3 kW plant makes</li>
+        <li>How much shade-free roof each kW needs, and what a 3&nbsp;kW plant makes</li>
       </ul>
     </div>
   </div>
@@ -174,9 +176,10 @@
       <tr><td><strong>PM Surya Ghar (homes)</strong></td><td>Up to ₹78,000 for an eligible 3 kW+ plant</td><td>No central home assistance</td><td>Eligible solar part; battery cost excluded</td></tr>
       <tr><td><strong>Relative starting cost</strong></td><td>Usually lowest</td><td>Medium to high with storage</td><td>Usually highest</td></tr>
       <tr><td><strong>Payback planning</strong></td><td>Homes: typically 4 to 5 years after subsidy</td><td>Calculate for the site and diesel displaced</td><td>Calculate storage and backup value</td></tr>
-          </tbody>
+      <tr><td><strong>Typical location</strong></td><td>Connected homes with under 1 to 2 hours of cuts a month</td><td>Farms or lodges beyond a supply line</td><td>Homes or businesses that need outage backup</td></tr>
+    </tbody>
   </table>
-  <div class="note"><strong>Takeaway:</strong> for a home with reliable grid power, start by comparing an on-grid estimate with your bill and roof survey before pricing storage. On-grid suits homes with under 1 to 2 hours of cuts a month; if you add a battery, ask for its usable kWh and a realistic run-time.</div>
+  <div class="note"><strong>Takeaway:</strong> with reliable grid power, compare an on-grid estimate with your bill and roof survey before pricing storage. For a battery, ask for its usable kWh and a realistic run-time.</div>
   <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/on-grid-vs-off-grid-vs-hybrid-solar.html</span></div>
 </section>
 
@@ -250,17 +253,26 @@
     </div>
   </div>
   <table class="tbl tbl--compact">
-    <thead><tr><th>Season and interval</th><th>Work to plan</th><th>What to inspect</th><th>What to avoid</th></tr></thead>
+    <thead><tr><th style="width:38mm">Season and interval</th><th>Work to plan</th><th>What to inspect</th><th>What to avoid</th></tr></thead>
     <tbody>
-      <tr><td><strong>Dry summer</strong> (Feb–May)<br>Every 12 to 15 days</td><td>Wash early with soft water; lift off pollen and droppings</td><td>Compare daily units in the log; keep air reaching the inverter</td><td>The 10 AM–5 PM heat; dry abrasive cloths on dusty glass</td></tr>
-      <tr><td><strong>Monsoon</strong> (Jun–Sep)<br>Monthly or as needed</td><td>Keep water draining; clear mud from the lower frame</td><td>Wet conduit clamps; earthing check after severe storms</td><td>Counting on drizzle to clean; it may leave a mud line</td></tr>
-      <tr><td><strong>After monsoon</strong> (Oct–Nov)<br>Every two weeks</td><td>Remove algae and grime; trim branches shading the roof</td><td>Structure bolts and module clamps after strong wind</td><td>Leaving new tree shade as the winter sun sits lower</td></tr>
-      <tr><td><strong>Winter &amp; smog</strong> (Dec–Jan)<br>Every 15 to 20 days</td><td>Rinse off soot, road film and dust held by dew</td><td>DC string voltage (Voc) on a clear, cool morning</td><td>Jets above 30 bar near junction boxes and joints</td></tr>
+      <tr><td><strong>Dry summer</strong> <span class="nowrap">(Feb–May)</span><br>Every 12 to 15 days</td><td>Wash early with soft water; lift off pollen and droppings</td><td>Compare daily units in the log; keep air reaching the inverter</td><td>The 10 AM–5 PM heat; dry abrasive cloths on dusty glass</td></tr>
+      <tr><td><strong>Monsoon</strong> <span class="nowrap">(Jun–Sep)</span><br>Monthly or as needed</td><td>Keep water draining; clear mud from the lower frame</td><td>Wet conduit clamps; earthing check after severe storms</td><td>Counting on drizzle to clean; it may leave a mud line</td></tr>
+      <tr><td><strong>After monsoon</strong> <span class="nowrap">(Oct–Nov)</span><br>Every two weeks</td><td>Remove algae and grime; trim branches shading the roof</td><td>Structure bolts and module clamps after strong wind</td><td>Leaving new tree shade as the winter sun sits lower</td></tr>
+      <tr><td><strong>Winter &amp; smog</strong> <span class="nowrap">(Dec–Jan)</span><br>Every 15 to 20 days</td><td>Rinse off soot, road film and dust held by dew</td><td>DC string voltage (Voc) on a clear, cool morning</td><td>Jets above 30 bar near junction boxes and joints</td></tr>
     </tbody>
   </table>
+  <div class="stack">
+    <span class="kicker">Four washing rules</span>
+    <ol class="steps steps--row">
+      <li><h4>Wash cool panels</h4><p>Early morning or after 5:30 PM, never on hot glass.</p></li>
+      <li><h4>Keep minerals off</h4><p>Low-TDS water; squeegee off drops before they dry.</p></li>
+      <li><h4>Soft brush only</h4><p>No detergent, acid, scourers or metal scrapers.</p></li>
+      <li><h4>Stay off modules</h4><p>One footstep can crack the cells under the glass.</p></li>
+    </ol>
+  </div>
   <div class="grid-2">
-    <div class="note note--red"><strong>Roof safety:</strong> strings can run at 300 V to 800 V DC. Stay off a wet or sloping roof, never stand on modules, and don't open a junction box or touch a damaged cable; call a qualified solar technician.</div>
-    <div class="note note--green"><strong>Takeaway:</strong> compare clear-day inverter readings before and after a wash to set your interval; an illustrative two dusty months can cost 12% to 22%. Keep the maintenance record: it supports any warranty claim.</div>
+    <div class="note note--red"><strong>Roof safety:</strong> strings can run at 300 V to 800 V DC. Stay off a wet or sloping roof, and leave junction boxes and damaged cables to a qualified solar technician.</div>
+    <div class="note note--green"><strong>Takeaway:</strong> two dusty months can cost an illustrative 12–22%. Set your interval from readings before and after a wash; keep the record for warranty claims.</div>
   </div>
   <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-panel-maintenance-guide.html</span></div>
 </section>
@@ -362,7 +374,7 @@
   <div class="section-head">
     <span class="kicker">Guide 06 · continued</span>
     <h2>The <span class="hl">12 questions</span> to ask before you sign</h2>
-    <p>Two rooftop quotes can show the same capacity yet specify very different equipment and service. Pause if an installer can't answer any of these.</p>
+    <p>Pause before signing if an installer can't answer any of these questions.</p>
   </div>
   <div class="grid-2">
     <div class="card card--accent">
@@ -386,7 +398,7 @@
       <div class="row"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Warranties and local service</h3></div>
       <ul class="g-q">
         <li><span><b>8</b>Who will handle a warranty claim at your site?</span></li>
-        <li><span><b>9</b>What response time is written into the service terms?</span></li>
+        <li><span><b>9</b>What response time will be written into the service terms?</span></li>
         <li><span><b>10</b>Will you be able to see daily generation?</span></li>
       </ul>
     </div>
@@ -465,7 +477,8 @@
       <p>Indicative planning value per unit for any unadjusted balance at the end of the banking year, under the applicable APERC order.</p>
     </div>
   </div>
-  <div class="note note--blue"><strong>Power used on site comes first:</strong> solar electricity consumed by your appliances before it reaches the meter cuts your grid imports directly. The meter records only the surplus that leaves your premises. APSPDCL serves the Tirupati, Chittoor, Nellore, Kadapa and Anantapur areas; APEPDCL serves other parts of the state.</div>
+  <div class="note note--blue"><strong>Power used on site comes first:</strong> it cuts grid imports directly; the meter records only the surplus that leaves your premises. APSPDCL serves the Tirupati, Chittoor, Nellore, Kadapa and Anantapur areas; APEPDCL the rest of the state.</div>
+  <div class="note note--red"><strong>Safety checks before the meter is fitted:</strong> anti-islanding tested to the cited 2-second limit (IEEE 1547, IEC 62116), measured earthing and lightning protection, and a lockable AC disconnect near the meter.</div>
   <div class="note push"><strong>Takeaway:</strong> your billed energy depends on net units and the tariff, but fixed charges can remain even when exports cover imports. Size for your own use: a unit you consume is worth far more than a banked unit settled at year end.</div>
 </section>
 
@@ -665,9 +678,9 @@
   <div class="grid-2">
     <div class="card card--panel">
       <h4>Ray2Volt's position</h4>
-      <p>We quote verified DCR panels for new residential and C&amp;I projects unless an exemption is confirmed, with 12-year product and 30-year performance cover on panels.</p>
+      <p>We quote verified DCR panels for new residential and C&amp;I projects unless an exemption is confirmed. Quoted cover: 12-year product and 30-year performance on panels, 8 to 10 years on the inverter by model, and 5 years of free service on workmanship and balance of system.</p>
     </div>
-    <div class="note"><strong>Takeaway:</strong> judge quality separately from origin, and check delivered module and cell serials against the DCR documents. A promise that “the subsidy will be arranged” can't replace them.</div>
+    <div class="note"><strong>Takeaway:</strong> at 3&nbsp;kW the DCR premium is about <span class="nowrap">₹27,000–36,000</span>, against a grant of up to ₹78,000. Judge quality separately from origin, and check delivered module and cell serials against the DCR documents. A promise that “the subsidy will be arranged” can't replace them.</div>
   </div>
   <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/dcr-vs-non-dcr-almm.html</span></div>
 </section>
@@ -708,7 +721,7 @@
   <table class="tbl tbl--compact">
     <thead><tr><th>Borrowing route</th><th>Rate to check</th><th>Illustrative limit</th><th>Security</th><th>Tenure</th></tr></thead>
     <tbody>
-      <tr><td><strong>PM Surya Ghar loan</strong>, nationalised bank</td><td>Repo + 0.5%; 5.75% on 28 July 2026</td><td>Home systems up to 3 kW</td><td>No separate collateral</td><td>10 years</td></tr>
+      <tr><td><strong>PM Surya Ghar loan</strong>, nationalised bank</td><td>Repo + 0.5%; 5.75% on 28 July 2026</td><td>Home systems up to 3&nbsp;kW</td><td>No separate collateral</td><td>10 years</td></tr>
       <tr><td><strong>Private bank or NBFC</strong> solar loan</td><td>Bank-specific</td><td>Up to ₹10 lakhs</td><td>Often none for a home</td><td>3 to 5 years</td></tr>
       <tr><td><strong>Home loan top-up</strong></td><td>Bank-specific</td><td>Depends on home equity</td><td>Existing mortgage</td><td>Up to 15 years</td></tr>
       <tr><td><strong>MSME or SIDBI</strong> green energy finance</td><td>Lender-specific</td><td>₹10 lakhs to ₹5 crores</td><td>Equipment, possible business security</td><td>5 to 10 years</td></tr>
@@ -789,9 +802,9 @@
   </div>
   <div class="stack">
     <span class="kicker">Worked example: a 3 kW plant for a Tirupati district home using 350–450 units a month</span>
-    <div class="stat-strip stat-strip--3">
+    <div class="stat-strip stat-strip--3 g-roi">
       <div class="stat"><span class="num">4,350</span><span class="label">units a year (example range 4,200–4,500)</span></div>
-      <div class="stat"><span class="num">₹32,600–35,000</span><span class="label">annual savings at an illustrative ₹7.50 a unit</span></div>
+      <div class="stat"><span class="num nowrap">₹32,600–35,000</span><span class="label">annual savings at an illustrative ₹7.50 a unit</span></div>
       <div class="stat"><span class="num">4–5 yrs</span><span class="label">typical payback after the ₹78,000 subsidy</span></div>
     </div>
   </div>
@@ -887,7 +900,7 @@
         <li><h4>Obtain feasibility</h4><p>APSPDCL checks transformer capacity against the cited APERC 80% limit; allow 3 to 5 days.</p></li>
         <li><h4>Install and report</h4><p>Certified DCR modules are fitted and the Work Completion Report filed with test results.</p></li>
         <li><h4>Test the meter and sign</h4><p>MRT lab calibration, then the cited 25-year Interconnection Agreement.</p></li>
-        <li><h4>Complete commissioning</h4><p>Officers review safety, install the approved meter and energise the connection.</p></li>
+        <li><h4>Complete commissioning</h4><p>Officers review safety, fit the approved meter and energise; the full cycle takes an indicative 3 to 4 weeks.</p></li>
       </ol>
     </div>
     <div class="stack">

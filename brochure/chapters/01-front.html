@@ -9,11 +9,11 @@
 <link rel="stylesheet" href="../book.css">
 <style>
 /* Front matter helpers (cover only) */
-.ch-front .cover__photo::after { background: linear-gradient(180deg, rgba(10,15,29,0.6) 0%, rgba(10,15,29,0) 20%, rgba(10,15,29,0) 40%, rgba(10,15,29,0.72) 70%, rgba(10,15,29,1) 100%); }
+.ch-front .cover__photo::after { background: linear-gradient(180deg, rgba(10,15,29,0.82) 0%, rgba(10,15,29,0.4) 12%, rgba(10,15,29,0) 26%, rgba(10,15,29,0) 46%, rgba(10,15,29,0.72) 74%, rgba(10,15,29,1) 100%); }
 .ch-front .cover__top { position: absolute; top: 12mm; left: var(--pad-x); right: var(--pad-x); z-index: 3; display: flex; align-items: center; justify-content: space-between; }
-.ch-front .logo-chip { display: inline-flex; align-items: center; background: var(--bg); border-radius: 999px; padding: 3.2mm 6mm; box-shadow: var(--float-shadow); }
-.ch-front .logo-chip img { height: 6.5mm; width: auto; display: block; }
-.ch-front .cover__body { position: relative; z-index: 2; margin-top: -70mm; padding: 0 var(--pad-x) 13mm; display: flex; flex-direction: column; gap: 5mm; flex: 1; }
+.ch-front .logo-chip { display: inline-flex; align-items: center; background: var(--bg); border-radius: 999px; padding: 3.6mm 6.5mm; box-shadow: var(--float-shadow); }
+.ch-front .logo-chip img { height: 7.5mm; width: auto; display: block; }
+.ch-front .cover__body { position: relative; z-index: 2; margin-top: -56mm; padding: 0 var(--pad-x) 13mm; display: flex; flex-direction: column; gap: 5mm; flex: 1; }
 .ch-front .cover__title { font-size: 46pt; }
 .ch-front .toc { flex: none; }
 .ch-front .toc__item { padding: 2mm 0; }
@@ -32,7 +32,7 @@
   <div class="cover__body">
     <p class="eyebrow">Rooftop solar across Andhra Pradesh</p>
     <h1 class="display cover__title">Solar for businesses, homes <span class="hl">and industry</span></h1>
-    <p class="lead">The Ray2Volt Solar Book &mdash; 2026 edition. One local team for the whole job: the power audit, design, DISCOM approvals, installation and after-sales.</p>
+    <p class="lead">One local team for the whole job: the power audit, design, DISCOM approvals, installation and after-sales. Based in Srikalahasti, with every quote itemised down to the bill of materials.</p>
     <div class="stat-strip">
       <div class="stat"><span class="num">1,000+</span><span class="label">Installations across Andhra Pradesh</span></div>
       <div class="stat"><span class="num">10 MW+</span><span class="label">Solar capacity deployed</span></div>
@@ -40,7 +40,7 @@
       <div class="stat"><span class="num">5 yrs</span><span class="label">Free service</span></div>
     </div>
     <ul class="checks">
-      <li>Free power audit</li><li>PM Surya Ghar subsidy help</li><li>Buy, borrow or pay per unit</li><li>Every quote itemised</li>
+      <li>Free power audit</li><li>PM Surya Ghar subsidy help</li><li>Buy, borrow or pay per unit</li><li>Tier-1 panels, local after-sales</li>
     </ul>
     <div class="cover__foot">
       <div class="contact-line">
@@ -135,7 +135,7 @@
   <div class="section-head">
     <span class="kicker">Ray2Volt at a glance</span>
     <h1>Choose the solar that fits <span class="hl">your roof and your bills</span></h1>
-    <p>A house, a hospital and a factory use power very differently. Start with the one that describes you.</p>
+    <p>A house, a hospital and a factory use power very differently.<br>Start with the one that describes you.</p>
   </div>
   <div class="grid-3">
     <div class="card card--accent">
@@ -151,7 +151,7 @@
       <h3>Businesses and institutions</h3>
       <p>Rooftop plants for hospitals, hotels, schools, offices and shops, sized to the power you use during the day.</p>
       <div class="divider"></div>
-      <p class="small"><strong>3 to 5 yrs</strong> estimated payback on a plant bought outright</p>
+      <p class="small"><strong class="nowrap">3&ndash;5 yrs</strong> estimated payback on a plant bought outright</p>
       <div class="tags"><span class="tag">Hospitals</span><span class="tag">Hotels</span><span class="tag">Schools and colleges</span><span class="tag">Offices</span><span class="tag">Retail and malls</span></div>
     </div>
     <div class="card card--accent">
@@ -225,7 +225,7 @@
     <div class="card">
       <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
       <h4>Quality components</h4>
-      <p>Tier-1 panels with a 30-year performance warranty; inverters warranted 8 to 10 years, by model.</p>
+      <p>Tier-1 panels with a 30-year performance warranty; inverters warranted <span class="nowrap">8&ndash;10 years</span>, depending on the model.</p>
     </div>
     <div class="card">
       <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4Z"/></svg></span>
@@ -256,22 +256,22 @@
   <div class="grid-4">
     <div class="card">
       <span class="tag">Homes and businesses</span>
-      <h4>Buy outright &middot; CAPEX</h4>
+      <h4>Buy outright<br><span class="muted">CAPEX</span></h4>
       <p>Pay once, own the plant and keep all of the bill savings. Businesses that pay income tax can claim 40% depreciation on the plant.</p>
     </div>
     <div class="card">
       <span class="tag">Homes and businesses</span>
-      <h4>Bank loan &middot; EMI</h4>
+      <h4>Bank loan<br><span class="muted">EMI</span></h4>
       <p>Own the plant and spread the cost over monthly instalments. We guide you through the loan, with collateral-free options where eligible.</p>
     </div>
     <div class="card">
       <span class="tag">Businesses</span>
-      <h4>RESCO &middot; OPEX</h4>
+      <h4>RESCO<br><span class="muted">OPEX</span></h4>
       <p>A developer funds, installs and owns the plant, and you pay an agreed rate for the solar units you use. Offered site by site.</p>
     </div>
     <div class="card card--gold">
       <span class="tag tag--gold">Homes and societies</span>
-      <h4>PM Surya Ghar subsidy</h4>
+      <h4>PM Surya Ghar<br><span class="muted">Subsidy</span></h4>
       <p>Central support of up to &#8377;78,000 for a 3 kW home system, and &#8377;18,000 per kWp for a society's common areas.</p>
     </div>
   </div>

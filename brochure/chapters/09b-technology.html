@@ -169,7 +169,7 @@
   </div>
   <div class="grid-2">
     <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div><h4>DC in, clean AC out</h4><p>Panels give DC; your 230 V single-phase or 415 V three-phase, 50 Hz supply needs AC. A well-specified inverter keeps THD below 3%.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><div><h4>Tracking the peak</h4><p>MPPT keeps shifting the array voltage toward the maximum of P = V × I. Two trackers let an east and a west roof face work independently.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><div><h4>Tracking the peak</h4><p>MPPT keeps shifting the array voltage toward the maximum of <i>P</i> = <i>V</i> × <i>I</i>. Two trackers let an east and a west roof face work independently.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h4>Safe when the grid fails</h4><p>Anti-islanding (CEA rules, IEEE 1547) isolates the output, often within 100 ms, so line workers never meet back-feed on the street.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></svg></span><div><h4>Hybrid adds a battery</h4><p>A hybrid manages panels, loads, grid and battery. On a cut, backup circuits can transfer in 10–20 ms, within the battery's limits.</p></div></div></div>
   </div>
@@ -177,7 +177,7 @@
     <div class="card card--tile">
       <span class="kicker">Worked example · DC-to-AC ratio</span>
       <div class="eq">ILR = 4.0 kWp ÷ 3.3 kW ≈ 1.21</div>
-      <p class="calc">Heat, dust and low sun keep modules <b>15–25%</b> below their STC rating for much of the day. Extra panels lift output from 8:00–10:30 and 3:30–5:30. Example modelling: <b>&lt; 1%</b> annual clipping against an <b>8–12%</b> gain at weaker-light hours.</p>
+      <p class="calc">Heat, dust and low sun keep modules <b class="nowrap">15–25%</b> below their STC rating for much of the day. Extra panels lift output from 8:00–10:30 and 3:30–5:30. Example modelling: <b>&lt; 1%</b> annual clipping against an <b>8–12%</b> gain at weaker-light hours.</p>
     </div>
     <table class="tbl tbl--compact">
       <thead><tr><th>Check</th><th>String</th><th>Micro</th><th>Hybrid</th></tr></thead>
@@ -221,7 +221,7 @@
   <div class="work">
     <div class="card card--tile">
       <span class="kicker">Worked example · essential circuits</span>
-      <div class="eq">3.0 kWh ÷ (0.85 × 0.92) ≈ 3.83 kWh</div>
+      <div class="eq">3.0 kWh ÷ (0.85 × 0.92) <span class="nowrap">≈ 3.83 kWh</span></div>
       <p class="calc">Lights, BLDC fans, Wi-Fi, TV and an inverter fridge: about <b>0.75 kW</b>. Four hours: 0.75 × 4 = <b>3.0 kWh</b> usable. Allow 85% depth of discharge and 92% efficiency, then pick a <b>5.0 kWh</b> modular pack for roughly 4–5 hours.</p>
     </div>
     <table class="tbl tbl--compact">
@@ -248,7 +248,7 @@
   <div class="tp-head">
     <div class="stack">
       <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">8 min read</span></div><span class="kicker">Guide 04 / 14</span></div>
-      <h2>Solar Carports and EV Charging: <span class="hl">Powering Your Fleet From the Roof</span></h2>
+      <h2>Solar Carports and EV Charging: <span class="hl">Powering Your Fleet <span class="nowrap">From the Roof</span></span></h2>
       <p class="lead">Assess solar carports for your parking area and EV chargers. Compare structural needs, space, indicative costs and grid approvals before a site quote.</p>
     </div>
     <div class="photo-wrap">
@@ -269,7 +269,7 @@
     <div class="card card--tile">
       <span class="kicker">Worked example · 20 bays</span>
       <div class="eq">20 × 2.5–3.5 kW = 50–70 kW</div>
-      <p class="calc">At the local 4–4.5 units per kW per day, that is <b>200–300 units a day</b>. A 100 km delivery route uses ₹600–700 of diesel or about <b>₹70–90</b> of solar electricity, an estimated fuel saving above 80%.</p>
+      <p class="calc">At the local 4–4.5 units per kW per day, that is <b>200–300 units a day</b>. A 100 km delivery route uses ₹600–700 of diesel or about <b class="nowrap">₹70–90</b> of solar electricity, an estimated fuel saving above 80%.</p>
     </div>
     <table class="tbl tbl--compact">
       <thead><tr><th>Factor</th><th>Roof</th><th>Carport</th><th>Ground</th></tr></thead>
@@ -306,14 +306,14 @@
   <div class="grid-2">
     <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><div><h4>Photons and the band gap</h4><p><i>E</i> = <i>hc</i>/<i>λ</i>. Light beyond 1,107 nm (about 23% of the power) passes through; energy above the gap (about 33%) becomes heat.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span><div><h4>The p-n junction</h4><p>Doping at 10<sup>16</sup> and 10<sup>19</sup> cm<sup>−3</sup> builds in about 0.893 V. That field separates electrons and holes, turning light into current.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15c3-8 6-9 13-10"/></svg></span><div><h4>Voltage is logarithmic</h4><p><i>V</i><sub>oc</sub> = (<i>nkT</i>/<i>q</i>) ln(<i>I</i><sub>L</sub>/<i>I</i><sub>0</sub> + 1). From 1,000 to 200 W/m², current falls 80% but Voc only about 46 mV.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span><div><h4>Heat steals voltage</h4><p>Warming raises <i>I</i><sub>0</sub> about 18% per kelvin, so Voc falls about 2 mV/K per cell: 0.70 V drops to about 0.62 V at 40 K above 25 °C.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15c3-8 6-9 13-10"/></svg></span><div><h4>Voltage is logarithmic</h4><p><i>V</i><sub>oc</sub> = (<i>nkT</i>/<i>q</i>) ln(<i>I</i><sub>L</sub>/<i>I</i><sub>0</sub> + 1). From 1,000 to 200 W/m², current falls 80% but <i>V</i><sub>oc</sub> only <span class="nowrap">about 46 mV.</span></p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span><div><h4>Heat steals voltage</h4><p>Warming raises <i>I</i><sub>0</sub> about 18% per kelvin, so <i>V</i><sub>oc</sub> falls about 2 mV/K per cell: 0.70 V drops to about 0.62 V at 40 K above 25 °C.</p></div></div></div>
   </div>
   <div class="work">
     <div class="card card--tile">
       <span class="kicker">Worked example · M10 cell</span>
-      <div class="eq"><i>η</i> = 8.12 W ÷ (1,000 W/m² × 0.0331 m²) = 24.5%</div>
-      <p class="calc">182 × 182 mm cell, <b>Isc 13.9 A</b>, <b>Voc 0.70 V</b>, n = 1.1 gives I<sub>0</sub> = 2.84 × 10<sup>−10</sup> A. The maximum power point is 0.6115 V × 13.28 A = <b>8.12 W</b>, fill factor <b>0.835</b>. Adding 0.6 mΩ of series resistance trims it to 24.2%.</p>
+      <div class="eq"><i>η</i> = 8.12 W ÷ 33.12 W = 24.5%</div>
+      <p class="calc">182 × 182 mm cell (0.033124 m², so 33.12 W at 1,000 W/m²), <b><i>I</i><sub>sc</sub> 13.9 A</b>, <b><i>V</i><sub>oc</sub> 0.70 V</b>, <i>n</i> = 1.1 gives <i>I</i><sub>0</sub> = 2.84 × 10<sup>−10</sup> A. The maximum power point is 0.6115 V × 13.28 A = <b>8.12 W</b>, fill factor <b>0.835</b>. Adding 0.6 mΩ of series resistance trims it to 24.2%.</p>
     </div>
     <div class="card">
       <span class="kicker">Where sunlight goes · power remaining</span>
@@ -325,7 +325,7 @@
       <div class="bar-row"><span>Practical example cell</span><div class="bar bar--gold"><i style="width:24%"></i></div><b>≈ 24%</b></div>
     </div>
   </div>
-  <div class="note"><strong>Takeaway:</strong> the first two losses are set by physics, and no single-junction cell escapes them. Industry progress happens in the last three: PERC, TOPCon and HJT all attack recombination, lowering <i>I</i><sub>0</sub> and so raising Voc. The cell values here are illustrative; use your own datasheet.</div>
+  <div class="note"><strong>Takeaway:</strong> the first two losses are set by physics, and no single-junction cell escapes them. Industry progress happens in the last three: PERC, TOPCon and HJT all attack recombination, lowering <i>I</i><sub>0</sub> and so raising <i>V</i><sub>oc</sub>. The cell values here are illustrative; use your own datasheet.</div>
   <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-a-solar-cell-works-physics.html</span></div>
 </section>
 
@@ -349,13 +349,13 @@
     <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-4 4 8 2-4h8"/></svg></span><div><h4>Series maths</h4><p>Cells in series share one current and add their voltages. The 550 Wp module acts like 72 cells: 0.69 V each, 49.6 V open-circuit.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></svg></span><div><h4>Half-cut cells</h4><p>Half the current means a quarter of the I²R ribbon loss: 6.23 W falls to 1.56 W, about 4.7 W recovered on the example module.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><div><h4>The maximum power point</h4><p>Power peaks where d<i>I</i>/d<i>V</i> = −<i>I</i>/<i>V</i>: here 41.8 V × 13.16 A = 550 W, with a fill factor of 0.79.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h4>Bypass diodes</h4><p>A dark cell forced to carry 13.16 A could burn 197 W. A bypass diode cuts that to 13.6–26.9 W, and the curve turns stepped with two peaks.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h4>Bypass diodes</h4><p>A dark cell forced to carry 13.16 A could burn <span class="nowrap">197 W</span>. A bypass diode cuts that to 13.6–26.9 W, and the curve turns stepped with two peaks.</p></div></div></div>
   </div>
   <div class="work">
     <div class="card card--tile">
-      <span class="kicker">Worked example · 850 W/m², 35 °C air</span>
-      <div class="eq"><i>T</i><sub>c</sub> = 35 + (45 − 20)/800 × 850 = 61.6 °C</div>
-      <div class="eq">550 × 0.85 × [1 − 0.0034 × 36.56] = 409.4 W</div>
+      <span class="kicker">Worked example · hot day</span>
+      <div class="eq"><i>T</i><sub>c</sub> = 35 + (45 − 20)/800 × 850 <span class="nowrap">= 61.6 °C</span></div>
+      <div class="eq"><i>P</i> = 550 × 0.85 <span class="nowrap">× [1 − 0.0034 × 36.56]</span><br><span class="nowrap">= 409.4 W</span></div>
       <p class="calc">The NOCT model puts the cells <b>36.6 K</b> above STC. The module delivers about <b>74%</b> of its nameplate.</p>
     </div>
     <div class="stack">
@@ -405,7 +405,7 @@
     <div class="card card--tile">
       <span class="kicker">Worked example · a 45 m string</span>
       <div class="eq"><i>A</i><sub>min</sub> = 2<i>Lρ</i><sub>T</sub><i>I</i> ÷ Δ<i>V</i><sub>max</sub></div>
-      <p class="calc">2 × 45 m × 0.02058 Ω·mm²/m × 13.2 A ÷ 6 V = <b>4.07 mm²</b> for a 1% drop at 600 V. Design current for ratings: <b>1.25 × Isc</b>. Kelvin's law puts the economic optimum near 3.48 mm²: over 25 years at 8%, 4 mm² has the lowest total cost (₹7,595).</p>
+      <p class="calc">2 × 45 m × 0.02058 Ω·mm²/m × 13.2 A ÷ 6 V = <b>4.07 mm²</b> for a 1% drop at 600 V. Design current for ratings: <b>1.25 × <i>I</i><sub>sc</sub></b>. Kelvin's law puts the economic optimum near 3.48 mm²: over 25 years at 8%, 4 mm² has the lowest total cost (₹7,595).</p>
     </div>
     <table class="tbl tbl--compact">
       <thead><tr><th>Copper, 70 °C</th><th class="num">R loop</th><th class="num">Peak drop</th><th class="num">Annual loss</th></tr></thead>
@@ -444,10 +444,10 @@
     </div>
   </div>
   <div class="grid-2">
-    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span><div><h4>Cold sets the longest string</h4><p>At a 10 °C cell, a module rated 49.6 V reads 51.6 V, 4% above the datasheet. <i>N</i><sub>max</sub> = ⌊<i>V</i><sub>dc,max</sub> / Voc(<i>T</i><sub>min</sub>)⌋.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><div><h4>Heat sets the shortest</h4><p>At a 70 °C cell, Vmp = 41.8 × [1 − 0.0034 × 45] = 35.4 V. <i>N</i><sub>min</sub> = ⌈<i>V</i><sub>lo</sub> / Vmp(<i>T</i><sub>c,max</sub>)⌉ keeps you inside the MPPT window.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h4>Reverse current</h4><p>If one of <i>N</i><sub>p</sub> parallel strings faults, the rest push (<i>N</i><sub>p</sub> − 1) × Isc back through it. Against a 25 A rating, three strings need fuses.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M5 18c3-12 11-12 14 0"/><path d="M8 9h8"/></svg></span><div><h4>Clipping is smaller than it looks</h4><p><i>f</i> = √(1 − <i>s</i>²) − <i>s</i>·arccos <i>s</i> on an ideal day; at a DC/AC ratio of 1.3 the illustrative annual loss is only 1.4%.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span><div><h4>Cold sets the longest string</h4><p>At a 10 °C cell, a module rated 49.6 V reads <span class="nowrap">51.6 V</span>, 4% above the datasheet. <span class="nowrap"><i>N</i><sub>max</sub> = ⌊<i>V</i><sub>dc,max</sub> / <i>V</i><sub>oc</sub>(<i>T</i><sub>min</sub>)⌋</span>.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><div><h4>Heat sets the shortest</h4><p>At a 70 °C cell, <i>V</i><sub>mp</sub> = 41.8 × [1 − 0.0034 × 45] = <span class="nowrap">35.4 V</span>. <span class="nowrap"><i>N</i><sub>min</sub> = ⌈<i>V</i><sub>lo</sub> / <i>V</i><sub>mp</sub>(<i>T</i><sub>c,max</sub>)⌉</span> keeps you inside the MPPT window.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h4>Reverse current</h4><p>If one of <i>N</i><sub>p</sub> parallel strings faults, the rest push <span class="nowrap">(<i>N</i><sub>p</sub> − 1) × <i>I</i><sub>sc</sub></span> back through it. Against a 25 A rating, three strings need fuses.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M5 18c3-12 11-12 14 0"/><path d="M8 9h8"/></svg></span><div><h4>Clipping is smaller than it looks</h4><p><span class="nowrap"><i>f</i> = √(1 − <i>s</i>²) − <i>s</i>·arccos <i>s</i></span>, with <i>s</i> = 1 ÷ DC/AC ratio, on an ideal day; at a DC/AC ratio of 1.3 the illustrative annual loss is only 1.4%.</p></div></div></div>
   </div>
   <div class="grid-2" style="align-items:start">
     <table class="tbl tbl--compact">
@@ -487,7 +487,7 @@
     </table>
   </div>
   <div class="note note--blue"><strong>A bound, not a measurement:</strong> full-sun Voc never meets the coldest air (modules run about 30 K above ambient), but the rule stays conservative on purpose: a wrong guess destroys an inverter.</div>
-  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-string-sizing-temperature.html</span><span class="muted" style="margin-left:auto">Worked 50 kW example overleaf &rarr;</span></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong class="nowrap">Read the full guide</strong><span class="u nowrap">ray2voltsolar.com/blog/solar-string-sizing-temperature.html</span><span class="muted nowrap" style="margin-left:auto">Example overleaf &rarr;</span></div>
 </section>
 
 <!-- ============ 08 STRING SIZING (2/2) ============ -->
@@ -580,7 +580,7 @@
   <div class="grid-2">
     <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><div><h4>Declination</h4><p><i>δ</i> = 23.45° sin[360°(284 + <i>n</i>)/365]. At 13.63° N the noon sun stands 52.9° up in December, 76.4° at the equinoxes, 80.2° (to the north) in June.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><h4>Solar time is not IST</h4><p>Solar noon in Tirupati falls between 11:56 and 12:26 IST: the 82.5° E meridian adds 12.3 minutes and the equation of time −14 to +16.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20 19 9"/><path d="M14 20a6 6 0 0 0-1.5-4"/></svg></span><div><h4>Tilt is forgiving</h4><p>Any south tilt from 5° to 20° is within 1% of the 13.6° optimum; flat panels lose about 2.2%. Wind, cleaning and spacing decide.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20 19 9"/><path d="M14 20a6 6 0 0 0-1.5-4"/></svg></span><div><h4>Tilt is forgiving</h4><p>Any south tilt from 5° to 20° is within 1% of the yield at 13.6° (the latitude); flat panels lose about 2.2%. Wind, cleaning and spacing decide.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg></span><div><h4>Row pitch from shadows</h4><p>2.28 m modules at 10° need a 2.64 m pitch to stay unshaded from 9:00 to 15:00 on 21 December: a ground coverage ratio of 0.86.</p></div></div></div>
   </div>
   <div class="work" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)">
@@ -604,7 +604,8 @@
         <tbody>
           <tr><td>0°</td><td class="num">4.62</td><td class="num">6.86</td><td class="num">2,210</td><td class="num">−2.2%</td></tr>
           <tr><td>5°</td><td class="num">4.98</td><td class="num">6.64</td><td class="num">2,242</td><td class="num">−0.7%</td></tr>
-          <tr class="is-total"><td>10°</td><td class="num">5.30</td><td class="num">6.36</td><td class="num">2,258</td><td class="num">0.0%</td></tr>
+          <tr><td>10°</td><td class="num">5.30</td><td class="num">6.36</td><td class="num">2,258</td><td class="num">0.0%</td></tr>
+          <tr class="is-total"><td>13.6°</td><td class="num">5.51</td><td class="num">6.14</td><td class="num">2,258</td><td class="num">0.0%</td></tr>
           <tr><td>20°</td><td class="num">5.82</td><td class="num">5.68</td><td class="num">2,238</td><td class="num">−0.9%</td></tr>
           <tr><td>30°</td><td class="num">6.17</td><td class="num">4.83</td><td class="num">2,151</td><td class="num">−4.8%</td></tr>
         </tbody>
@@ -612,7 +613,7 @@
       <p class="fine">Clear-sky beam model, kWh/m² per day and per year. Cloudier skies favour lower tilts.</p>
     </div>
   </div>
-  <div class="note"><strong>Takeaway:</strong> 10° to 15° is the usual rooftop choice. Terrace parapets and water tanks cast shadows by the same rule, <i>d</i> = (<i>H</i> − <i>z</i><sub>0</sub>) cos <i>γ</i><sub>s</sub> / tan <i>α</i>, and a shadow on a lower edge does not switch a module off, because bypass diodes isolate shaded cell groups. Use a site simulation for yield claims.</div>
+  <div class="note"><strong>Takeaway:</strong> 10° to 15° is the usual rooftop choice. Terrace parapets and water tanks cast shadows by the same rule, <span class="nowrap"><i>d</i> = (<i>H</i> − <i>z</i><sub>0</sub>) cos <i>γ</i><sub>s</sub> / tan <i>α</i></span>, and a shadow on a lower edge does not switch a module off, because bypass diodes isolate shaded cell groups. Use a site simulation for yield claims.</div>
   <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/sun-path-tilt-angle-shading-geometry.html</span></div>
 </section>
 
@@ -655,11 +656,11 @@
     <div class="card card--tile">
       <span class="kicker">Light on a tilted plane</span>
       <div class="eq"><i>G</i><sub>poa</sub> = DNI cos <i>θ</i> + DHI (1 + cos <i>β</i>)/2 + GHI <i>ρ</i><sub>g</sub> (1 − cos <i>β</i>)/2</div>
-      <p class="calc">Example: 15° tilt, DNI 700, DHI 130, albedo 0.2.<br>Beam 700 × cos 10° = <b>689.4</b><br>Sky 130 × 0.9830 = <b>127.8</b><br>Ground 764.4 × 0.2 × 0.0170 = <b>2.6</b><br>Plane of array = <b>819.8 W/m²</b></p>
+      <p class="calc">Example: 15° tilt facing the sun, <i>θ</i> = 10°, DNI 700, DHI 130, GHI 764.4 W/m², albedo 0.2.<br>Beam 700 × cos 10° = <b>689.4</b><br>Sky 130 × 0.9830 = <b>127.8</b><br>Ground 764.4 × 0.2 × 0.0170 = <b>2.6</b><br>Plane of array = <b>819.8 W/m²</b></p>
     </div>
   </div>
   <div class="note"><strong>Temperature must be weighted by sunlight.</strong> On a worked clear day the irradiance-weighted cell temperature is 52.5 °C, giving an 8.2% loss; a simple daily average (47.6 °C) would understate it at 6.8%.</div>
-  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-energy-yield-performance-ratio.html</span><span class="muted" style="margin-left:auto">Worked 10 kWp example overleaf &rarr;</span></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong class="nowrap">Read the full guide</strong><span class="u nowrap">ray2voltsolar.com/blog/solar-energy-yield-performance-ratio.html</span><span class="muted nowrap" style="margin-left:auto">Example overleaf &rarr;</span></div>
 </section>
 
 <!-- ============ 10 ENERGY YIELD (2/2) ============ -->
@@ -754,14 +755,14 @@
   <div class="grid-2">
     <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M5 6h9c3 0 4 3 5 12"/></svg></span><div><h4>The load sets the point</h4><p>Operation sits where the I-V curve meets the load line. A 3.16 Ω resistor tuned for 1,000 W/m² captures only 66% at 600 W/m².</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><div><h4>Two conductances</h4><p>At the peak, d<i>I</i>/d<i>V</i> = −<i>I</i>/<i>V</i>: the incremental conductance equals minus the instantaneous conductance.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><div><h4>Boost as a transformer</h4><p><i>V</i><sub>out</sub> = <i>V</i><sub>in</sub>/(1 − <i>D</i>), so the array sees <i>R</i><sub>in</sub> = (1 − <i>D</i>)²<i>R</i><sub>load</sub>. Changing the duty cycle <i>D</i> moves the operating point.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg></span><div><h4>Perturb and observe</h4><p>Dither loss grows with step²: about 0.003% for 1 V on a 417 V string. Fast ramps and partial shade can still mislead it.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><div><h4>Boost as a transformer</h4><p><i>V</i><sub>out</sub> = <i>V</i><sub>in</sub>/(1 − <i>D</i>), so the array sees <span class="nowrap"><i>R</i><sub>in</sub> = (1 − <i>D</i>)²<i>R</i><sub>load</sub></span>. Changing the duty cycle <i>D</i> moves the operating point.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg></span><div><h4>Perturb and observe</h4><p>Dither loss grows with step²: about 0.003% for <span class="nowrap">1 V</span> on a 417 V string. Fast ramps and partial shade can still mislead it.</p></div></div></div>
   </div>
   <div class="work">
     <div class="card card--tile">
       <span class="kicker">Worked example · boost inductor</span>
       <div class="eq"><i>L</i> = <i>V</i><sub>in</sub><i>D</i> ÷ (<i>f</i><sub>s</sub> Δ<i>I</i><sub>L</sub>)</div>
-      <p class="calc">10 kW from 400 V to a 650 V bus: <i>D</i> = 1 − 400/650 = <b>0.3846</b>, <i>I</i><sub>in</sub> = <b>25 A</b>. At 20 kHz with 5 A ripple: 400 × 0.3846 ÷ (20,000 × 5) = <b>1.54 mH</b>. Whole chain: 0.998 × 0.993 × 0.988 = <b>97.9%</b>.</p>
+      <p class="calc">10 kW from 400 V to a 650 V bus: <i>D</i> = 1 − 400/650 = <b>0.3846</b>, <i>I</i><sub>in</sub> = <b>25 A</b>. At 20 kHz with 5 A ripple: 400 × 0.3846 ÷ (20,000 × 5) = <b class="nowrap">1.54 mH</b>. Whole chain: 0.998 × 0.993 × 0.988 = <b>97.9%</b>.</p>
     </div>
     <div class="stack">
       <table class="tbl tbl--compact">
@@ -792,7 +793,7 @@
   <div class="tp-head">
     <div class="stack">
       <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span></div><span class="kicker">Guide 12 / 14</span></div>
-      <h2>How a Solar Inverter Makes AC: <span class="hl">H-Bridges, PWM, Harmonics and Grid Synchronisation</span></h2>
+      <h2>How a Solar Inverter Makes AC: <span class="hl"><span class="nowrap">H-Bridges,</span> PWM, Harmonics and Grid Synchronisation</span></h2>
       <p class="lead">How a solar inverter makes AC: H-bridge switching, sinusoidal PWM, DC-link voltage, THD, LC filters, PLL grid sync and capacitor sizing, with worked examples.</p>
     </div>
     <div class="photo-wrap">
@@ -804,16 +805,16 @@
     </div>
   </div>
   <div class="grid-2">
-    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/></svg></span><div><h4>DC-link voltage</h4><p>Single-phase needs 360–400 V (√2 × 253 ÷ 0.95 = 376.6 V). A 415 V three-phase unit needs about 590 V with third-harmonic injection, 680 V with plain SPWM.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg></span><div><h4>H-bridge and PWM</h4><p>Four switches give +Vdc, 0 or −Vdc; averaged, ⟨<i>v</i>⟩ = <i>m</i><sub>a</sub><i>V</i><sub>dc</sub> sin <i>ωt</i>. Dead-time prevents shoot-through across the DC link.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div><h4>Harmonics and filters</h4><p>A square wave has 48.3% THD. PWM at 16 kHz moves harmonics to 16 or 32 kHz, where a 2 mH / 4.7 µF filter (<i>f</i><sub>c</sub> 1.64 kHz) cuts them by 39.5 dB.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/></svg></span><div><h4>DC-link voltage</h4><p>Single-phase needs 360–400 V (<span class="nowrap">√2 × 253 ÷ 0.95</span> <span class="nowrap">= 376.6 V</span>). A 415 V three-phase unit needs about 590 V with third-harmonic injection, 680 V with plain SPWM.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg></span><div><h4>H-bridge and PWM</h4><p>Four switches give +<i>V</i><sub>dc</sub>, 0 or −<i>V</i><sub>dc</sub>; averaged, <span class="nowrap">⟨<i>v</i>⟩ = <i>m</i><sub>a</sub><i>V</i><sub>dc</sub> sin <i>ωt</i></span>. Dead-time prevents shoot-through across the DC link.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div><h4>Harmonics and filters</h4><p>A square wave has 48.3% THD. PWM at 16 kHz moves harmonics to 16 or 32 kHz, where a <span class="nowrap">2 mH / 4.7 µF</span> filter (<i>f</i><sub>c</sub> 1.64 kHz) cuts them by 39.5 dB.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><h4>Grid synchronisation</h4><p><i>P</i> = (<i>V</i><sub>1</sub><i>V</i><sub>2</sub>/<i>X</i>) sin <i>δ</i>. To export 5 kW the inverter leads the grid by only 3.4°; a phase-locked loop keeps it in step.</p></div></div></div>
   </div>
   <div class="work">
     <div class="card card--tile">
       <span class="kicker">Worked example · DC-link capacitor</span>
       <div class="eq"><i>C</i> = <i>P</i> ÷ (<i>ω V</i><sub>dc</sub> Δ<i>V</i><sub>pp</sub>)</div>
-      <p class="calc">Single-phase power pulses at 100 Hz. For 5 kW on 400 V with 5% (20 V) ripple: 5,000 ÷ (314.16 × 400 × 20) ≈ <b>2 mF</b>, carrying <b>8.84 A</b> rms ripple current. Balanced three-phase power is constant.</p>
+      <p class="calc">Single-phase power pulses at 100 Hz. For 5 kW on 400 V with 5% (20 V) ripple: 5,000 ÷ <span class="nowrap">(314.16 × 400 × 20)</span> ≈ <b>2 mF</b>, carrying <b>8.84 A</b> rms ripple current. Balanced three-phase power is constant.</p>
     </div>
     <div class="stack">
       <table class="tbl tbl--compact">
@@ -855,8 +856,8 @@
     </div>
   </div>
   <div class="grid-2">
-    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><h4>The fault loop</h4><p>230 V ÷ 0.8 Ω drives 287.5 A and trips a breaker at once. A PV string is limited to about its Isc (near 11 A), so it cannot trip one the same way.</p></div></div></div>
-    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M12 2v14"/><path d="M5 16h14M8 19h8M10.5 22h3"/></svg></span><div><h4>Rod resistance</h4><p><i>R</i> = <i>ρ</i>/(2π<i>L</i>)[ln(8<i>L</i>/<i>d</i>) − 1]. A 3 m, 16 mm rod gives about 33 Ω in 100 Ω·m soil and 100 Ω in 300 Ω·m soil.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><h4>The fault loop</h4><p>230 V ÷ 0.8 Ω drives 287.5 A and trips a breaker at once. A PV string is limited to about its <i>I</i><sub>sc</sub> (near 11 A), so it cannot trip one the same way.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M12 2v14"/><path d="M5 16h14M8 19h8M10.5 22h3"/></svg></span><div><h4>Rod resistance</h4><p><i>R</i> = <i>ρ</i>/(2π<i>L</i>)[ln(8<i>L</i>/<i>d</i>) − 1]. A 3 m, 16 mm rod gives about 33 Ω in <span class="nowrap">100 Ω·m</span> soil and 100 Ω in <span class="nowrap">300 Ω·m</span> soil.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M6 16.33A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.2"/><path d="m13 12-3 5h4l-3 5"/></svg></span><div><h4>Induced surges</h4><p>A 30 kA strike 50 m away, rising in 1 µs, induces about 1.1 kV in a 10 m² wiring loop but only 12 V in 0.1 m². Run + and − together.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2"/></svg></span><div><h4>Short SPD leads</h4><p>Lead inductance adds <i>L</i> d<i>I</i>/d<i>t</i> to the protector's voltage: one metre adds about 10 kV at 10 kA per microsecond.</p></div></div></div>
   </div>
@@ -866,12 +867,12 @@
       <table class="tbl tbl--compact">
         <thead><tr><th>Soil ρ</th><th class="num">One rod</th><th class="num">Rise at 10 A</th></tr></thead>
         <tbody>
-          <tr><td>50 Ω·m, moist</td><td class="num">17.6 Ω</td><td class="num">167 V</td></tr>
-          <tr><td>100 Ω·m, average</td><td class="num">35.1 Ω</td><td class="num">335 V</td></tr>
-          <tr><td>300 Ω·m, dry</td><td class="num">105.4 Ω</td><td class="num">1,005 V</td></tr>
+          <tr><td>50 Ω·m, moist</td><td class="num">16.7 Ω</td><td class="num">167 V</td></tr>
+          <tr><td>100 Ω·m, average</td><td class="num">33.5 Ω</td><td class="num">335 V</td></tr>
+          <tr><td>300 Ω·m, dry</td><td class="num">100.5 Ω</td><td class="num">1,005 V</td></tr>
         </tbody>
       </table>
-      <p class="fine">Rods in parallel do not divide ideally: four rods at 6 m spacing give 9.7 Ω, not 8.4 Ω.</p>
+      <p class="fine">Rods in parallel do not divide ideally: four rods at 6 m spacing give 9.7 Ω, <span class="nowrap">not 8.4 Ω.</span></p>
     </div>
     <div class="stack">
       <div class="eq"><i>U</i><sub>equip</sub> ≈ <i>U</i><sub>p</sub> + <i>L</i> d<i>I</i>/d<i>t</i></div>
@@ -884,7 +885,7 @@
           <tr><td>2 m</td><td class="num">4.0 kV</td><td class="num">21.5 kV</td></tr>
         </tbody>
       </table>
-      <p class="fine">Voltage reaching the equipment. Rolling sphere: <i>r</i> = √(2<i>Rh</i> − <i>h</i>²).</p>
+      <p class="fine">Voltage reaching the equipment, with an illustrative <i>U</i><sub>p</sub> of 1.5 kV. Rolling sphere: <i>r</i> = √(2<i>Rh</i> − <i>h</i>²).</p>
     </div>
   </div>
   <div class="note note--red"><strong>Qualified electricians only:</strong> earthing, bonding and surge protection must follow IS 3043, IS 732, IEC 60364-7-712, IEC 62305, IEC 61643-31/-32 and the CEA safety regulations. Opening the DC isolator does not de-energise array-side cables, and nobody should stand near a plant's earthing in a thunderstorm.</div>
@@ -929,8 +930,8 @@
     </table>
     <div class="card card--tile">
       <span class="kicker">Worked example · sizing</span>
-      <div class="eq"><i>E</i><sub>req</sub> = 2.595 ÷ (0.9 × 0.90) = 3.20 kWh</div>
-      <p class="calc">At 80% end-of-life capacity: 3.20 ÷ 0.8 = <b>4.0 kWh</b>. The 5.12 kWh pack delivers <b>4.15 kWh</b> new, about 6.4 h at 649 W. Pump start: 605 + 4 × 750 = <b>3,605 W</b>, about 78 A from the pack.</p>
+      <div class="eq"><i>E</i><sub>req</sub> = 2.595 kWh ÷ (0.9 × 0.90) <span class="nowrap">= 3.20 kWh</span></div>
+      <p class="calc">At 80% end-of-life capacity: 3.20 ÷ 0.8 = <b class="nowrap">4.0 kWh</b>. The 5.12 kWh pack delivers <b>4.15 kWh</b> new, about 6.4 h at 649 W. Pump start: 605 + 4 × 750 = <b>3,605 W</b>, about 78 A from the pack.</p>
     </div>
   </div>
   <div class="note"><strong>Takeaway:</strong> size for energy and for surge power: a battery that is adequate on kWh can still fail on amps. Refilling one outage takes about 3.06 kWh from solar, roughly 0.7–0.8 kW of extra panels at 4–4.5 units per kW per day. Lithium batteries supplied by Ray2Volt carry a 10-year product warranty.</div>

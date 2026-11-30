@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="../book.css">
 <style>
   .ch-care .price-card .checks li { font-size: 9pt; }
+  .ch-care .price-card .plan-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5mm; min-height: 5.5mm; }
+  .ch-care .price-card .plan-desc { min-height: 2.9em; }
   .ch-care .tbl td.c, .ch-care .tbl th.c { text-align: center; }
   .ch-care .faq-col { display: flex; flex-direction: column; gap: 2.5mm; }
   .ch-care .tbl td strong { font-family: var(--font-heading); }
@@ -65,7 +67,7 @@
     <div class="stat"><span class="num">&#8377;400</span><span class="label">per kWp a year + GST, the starting plan rate</span></div>
     <div class="stat"><span class="num">4 or 12</span><span class="label">scheduled visits a year: quarterly or monthly care</span></div>
     <div class="stat"><span class="num">3 plans</span><span class="label">Essential, Plus and Pro</span></div>
-    <div class="stat"><span class="num">&#8377;999</span><span class="label">Solar Health Check, from + GST</span></div>
+    <div class="stat"><span class="num">&#8377;999</span><span class="label">+ GST, the Solar Health Check starting price</span></div>
   </div>
   <div class="split split--top">
     <div class="section-head">
@@ -151,14 +153,14 @@
   </div>
   <div class="grid-3">
     <div class="card price-card">
-      <span class="tag">Quarterly care</span>
+      <div class="plan-top"><span class="kicker">Quarterly care</span></div>
       <h3>RayCare Essential</h3>
-      <p class="muted">A regular maintenance foundation.</p>
-      <div class="price">&#8377;400 <small>/ kWp / year</small></div>
-      <p class="fine">+ GST &middot; minimum &#8377;4,000 a year per site + GST</p>
+      <p class="muted plan-desc">A regular maintenance foundation.</p>
+      <div class="price">&#8377;400 <small class="nowrap">per kWp / year + GST</small></div>
+      <p class="small muted">Minimum <span class="nowrap">&#8377;4,000</span> a year per site + GST</p>
       <hr class="divider">
+      <div class="contact-line"><span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>4 scheduled visits per year</span></div>
       <ul class="checks checks--col">
-        <li>4 scheduled visits per year</li>
         <li>Panel cleaning &amp; checks each visit</li>
         <li>Quarterly generation reviews</li>
         <li>Annual performance summary</li>
@@ -166,15 +168,15 @@
         <li>Warranty documents &amp; guidance</li>
       </ul>
     </div>
-    <div class="card price-card card--tile">
-      <span class="tag">Monthly care</span>
+    <div class="card price-card">
+      <div class="plan-top"><span class="kicker">Monthly care</span></div>
       <h3>RayCare Plus</h3>
-      <p class="muted">More frequent attention on site.</p>
-      <div class="price">&#8377;550 <small>/ kWp / year</small></div>
-      <p class="fine">+ GST &middot; minimum &#8377;10,000 a year per site + GST</p>
+      <p class="muted plan-desc">More frequent attention on site.</p>
+      <div class="price">&#8377;550 <small class="nowrap">per kWp / year + GST</small></div>
+      <p class="small muted">Minimum <span class="nowrap">&#8377;10,000</span> a year per site + GST</p>
       <hr class="divider">
+      <div class="contact-line"><span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>12 scheduled visits per year</span></div>
       <ul class="checks checks--col">
-        <li>12 scheduled visits per year</li>
         <li>Panel cleaning &amp; checks each visit</li>
         <li>Monthly generation reviews</li>
         <li>Annual performance summary</li>
@@ -184,34 +186,31 @@
     </div>
     <div class="card price-card card--feature">
       <span class="ribbon">More visibility</span>
-      <span class="tag tag--gold">Monthly care + insight</span>
+      <div class="plan-top"><span class="kicker">Monthly care + insight</span></div>
       <h3>RayCare Pro</h3>
-      <p class="muted">Closer attention between visits.</p>
-      <div class="price">&#8377;600 <small>/ kWp / year</small></div>
-      <p class="fine">+ GST &middot; minimum &#8377;10,000 a year per site + GST</p>
+      <p class="muted plan-desc">Closer attention between visits.</p>
+      <div class="price">&#8377;600 <small class="nowrap">per kWp / year + GST</small></div>
+      <p class="small muted">Minimum <span class="nowrap">&#8377;10,000</span> a year per site + GST</p>
       <hr class="divider">
+      <div class="contact-line"><span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>12 scheduled visits per year</span></div>
       <ul class="checks checks--col">
-        <li>12 scheduled visits per year</li>
         <li>Panel cleaning &amp; checks each visit</li>
-        <li><span><strong>Weekly</strong> generation reviews</span></li>
-        <li><span><strong>Monthly</strong> performance summaries</span></li>
-        <li><span><strong>Priority</strong> business-hours support</span></li>
+        <li>Weekly generation reviews</li>
+        <li>Monthly performance summaries</li>
+        <li>Priority business-hours support</li>
         <li>Warranty claim coordination</li>
       </ul>
     </div>
   </div>
   <div class="note note--blue"><strong>Included in all three:</strong> quarterly preventive maintenance, annual basic electrical health tests and a photographic report after each scheduled visit.</div>
-  <div class="section-head">
-    <span class="kicker">Example annual plan price</span>
-    <h3>What a 100 kWp plant pays per year</h3>
-  </div>
+  <span class="kicker">Example annual plan price for a 100 kWp plant</span>
   <div class="stat-strip stat-strip--3">
     <div class="stat"><span class="num">&#8377;40,000</span><span class="label"><strong>Essential</strong> &middot; 4 visits / year</span></div>
     <div class="stat"><span class="num">&#8377;55,000</span><span class="label"><strong>Plus</strong> &middot; 12 visits / year</span></div>
     <div class="stat"><span class="num">&#8377;60,000</span><span class="label"><strong>Pro</strong> &middot; 12 visits + weekly reviews</span></div>
   </div>
   <p class="fine">All prices + GST. Site suitability and final service scope are confirmed after assessment. Repairs, parts and extra visits are quoted separately and agreed with you before work.</p>
-  <div class="note note--blue push"><strong>Enquire about Essential, Plus or Pro</strong> at ray2voltsolar.com/raycare-plans or on +91 96660 68140. Send us your plant details; we confirm site access, service scope and the final quote before a plan starts.</div>
+  <div class="note note--blue push"><strong>Enquire about Essential, Plus or Pro:</strong> call <span class="nowrap">+91 96660 68140</span> or visit ray2voltsolar.com/raycare-plans.</div>
 </section>
 
 <!-- ============ 4. PRICING & WORKED EXAMPLE ============ -->
@@ -267,7 +266,7 @@
     <tbody>
       <tr><td>5 kWp home plant</td><td class="num">&#8377;4,000</td><td class="num">&#8377;10,000</td><td class="num">&#8377;10,000</td><td>Minimum fee per site</td></tr>
             <tr><td>50 kWp</td><td class="num">&#8377;20,000</td><td class="num">&#8377;27,500</td><td class="num">&#8377;30,000</td><td>Capacity &times; rate</td></tr>
-      <tr class="is-total"><td>100 kWp (the site&rsquo;s example)</td><td class="num">&#8377;40,000</td><td class="num">&#8377;55,000</td><td class="num">&#8377;60,000</td><td>Capacity &times; rate</td></tr>
+      <tr class="is-total"><td>100 kWp (example)</td><td class="num">&#8377;40,000</td><td class="num">&#8377;55,000</td><td class="num">&#8377;60,000</td><td>Capacity &times; rate</td></tr>
       <tr><td>250 kWp</td><td class="num">&#8377;1,00,000</td><td class="num">&#8377;1,37,500</td><td class="num">&#8377;1,50,000</td><td>Full rate band</td></tr>
       <tr><td>500 kWp</td><td class="num">&#8377;1,90,000</td><td class="num">&#8377;2,61,250</td><td class="num">&#8377;2,85,000</td><td>Two bands</td></tr>
       <tr><td>1,000 kWp</td><td class="num">&#8377;3,50,000</td><td class="num">&#8377;4,81,250</td><td class="num">&#8377;5,25,000</td><td>Three bands</td></tr>
@@ -298,7 +297,7 @@
       <tr><td>Remote generation &amp; alarm review&sup2;</td><td>Quarterly</td><td>Monthly</td><td><strong>Weekly</strong></td></tr>
       <tr><td>Performance summary</td><td>Annual</td><td>Annual</td><td><strong>Monthly</strong></td></tr>
       <tr><td>Phone / WhatsApp support</td><td>Business hours</td><td>Business hours</td><td><strong>Priority</strong> in business hours</td></tr>
-      <tr><td>Manufacturer warranty support</td><td>Documents &amp; guidance</td><td>Documents &amp; guidance</td><td><strong>Claim submission &amp; follow-up</strong></td></tr>
+      <tr><td>Manufacturer warranty support</td><td>Documents &amp; guidance</td><td>Documents &amp; guidance</td><td><strong>Claim submission &amp; <span class="nowrap">follow-up</span></strong></td></tr>
       <tr><td>Extra visits, repairs &amp; parts</td><td>Quoted separately</td><td>Quoted separately</td><td>Quoted separately</td></tr>
       <tr><td>Advanced diagnostics &amp; specialist work</td><td>Quoted separately</td><td>Quoted separately</td><td>Quoted separately</td></tr>
     </tbody>
@@ -497,7 +496,7 @@
   </div>
   <div class="card card--gold">
     <div class="row"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></span><h4>What you get back</h4></div>
-    <p>A photo report with findings, an itemised repair quote and the plan we recommend. Repairs, parts and extra visits are quoted separately and agreed with you before any work. <strong>To book:</strong> choose &ldquo;Solar Health Check&rdquo; on the service request at ray2voltsolar.com and add your plant capacity, or call +91 96660 68140. We confirm the price and a visit time with you.</p>
+    <p>A photo report with findings, an itemised repair quote and the plan we recommend. Repairs, parts and extra visits are quoted separately and agreed with you before any work. <strong>To book:</strong> call or WhatsApp <span class="nowrap">+91 96660 68140</span> with your plant capacity, or request one at ray2voltsolar.com/service-request. We confirm the price and a visit time.</p>
   </div>
 </section>
 
@@ -520,7 +519,7 @@
       <div class="faq__item"><h4>Are repairs and replacement parts included?</h4><p>Scheduled maintenance is included as described in your plan. Unplanned site visits, corrective repair labour, replacement parts, extra cleaning and specialist testing are quoted separately. We agree additional work with you before proceeding.</p></div>
       <div class="faq__item"><h4>Can I book just a repair or diagnostic visit?</h4><p>Yes. Tell us about the issue and your plant. One-time fault diagnosis, repairs and specialist tests are assessed and quoted separately from the annual plans.</p></div>
       <div class="faq__item"><h4>What do I need to provide at the site?</h4><p>Suitable water and power, safe access to the plant and any relevant equipment or service records. Remote reviews require a working monitoring system, connectivity and permission to access its data.</p></div>
-      <div class="faq__item"><h4>Does RayCare guarantee solar generation?</h4><p>No. RayCare provides scheduled maintenance and reviews to identify issues. Generation depends on weather, system design, equipment condition, shading and grid availability. Remote reviews happen at the stated plan frequency and are not continuous monitoring.</p></div>
+      <div class="faq__item"><h4>Does RayCare guarantee solar generation?</h4><p>RayCare provides scheduled maintenance and reviews to identify issues. Generation depends on weather, system design, equipment condition, shading and grid availability; the plans do not include a generation guarantee. Remote reviews happen at the stated plan frequency and are not continuous monitoring.</p></div>
       <div class="faq__item"><h4>I already have Ray2Volt service coverage. Do I need RayCare?</h4><p>Share your existing installation agreement with us first. We will check what is already covered before recommending a separate RayCare plan or any additional service.</p></div>
       <div class="faq__item"><h4>Do these plans replace my warranty or free service?</h4><p>No. Share your current agreement so we can check existing coverage and avoid overlapping services. RayCare does not extend manufacturer warranties or change their terms.</p></div>
     </div>
@@ -582,7 +581,7 @@
     </div>
   </div>
   <div class="card card--panel">
-    <span class="kicker">Towns we serve from our service request</span>
+    <span class="kicker">Towns on our service request</span>
     <div class="tags">
       <span class="tag">Tirupati</span><span class="tag">Srikalahasti</span><span class="tag">Renigunta</span><span class="tag">Puttur</span><span class="tag">Pichatur</span><span class="tag">Satyavedu</span><span class="tag">Sullurupeta</span><span class="tag">Gudur</span><span class="tag">Nagari</span><span class="tag">Chittoor</span><span class="tag">Nellore</span><span class="tag">Kadapa</span><span class="tag tag--gold">Other towns in Andhra Pradesh</span>
     </div>
@@ -609,7 +608,7 @@
     <tbody>
       <tr><td><strong>Solar panels (modules)</strong></td><td>Product warranty</td><td class="nowrap">Manufacturer</td><td class="num nowrap">12 years</td></tr>
       <tr><td><strong>Solar panels (modules)</strong></td><td>Performance warranty</td><td class="nowrap">Manufacturer</td><td class="num nowrap">30 years</td></tr>
-      <tr><td><strong>Inverter</strong></td><td>Product warranty, depending on the inverter model</td><td class="nowrap">Manufacturer</td><td class="num nowrap">8 to 10 years</td></tr>
+      <tr><td><strong>Inverter</strong></td><td>Product warranty, depending on the inverter model</td><td class="nowrap">Manufacturer</td><td class="num nowrap">8&ndash;10 years</td></tr>
       <tr><td><strong>Lithium-ion battery</strong></td><td>Product warranty</td><td class="nowrap">Manufacturer</td><td class="num nowrap">10 years</td></tr>
       <tr><td><strong>Workmanship &amp; balance of system (BOS)</strong></td><td>Free service</td><td class="nowrap">Ray2Volt Solar</td><td class="num nowrap">5 years</td></tr>
       <tr class="is-total"><td>Annual maintenance contract (AMC)</td><td>Available</td><td class="nowrap">Ray2Volt Solar</td><td class="num nowrap">Up to 5 years</td></tr>
@@ -620,7 +619,7 @@
     <h3>How to make a claim</h3>
   </div>
   <ol class="steps steps--row">
-    <li><h4>Tell us what&rsquo;s wrong</h4><p>Use the service request form or call +91 96660 68140.</p></li>
+    <li><h4>Tell us what&rsquo;s wrong</h4><p>Call <span class="nowrap">+91 96660 68140</span> or send a service request at ray2voltsolar.com.</p></li>
     <li><h4>Have your papers ready</h4><p>Your invoice and, if possible, a photo of the inverter display.</p></li>
     <li><h4>We get in touch</h4><p>Request a service visit and our team will get in touch.</p></li>
   </ol>
@@ -681,17 +680,20 @@
     <div class="card card--accent">
       <span class="icon-tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
       <h4>Book a free power audit</h4>
-      <p>We look at your usage, the right system size and your savings. ray2voltsolar.com/book-power-audit</p>
+      <p>We look at your usage, the right system size and your savings.</p>
+      <p class="small"><strong>ray2voltsolar.com/<br>book-power-audit</strong></p>
     </div>
     <div class="card card--accent">
       <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></span>
       <h4>Send your electricity bill</h4>
-      <p>A photo or PDF on WhatsApp or email, for a proposal sized for your site. ray2voltsolar.com/upload-electricity-bill</p>
+      <p>A photo or PDF on WhatsApp or email, for a proposal sized for your site.</p>
+      <p class="small"><strong>ray2voltsolar.com/<br>upload-electricity-bill</strong></p>
     </div>
     <div class="card card--accent">
       <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
       <h4>Get a free quote</h4>
-      <p>Tell us home or business, your name and mobile number. ray2voltsolar.com/get-quote</p>
+      <p>Tell us home or business, your name and mobile number.</p>
+      <p class="small"><strong>ray2voltsolar.com/<br>get-quote</strong></p>
     </div>
   </div>
   <div class="section-head">
@@ -804,7 +806,7 @@
     </div>
   </div>
   <div class="section-head">
-    <span class="kicker">Timelines</span>
+    <span class="kicker">What happens next</span>
     <h3>From first call to handover</h3>
   </div>
   <ol class="steps steps--row">
