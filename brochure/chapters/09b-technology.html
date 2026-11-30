@@ -10,7 +10,6 @@
 <style>
 /* Technology chapter helpers (scoped to .ch-tech) */
 .ch-tech .tp-head { display: grid; grid-template-columns: minmax(0, 1fr) 70mm; gap: 7mm; align-items: center; }
-.ch-tech .tp-head h2 { font-size: 17pt; }
 .ch-tech .tp-head .lead { font-size: 11pt; line-height: 1.5; }
 .ch-tech .tp-head .float-chip { bottom: -4mm; left: -8mm; }
 .ch-tech .kc-card { padding: 4mm 4.5mm; }
@@ -35,6 +34,10 @@
 .ch-tech .more strong { color: var(--blue); }
 .ch-tech .bar-row { display: grid; grid-template-columns: 38mm minmax(0, 1fr) 14mm; gap: 3mm; align-items: center; font-size: 8.6pt; }
 .ch-tech .bar-row b { font-family: var(--font-heading); text-align: right; }
+  .ch-tech .g-meta { display: flex; align-items: center; justify-content: space-between; gap: 3mm; }
+  .ch-tech .g-read { display: flex; align-items: center; gap: 2.4mm; padding-top: 2.6mm; border-top: 1px solid var(--line); font-family: var(--font-heading); font-size: 9pt; }
+  .ch-tech .g-read svg { width: 4.4mm; height: 4.4mm; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ch-tech .g-read span.u { color: var(--blue); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -107,7 +110,7 @@
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">9 min read</span><span class="tag tag--green">Guide 01 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">9 min read</span></div><span class="kicker">Guide 01 / 14</span></div>
       <h2>Solar Panel Types Explained: <span class="hl">Mono PERC, TOPCon, and Bifacial</span></h2>
       <p class="lead">Compare Mono PERC, TOPCon and bifacial panels for your roof. Check heat loss, output, warranty, DCR rules and when rear-side gain is worth the cost.</p>
     </div>
@@ -145,14 +148,14 @@
     </table>
   </div>
   <div class="note"><strong>Takeaway:</strong> start with the roof (clear area, shade, mounting height), then compare annual units and installed price. PM Surya Ghar homes need DCR modules (₹30,000 for 1 kW, ₹60,000 for 2 kW, up to ₹78,000 for 3 kW+); the DCR premium is about ₹9–12 per Wp, and Indian makers now build N-type TOPCon cells too.</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/solar-panel-types-explained.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-panel-types-explained.html</span></div>
 </section>
 
 <!-- ============ 02 INVERTERS ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">8 min read</span><span class="tag tag--green">Guide 02 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">8 min read</span></div><span class="kicker">Guide 02 / 14</span></div>
       <h2>What Is a Solar Inverter? <span class="hl">String, Micro, and Hybrid Inverters Compared</span></h2>
       <p class="lead">Compare string, micro and hybrid solar inverters for your roof. Learn how MPPT, grid safety, sizing and warranties affect your choice in Andhra Pradesh.</p>
     </div>
@@ -190,14 +193,14 @@
     </table>
   </div>
   <div class="note"><strong>Takeaway:</strong> single-phase connections commonly allow 3 kW or sometimes 5 kW; above 5 kW, three-phase 415 V inverters balance R, Y and B. Inverters carry 8–10 years of product cover, so budget for refurbishment around years 12–15, and mount on a shaded wall with 30 cm clearance and an IP65/IP66 enclosure.</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/what-is-a-solar-inverter.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/what-is-a-solar-inverter.html</span></div>
 </section>
 
 <!-- ============ 03 BATTERY STORAGE ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">9 min read</span><span class="tag tag--green">Guide 03 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">9 min read</span></div><span class="kicker">Guide 03 / 14</span></div>
       <h2>Solar Plus Battery Storage in 2026: <span class="hl">Is a Hybrid System Worth It Yet?</span></h2>
       <p class="lead">Compare on-grid and hybrid solar for your home or business. Learn when battery backup helps, how to size essential loads and what storage does to payback.</p>
     </div>
@@ -237,14 +240,14 @@
     <div class="note note--green"><strong>Hybrid helps:</strong> homes with cuts over 1–2 hours most days, clinics with refrigeration and diagnostics, offices with servers and communications.</div>
     <div class="note note--blue"><strong>On-grid may suit:</strong> urban homes with reliable supply, cost-first homeowners using PM Surya Ghar, and day-shift factories. Fit a hybrid-capable inverter now; add a battery later.</div>
   </div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/solar-battery-storage-worth-it.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-battery-storage-worth-it.html</span></div>
 </section>
 
 <!-- ============ 04 CARPORTS ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">8 min read</span><span class="tag tag--green">Guide 04 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">8 min read</span></div><span class="kicker">Guide 04 / 14</span></div>
       <h2>Solar Carports and EV Charging: <span class="hl">Powering Your Fleet From the Roof</span></h2>
       <p class="lead">Assess solar carports for your parking area and EV chargers. Compare structural needs, space, indicative costs and grid approvals before a site quote.</p>
     </div>
@@ -281,14 +284,14 @@
     </table>
   </div>
   <div class="note"><strong>Takeaway:</strong> a carport costs 20–35% more than rooftop solar, buying shade, rain cover and chargers beside the bays. Build in phases (start with a 10-car canopy and grow as EV use grows) and let Ray2Volt handle the feasibility filing, transformer checks and net-metering approval with APSPDCL.</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/solar-carports-ev-charging.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-carports-ev-charging.html</span></div>
 </section>
 
 <!-- ============ 05 SOLAR CELL PHYSICS ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">16 min read</span><span class="tag tag--green">Guide 05 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">16 min read</span></div><span class="kicker">Guide 05 / 14</span></div>
       <h2>How a Solar Cell Works: <span class="hl">The Physics from Photons to Current</span></h2>
       <p class="lead">Follow sunlight through a silicon cell: photons, band gap, p-n junction, diode equation, Voc, fill factor and efficiency, with a worked M10 cell example.</p>
     </div>
@@ -323,14 +326,14 @@
     </div>
   </div>
   <div class="note"><strong>Takeaway:</strong> the first two losses are set by physics, and no single-junction cell escapes them. Industry progress happens in the last three: PERC, TOPCon and HJT all attack recombination, lowering <i>I</i><sub>0</sub> and so raising Voc. The cell values here are illustrative; use your own datasheet.</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/how-a-solar-cell-works-physics.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-a-solar-cell-works-physics.html</span></div>
 </section>
 
 <!-- ============ 06 MODULE I-V CURVE ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">16 min read</span><span class="tag tag--green">Guide 06 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">16 min read</span></div><span class="kicker">Guide 06 / 14</span></div>
       <h2>How a Solar Module Works: <span class="hl">Cells, Bypass Diodes and the I-V Curve</span></h2>
       <p class="lead">Follow a solar module from cell to curve: series maths, half-cut cells, the I-V maximum power point, bypass diodes, heat effects and warranty arithmetic.</p>
     </div>
@@ -373,14 +376,14 @@
     </div>
   </div>
   <div class="note"><strong>Takeaway:</strong> nameplate watts describe 25 °C cells under 1,000 W/m²; a real roof works hotter and dimmer. Under partial shade, the inverter must find the global peak: with a substring lit at 50%, the low-voltage peak (358 W) beats the high-voltage one (301 W).</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/solar-module-iv-curve-explained.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-module-iv-curve-explained.html</span></div>
 </section>
 
 <!-- ============ 07 CABLE SIZING ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">16 min read</span><span class="tag tag--green">Guide 07 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">16 min read</span></div><span class="kicker">Guide 07 / 14</span></div>
       <h2>Solar Wiring from First Principles: <span class="hl">Resistance, Voltage Drop and Cable Sizing</span></h2>
       <p class="lead">Derive solar cable sizing from Ohm's law: resistance, temperature, voltage drop, annual energy loss, ampacity, connectors, AC runs and economic cable size.</p>
     </div>
@@ -421,19 +424,19 @@
     </table>
   </div>
   <div class="note"><strong>Takeaway:</strong> size for heat, not the datasheet's 20 °C, and remember that drop, loss and connector heat all scale with current. Take ampacity and derating factors from the cable datasheet and standards such as IEC 62548, IEC 60364-7-712 and EN 50618; this guide gives the physics, not a rating table.</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/solar-dc-cable-sizing-voltage-drop.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-dc-cable-sizing-voltage-drop.html</span></div>
 </section>
 
 <!-- ============ 08 STRING SIZING (1/2) ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span><span class="tag tag--green">Guide 08 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span></div><span class="kicker">Guide 08 / 14</span></div>
       <h2>String Sizing for Solar Inverters: <span class="hl">The Temperature Mathematics of Voc, Vmp and MPPT Windows</span></h2>
       <p class="lead">Size solar strings correctly: temperature-corrected Voc and Vmp, MPPT windows, reverse current and DC/AC clipping, with a worked 50 kW inverter example.</p>
     </div>
     <div class="photo-wrap">
-      <div class="photo" style="height:62mm"><img src="../../images/blog/solar-string-sizing-temperature.jpg" alt=""></div>
+      <div class="photo" style="height:60mm"><img src="../../images/blog/solar-string-sizing-temperature.jpg" alt=""></div>
       <div class="float-chip">
         <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span>
         <div><strong>+0.27% per °C</strong><span>Voc rise for every degree colder</span></div>
@@ -484,7 +487,7 @@
     </table>
   </div>
   <div class="note note--blue"><strong>A bound, not a measurement:</strong> full-sun Voc never meets the coldest air (modules run about 30 K above ambient), but the rule stays conservative on purpose: a wrong guess destroys an inverter.</div>
-  <div class="more push"><span>Worked 50 kW example overleaf</span><strong>ray2voltsolar.com/blog/solar-string-sizing-temperature.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-string-sizing-temperature.html</span><span class="muted" style="margin-left:auto">Worked 50 kW example overleaf &rarr;</span></div>
 </section>
 
 <!-- ============ 08 STRING SIZING (2/2) ============ -->
@@ -562,12 +565,12 @@
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span><span class="tag tag--green">Guide 09 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span></div><span class="kicker">Guide 09 / 14</span></div>
       <h2>Sun Path Geometry for Solar: <span class="hl">Tilt, Azimuth and Row Spacing from First Principles</span></h2>
       <p class="lead">Derive solar declination, solar time, sun altitude, tilt and row spacing from first principles, with worked Tirupati examples that you can check yourself.</p>
     </div>
     <div class="photo-wrap">
-      <div class="photo" style="height:62mm"><img src="../../images/blog/sun-path-tilt-angle-shading-geometry.jpg" alt=""></div>
+      <div class="photo" style="height:60mm"><img src="../../images/blog/sun-path-tilt-angle-shading-geometry.jpg" alt=""></div>
       <div class="float-chip">
         <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg></span>
         <div><strong>52.9°</strong><span>noon sun on 21 Dec, Tirupati</span></div>
@@ -610,19 +613,19 @@
     </div>
   </div>
   <div class="note"><strong>Takeaway:</strong> 10° to 15° is the usual rooftop choice. Terrace parapets and water tanks cast shadows by the same rule, <i>d</i> = (<i>H</i> − <i>z</i><sub>0</sub>) cos <i>γ</i><sub>s</sub> / tan <i>α</i>, and a shadow on a lower edge does not switch a module off, because bypass diodes isolate shaded cell groups. Use a site simulation for yield claims.</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/sun-path-tilt-angle-shading-geometry.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/sun-path-tilt-angle-shading-geometry.html</span></div>
 </section>
 
 <!-- ============ 10 ENERGY YIELD (1/2) ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">16 min read</span><span class="tag tag--green">Guide 10 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">16 min read</span></div><span class="kicker">Guide 10 / 14</span></div>
       <h2>From Sunlight to Units: <span class="hl">The Mathematics of Solar Energy Yield and Performance Ratio</span></h2>
       <p class="lead">Derive solar energy yield from first principles: irradiance, plane-of-array transposition, the loss chain, performance ratio, CUF and 25-year degradation.</p>
     </div>
     <div class="photo-wrap">
-      <div class="photo" style="height:62mm"><img src="../../images/blog/solar-energy-yield-performance-ratio.jpg" alt=""></div>
+      <div class="photo" style="height:60mm"><img src="../../images/blog/solar-energy-yield-performance-ratio.jpg" alt=""></div>
       <div class="float-chip">
         <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
         <div><strong>PR 0.794</strong><span>illustrative 10 kWp rooftop</span></div>
@@ -656,7 +659,7 @@
     </div>
   </div>
   <div class="note"><strong>Temperature must be weighted by sunlight.</strong> On a worked clear day the irradiance-weighted cell temperature is 52.5 °C, giving an 8.2% loss; a simple daily average (47.6 °C) would understate it at 6.8%.</div>
-  <div class="more push"><span>Worked 10 kWp example overleaf</span><strong>ray2voltsolar.com/blog/solar-energy-yield-performance-ratio.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-energy-yield-performance-ratio.html</span><span class="muted" style="margin-left:auto">Worked 10 kWp example overleaf &rarr;</span></div>
 </section>
 
 <!-- ============ 10 ENERGY YIELD (2/2) ============ -->
@@ -736,12 +739,12 @@
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span><span class="tag tag--green">Guide 11 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span></div><span class="kicker">Guide 11 / 14</span></div>
       <h2>MPPT Explained: <span class="hl">The Calculus and Power Electronics Behind Maximum Power Point Tracking</span></h2>
       <p class="lead">How MPPT works: the calculus of dP/dV = 0, buck and boost derivations, inductor sizing, perturb and observe, incremental conductance and partial shading.</p>
     </div>
     <div class="photo-wrap">
-      <div class="photo" style="height:62mm"><img src="../../images/blog/mppt-and-dc-dc-converters-explained.jpg" alt=""></div>
+      <div class="photo" style="height:60mm"><img src="../../images/blog/mppt-and-dc-dc-converters-explained.jpg" alt=""></div>
       <div class="float-chip">
         <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
         <div><strong>dP/dV = 0</strong><span>the maximum power condition</span></div>
@@ -781,19 +784,19 @@
     </div>
   </div>
   <div class="note"><strong>Takeaway:</strong> a fixed load wastes power as the light changes; a converter whose duty cycle is steered by MPPT recovers it. Under partial shade a simple hill-climber can sit on the 35% local peak, which is why inverters run periodic global sweeps.</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/mppt-and-dc-dc-converters-explained.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/mppt-and-dc-dc-converters-explained.html</span></div>
 </section>
 
 <!-- ============ 12 INVERTER PWM ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span><span class="tag tag--green">Guide 12 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span></div><span class="kicker">Guide 12 / 14</span></div>
       <h2>How a Solar Inverter Makes AC: <span class="hl">H-Bridges, PWM, Harmonics and Grid Synchronisation</span></h2>
       <p class="lead">How a solar inverter makes AC: H-bridge switching, sinusoidal PWM, DC-link voltage, THD, LC filters, PLL grid sync and capacitor sizing, with worked examples.</p>
     </div>
     <div class="photo-wrap">
-      <div class="photo" style="height:62mm"><img src="../../images/blog/how-inverters-make-ac-pwm.jpg" alt=""></div>
+      <div class="photo" style="height:60mm"><img src="../../images/blog/how-inverters-make-ac-pwm.jpg" alt=""></div>
       <div class="float-chip">
         <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M2 12c2.5-7 5-7 7.5 0s5 7 7.5 0 3.5-5 5-3"/></svg></span>
         <div><strong>325 V</strong><span>peak of a 230 V rms supply</span></div>
@@ -832,19 +835,19 @@
     </div>
   </div>
   <div class="note note--red"><strong>Stored energy is a hazard:</strong> that 2 mF capacitor holds ½<i>CV</i>² = 159 J at 400 V. Never open an inverter; only a qualified, licensed electrician should, after the maker's discharge time has passed and de-energisation is verified.</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/how-inverters-make-ac-pwm.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-inverters-make-ac-pwm.html</span></div>
 </section>
 
 <!-- ============ 13 EARTHING ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span><span class="tag tag--green">Guide 13 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span></div><span class="kicker">Guide 13 / 14</span></div>
       <h2>Earthing and Surge Protection for Solar Plants: <span class="hl">The Physics of Fault Currents and Lightning</span></h2>
       <p class="lead">Earthing and surge protection from first principles: fault loops, rod resistance, Wenner soil tests, induced surge voltage, SPD leads and the rolling sphere.</p>
     </div>
     <div class="photo-wrap">
-      <div class="photo" style="height:62mm"><img src="../../images/blog/solar-earthing-surge-protection.jpg" alt=""></div>
+      <div class="photo" style="height:60mm"><img src="../../images/blog/solar-earthing-surge-protection.jpg" alt=""></div>
       <div class="float-chip">
         <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M6 16.33A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.2"/><path d="m13 12-3 5h4l-3 5"/></svg></span>
         <div><strong>10 kV per metre</strong><span>of SPD lead at 10 kA/µs</span></div>
@@ -885,19 +888,19 @@
     </div>
   </div>
   <div class="note note--red"><strong>Qualified electricians only:</strong> earthing, bonding and surge protection must follow IS 3043, IS 732, IEC 60364-7-712, IEC 62305, IEC 61643-31/-32 and the CEA safety regulations. Opening the DC isolator does not de-energise array-side cables, and nobody should stand near a plant's earthing in a thunderstorm.</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/solar-earthing-surge-protection.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-earthing-surge-protection.html</span></div>
 </section>
 
 <!-- ============ 14 LITHIUM BATTERY MATH ============ -->
 <section class="page ch-tech" data-chapter="Technology">
   <div class="tp-head">
     <div class="stack">
-      <div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span><span class="tag tag--green">Guide 14 / 14</span></div>
+      <div class="g-meta"><div class="tags"><span class="tag">Technology</span><span class="tag tag--gold">17 min read</span></div><span class="kicker">Guide 14 / 14</span></div>
       <h2>Lithium Battery Mathematics for Solar: <span class="hl">Capacity, C-Rate, Efficiency and Cycle Life</span></h2>
       <p class="lead">How lithium batteries store energy: Faraday's law, C-rate, internal resistance, Peukert, SOC drift, Arrhenius ageing, and how to size a home backup system.</p>
     </div>
     <div class="photo-wrap">
-      <div class="photo" style="height:62mm"><img src="../../images/blog/lithium-battery-math-for-solar.jpg" alt=""></div>
+      <div class="photo" style="height:60mm"><img src="../../images/blog/lithium-battery-math-for-solar.jpg" alt=""></div>
       <div class="float-chip">
         <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></svg></span>
         <div><strong>5.12 kWh</strong><span>16 × 3.2 V × 100 Ah LFP pack</span></div>
@@ -931,7 +934,7 @@
     </div>
   </div>
   <div class="note"><strong>Takeaway:</strong> size for energy and for surge power: a battery that is adequate on kWh can still fail on amps. Refilling one outage takes about 3.06 kWh from solar, roughly 0.7–0.8 kW of extra panels at 4–4.5 units per kW per day. Lithium batteries supplied by Ray2Volt carry a 10-year product warranty.</div>
-  <div class="more push"><span>Read the full guide</span><strong>ray2voltsolar.com/blog/lithium-battery-math-for-solar.html &rarr;</strong></div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/lithium-battery-math-for-solar.html</span></div>
 </section>
 
 <script src="../book.js"></script>
