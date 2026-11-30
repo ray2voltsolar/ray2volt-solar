@@ -16,6 +16,12 @@
 .ch-cases .tbl-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; margin-bottom: -3.5mm; }
 .ch-cases .card .list { font-size: 9pt; gap: 1.2mm; }
 .ch-cases .card .checks li { font-size: 9pt; }
+.ch-cases .photo, .ch-cases .photo-wrap { flex: none; }
+.ch-cases .photo-split { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 4mm; }
+.ch-cases .photo-split .stat-strip { grid-template-rows: 1fr 1fr; }
+.ch-cases .photo-split .stat { display: flex; flex-direction: column; justify-content: center; }
+.ch-cases .photo-split .stat:nth-child(3) { border-left: none; }
+.ch-cases .photo-split .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -164,12 +170,14 @@
     <h2>Accelerated Depreciation on Solar: <span class="hl">the 40% tax benefit explained</span></h2>
     <p class="lead">See how 40% solar depreciation on written down value affects an eligible business. Follow a worked example, the 180-day rule and the records to keep.</p>
   </div>
-  <div class="photo" style="height:52mm"><img src="../../images/blog/accelerated-depreciation-solar.jpg" alt=""></div>
-  <div class="stat-strip">
+  <div class="photo-split">
+  <div class="photo" style="height:64mm"><img src="../../images/blog/accelerated-depreciation-solar.jpg" alt=""></div>
+  <div class="stat-strip stat-strip--2">
     <div class="stat"><span class="num">40%</span><span class="label">WDV rate, section 33, Income-tax Act, 2025</span></div>
     <div class="stat"><span class="num">20%</span><span class="label">First-year rate if used under 180 days</span></div>
-    <div class="stat"><span class="num">₹7.84 L</span><span class="label">3-year tax saved on a ₹40 L, 100 kWp plant</span></div>
-    <div class="stat"><span class="num">4.5 → 3–3.5</span><span class="label">Years of payback, before and after tax effect</span></div>
+    <div class="stat"><span class="num">₹7.84 L</span><span class="label">Tax saved over 3 years on a ₹40 L, 100 kWp plant</span></div>
+    <div class="stat"><span class="num">3–3.5 yrs</span><span class="label">Payback after tax effect (4.5 yrs before)</span></div>
+  </div>
   </div>
   <table class="tbl tbl--compact">
     <thead><tr><th>Year</th><th class="num">WDV at start</th><th class="num">Rate</th><th class="num">Deduction</th><th class="num">Tax saved at 25%</th><th class="num">WDV at end</th></tr></thead>
@@ -183,7 +191,7 @@
   <div class="grid-2">
     <div class="card card--tile">
       <h4>The 180-day rule</h4>
-      <p>The financial year runs 1 April to 31 March. Used for <strong>180 days or more</strong>: full 40% in year one; commissioning by 30 September leaves time. Used for <strong>fewer than 180 days</strong>: 20%, with the rest carried in the WDV block. Plan back from DISCOM approval, meter and CEIG dates.</p>
+      <p>The financial year runs 1 April to 31 March. Used for <strong>180 days or more</strong>: full 40% in year one; commissioning by 30 September leaves time. Used for <strong>fewer than 180 days</strong>: 20%, with the rest carried in the WDV block.</p>
     </div>
     <div class="card card--panel">
       <h4>Keep an audit file</h4>
@@ -196,7 +204,7 @@
       </ul>
     </div>
   </div>
-  <div class="note"><strong>Takeaway:</strong> it is a deduction, not a grant. The business must own the plant (a RESCO developer claims it instead), and the benefit depends on taxable profit, regime (section 115BAA, MAT) and commissioning date. Ask your chartered accountant before adding it to payback.</div>
+  <div class="note"><strong>Takeaway:</strong> it is a deduction, not a grant. The business must own the plant (under RESCO the developer claims it), and the benefit depends on taxable profit, tax regime (115BAA, MAT) and commissioning date. Ask your CA first.</div>
   <div class="guide-link push"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Read the full guide: <strong>ray2voltsolar.com/blog/accelerated-depreciation-solar.html</strong></span></div>
 </section>
 
@@ -207,12 +215,14 @@
     <h2>Solar for Factories: <span class="hl">cutting manufacturing power costs</span> in India</h2>
     <p class="lead">Factory solar works best when daytime load matches output. Check roof strength, plant size, generator controls, DCR rules and project payback before you commit.</p>
   </div>
-  <div class="photo" style="height:52mm"><img src="../../images/blog/commercial-solar-for-factories.jpg" alt=""></div>
-  <div class="stat-strip">
-    <div class="stat"><span class="num">₹7.50–10.50+</span><span class="label">Billed industrial tariff per unit</span></div>
+  <div class="photo-split">
+  <div class="photo" style="height:60mm"><img src="../../images/blog/commercial-solar-for-factories.jpg" alt=""></div>
+  <div class="stat-strip stat-strip--2">
+    <div class="stat"><span class="num">₹7.50–10.50+</span><span class="label">Billed industrial grid tariff per unit</span></div>
     <div class="stat"><span class="num">₹2.50–3.50</span><span class="label">Indicative solar levelised cost per unit</span></div>
     <div class="stat"><span class="num">1,400–1,600</span><span class="label">Units per kWp a year, southern AP</span></div>
-    <div class="stat"><span class="num">₹9–12/Wp</span><span class="label">Indicative DCR module premium</span></div>
+    <div class="stat"><span class="num">₹9–12</span><span class="label">Per Wp: indicative DCR module premium</span></div>
+  </div>
   </div>
   <table class="tbl tbl--compact">
     <thead><tr><th>Plant</th><th class="num">Clear roof (sq ft)</th><th class="num">Yearly output (units)</th><th class="num">Monthly offset</th><th>Example factory use</th></tr></thead>
@@ -226,18 +236,18 @@
   <div class="grid-3">
     <div class="card">
       <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg></span>
-      <h4>Survey the shed roof</h4><p>Rails on trapezoidal crests with EPDM-sealed screws, or seam clamps with no penetrations. Allow 12 to 15 kg/m² dead load and check wind uplift.</p>
+      <h4>Survey the shed roof</h4><p>Sealed rails on trapezoidal crests or no-drill seam clamps. Allow 12–15 kg/m² dead load.</p>
     </div>
     <div class="card">
       <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-      <h4>Plan for the DG set</h4><p>A DG-solar controller keeps the generator above 30% to 35% load and blocks reverse power. Daytime outage diesel savings of up to 60% are possible.</p>
+      <h4>Plan for the DG set</h4><p>A DG-solar controller holds 30–35% generator load; up to 60% daytime diesel savings.</p>
     </div>
     <div class="card">
       <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-      <h4>Build in safe access</h4><p>FRP or GI walkways, stainless lifelines and ridge water points. Dusty sites may need cleaning every 12 to 15 days.</p>
+      <h4>Build in safe access</h4><p>Walkways, stainless lifelines, ridge water points; clean dusty sites every 12–15 days.</p>
     </div>
   </div>
-  <div class="note"><strong>Takeaway:</strong> if the factory’s minimum daytime demand exceeds the plant’s peak output, it can use nearly 100% of generation on site with no batteries. Bring 12 months of HT or LT bills, a shade survey, a roof structure check and transformer headroom to the audit.</div>
+  <div class="note"><strong>Takeaway:</strong> if minimum daytime demand exceeds the plant’s peak output, the factory uses nearly 100% of generation with no batteries. Bring 12 months of HT/LT bills to the audit.</div>
   <div class="guide-link push"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Read the full guide: <strong>ray2voltsolar.com/blog/commercial-solar-for-factories.html</strong></span></div>
 </section>
 
@@ -1017,6 +1027,10 @@
     </div>
   </div>
   <div class="note"><strong>Takeaway:</strong> BloombergNEF Tier-1 is a bankability measure used by lenders; it does not certify an individual panel’s quality. After the June 2026 ALMM List-II shift, check cell origin as well as the module listing, then compare the exact model, datasheet, serials and warranty support.</div>
+  <div class="cta-band cta-band--dark">
+    <div><h3>Get a site-specific proposal</h3><p>Send a recent power bill and roof dimensions. We size the plant, name the exact panel and inverter models, and state every generation assumption.</p></div>
+    <div class="stack" style="align-items:flex-end"><span class="btn btn-gold">+91 96660 68140</span><span class="fine">ray2voltsolar.com · Srikalahasti HQ</span></div>
+  </div>
   <div class="guide-link push"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Read the full guide: <strong>ray2voltsolar.com/blog/tier-1-solar-panel-brands-india.html</strong></span></div>
 </section>
 

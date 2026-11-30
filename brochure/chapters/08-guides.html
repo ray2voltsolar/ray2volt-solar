@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="../book.css">
 <style>
   .ch-guide .g-meta { display: flex; align-items: center; justify-content: space-between; }
-  .ch-guide .g-hero { align-items: stretch; }
+  .ch-guide .g-hero { align-items: stretch; grid-template-columns: 0.9fr 1.1fr; gap: 6mm; }
   .ch-guide .g-hero .photo { height: 100%; min-height: 62mm; }
-  .ch-guide .g-read { display: flex; align-items: center; gap: 3mm; padding-top: 3mm; border-top: 1px solid var(--line); font-family: var(--font-heading); font-size: 9pt; }
-  .ch-guide .g-read strong { display: block; font-size: 9.5pt; }
+  .ch-guide .g-read { display: flex; align-items: center; gap: 2.4mm; padding-top: 2.6mm; border-top: 1px solid var(--line); font-family: var(--font-heading); font-size: 9pt; }
+  .ch-guide .g-read svg { width: 4.4mm; height: 4.4mm; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .ch-guide .g-read span.u { color: var(--blue); font-weight: 600; }
   .ch-guide .g-q { list-style: none; display: flex; flex-direction: column; gap: 1.6mm; font-size: 9.5pt; }
   .ch-guide .g-q b { color: var(--blue); font-family: var(--font-heading); margin-right: 1.5mm; }
@@ -114,18 +114,12 @@
     <div class="card card--panel">
       <span class="kicker">What you'll learn</span>
       <ul class="checks checks--col">
-        <li>The five parts: panels, frame, inverter, DCDB/ACDB switchgear and the bi-directional meter</li>
+        <li>The five parts, from panels and frame to inverter, switchgear and meter</li>
         <li>How daylight on silicon becomes AC power at your distribution board</li>
         <li>How net metering records imports and surplus exports separately</li>
-        <li>How much shade-free roof each kW needs, and why an on-grid inverter stops in a power cut</li>
+        <li>How much shade-free roof each kW needs, and what a 3 kW plant makes</li>
       </ul>
     </div>
-  </div>
-  <div class="stat-strip">
-    <div class="stat"><span class="num">4–4.5</span><span class="label">units per kW a day, annual average</span></div>
-    <div class="stat"><span class="num">1,400–1,600</span><span class="label">units per kW a year</span></div>
-    <div class="stat"><span class="num">80–100 sq ft</span><span class="label">clear roof per kW</span></div>
-    <div class="stat"><span class="num">12–13.5</span><span class="label">units a day from a 3 kW system</span></div>
   </div>
   <table class="tbl tbl--compact">
     <thead><tr><th>Equipment</th><th>Job in the system</th><th>Planning lifespan</th><th>Written cover</th></tr></thead>
@@ -139,10 +133,7 @@
     </tbody>
   </table>
   <div class="note"><strong>Takeaway:</strong> a standard on-grid system needs no large battery and stops when the grid fails, because anti-islanding protection keeps line workers safe. If you need lights and fans during cuts, specify a hybrid inverter with a compatible battery and an isolated backup circuit.</div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-rooftop-solar-works.html</span></div>
-  </div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-rooftop-solar-works.html</span></div>
 </section>
 
 <!-- ============ 02 ON-GRID VS OFF-GRID VS HYBRID ============ -->
@@ -166,12 +157,12 @@
         <li>How each system connects: net meter, stand-alone batteries, or both</li>
         <li>What each one does in a power cut, and why grid-tied output must stop</li>
         <li>Which homes can claim PM Surya Ghar (off-grid cannot)</li>
-        <li>A four-step way to choose: log outages, name your purpose, compare costs, check roof and load</li>
+        <li>A four-step way to choose from your outages, purpose, costs and roof</li>
       </ul>
     </div>
   </div>
   <table class="tbl tbl--compact">
-    <thead><tr><th>Point to compare</th><th>On-grid with meter</th><th>Off-grid stand-alone</th><th>Hybrid with battery</th></tr></thead>
+    <thead><tr><th style="width:32mm">Point to compare</th><th>On-grid with meter</th><th>Off-grid stand-alone</th><th>Hybrid with battery</th></tr></thead>
     <tbody>
       <tr><td><strong>Utility connection</strong></td><td>Through a bi-directional meter</td><td>No utility connection</td><td>Metered grid link plus separate backup board</td></tr>
       <tr><td><strong>Battery</strong></td><td>None; the grid fills supply gaps</td><td>Large lead-acid or lithium bank required</td><td>Integrated lithium iron phosphate bank</td></tr>
@@ -179,15 +170,11 @@
       <tr><td><strong>Net meter and export</strong></td><td>Approved daytime surplus can export</td><td>No export; surplus may go unused</td><td>Surplus exports after loads and charging</td></tr>
       <tr><td><strong>PM Surya Ghar (homes)</strong></td><td>Up to ₹78,000 for an eligible 3 kW+ plant</td><td>No central home assistance</td><td>Eligible solar part; battery cost excluded</td></tr>
       <tr><td><strong>Relative starting cost</strong></td><td>Usually lowest</td><td>Medium to high with storage</td><td>Usually highest</td></tr>
-      <tr><td><strong>Payback planning</strong></td><td>Homes: typically 4 to 5 years after subsidy, subject to audit</td><td>Calculate for the site and diesel displaced</td><td>Calculate storage and backup value</td></tr>
-      <tr><td><strong>Typical location</strong></td><td>Homes with under 1 to 2 hours of cuts a month</td><td>Farms or lodges beyond a supply line</td><td>Homes or businesses that need backup</td></tr>
-    </tbody>
+      <tr><td><strong>Payback planning</strong></td><td>Homes: typically 4 to 5 years after subsidy</td><td>Calculate for the site and diesel displaced</td><td>Calculate storage and backup value</td></tr>
+          </tbody>
   </table>
-  <div class="note"><strong>Takeaway:</strong> for a home with reliable grid power, start by comparing an on-grid estimate with your bill and roof survey before pricing storage. If you do add a battery, ask for its usable kWh, continuous power and a realistic run-time calculation; Ray2Volt's lithium-ion battery warranty is 10 years.</div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/on-grid-vs-off-grid-vs-hybrid-solar.html</span></div>
-  </div>
+  <div class="note"><strong>Takeaway:</strong> for a home with reliable grid power, start by comparing an on-grid estimate with your bill and roof survey before pricing storage. On-grid suits homes with under 1 to 2 hours of cuts a month; if you add a battery, ask for its usable kWh and a realistic run-time.</div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/on-grid-vs-off-grid-vs-hybrid-solar.html</span></div>
 </section>
 
 <!-- ============ 03 HOW TO SIZE ============ -->
@@ -211,7 +198,7 @@
         <li>Why kW (plant capacity) and units (kWh of energy) are different numbers</li>
         <li>How to turn 12 months of bills into a capacity estimate</li>
         <li>How much shade-free roof each size needs</li>
-        <li>Why APSPDCL sanctioned load, and single or three-phase supply, can cap the size</li>
+        <li>Why sanctioned load and phase can cap the plant size</li>
       </ul>
     </div>
   </div>
@@ -230,11 +217,8 @@
       <tr><td><strong>Bungalow or large facility</strong><br>Central AC, car EV charger, borewell</td><td class="num">1,100–1,400</td><td class="num">10 kW</td><td class="num">800–1,000 sq ft</td><td class="num">40.0–45.0</td><td class="num">₹78,000 (homes)</td></tr>
     </tbody>
   </table>
-  <div class="note"><strong>Takeaway, avoid two sizing errors:</strong> filling every part of the roof (surplus exports settle at about ₹2.50 to ₹3.00 a unit, while a unit you use yourself avoids ₹6.00 to ₹9.50), and sizing from the May bill alone. A home using 800 units in May and 250 in December may be better served by 4 to 5 kW than 8 kW.</div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-to-size-a-solar-system.html</span></div>
-  </div>
+  <div class="note"><strong>Takeaway, avoid two sizing errors:</strong> filling every part of the roof (surplus exports settle at about ₹2.50 to ₹3.00 a unit; a unit you use yourself avoids ₹6.00 to ₹9.50), and sizing from the May bill alone.</div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-to-size-a-solar-system.html</span></div>
 </section>
 
 <!-- ============ 04 MAINTENANCE ============ -->
@@ -256,17 +240,11 @@
       <span class="kicker">What you'll learn</span>
       <ul class="checks checks--col">
         <li>How dust can cut output by an estimated 5% to 20%</li>
-        <li>When to wash: 6–8 AM or after 5:30 PM, never on hot glass</li>
-        <li>Which water and tools to use, and which to keep off the glass</li>
-        <li>The yearly checks: earthing, MC4 connectors, inverter cooling and logs</li>
+        <li>When to wash: 6–8 AM or after 5:30 PM, not on 55–68°C midday glass</li>
+        <li>Why low-TDS water (under 100 ppm) and a soft brush protect the glass</li>
+        <li>Yearly checks: earthing below 5 ohms, MC4 connectors, inverter logs</li>
       </ul>
     </div>
-  </div>
-  <div class="stat-strip">
-    <div class="stat"><span class="num">55–68°C</span><span class="label">panel glass at midday; cold water can crack it</span></div>
-    <div class="stat"><span class="num">&lt;100 ppm</span><span class="label">TDS water for the glass; borewell can be 300–800</span></div>
-    <div class="stat"><span class="num">&lt;5 ohms</span><span class="label">earth resistance to aim for</span></div>
-    <div class="stat"><span class="num">15–20 days</span><span class="label">starting wash cycle, dry-season home roof</span></div>
   </div>
   <table class="tbl tbl--compact">
     <thead><tr><th>Season and interval</th><th>Work to plan</th><th>What to inspect</th><th>What to avoid</th></tr></thead>
@@ -278,10 +256,7 @@
     </tbody>
   </table>
   <div class="note note--red"><strong>Roof safety:</strong> strings can run at 300 V to 800 V DC. Stay off a wet or sloping roof, never stand on modules, and don't open a junction box or touch a damaged cable; call a qualified solar technician. Keep the maintenance record: it supports any warranty claim.</div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-panel-maintenance-guide.html</span></div>
-  </div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-panel-maintenance-guide.html</span></div>
 </section>
 
 <!-- ============ 05 WARRANTIES ============ -->
@@ -304,16 +279,10 @@
       <ul class="checks checks--col">
         <li>The three layers: product defects, panel output and installer workmanship</li>
         <li>What a 30-year performance figure does, and doesn't, protect</li>
-        <li>Actions that can make a claim fail: hot-panel washing, rewiring, unreadable serial labels</li>
-        <li>How to file: capture evidence, call the EPC, submit the RMA, confirm the remedy</li>
+        <li>Actions that can make a claim fail</li>
+        <li>How to file a claim, from evidence to RMA</li>
       </ul>
     </div>
-  </div>
-  <div class="stat-strip">
-    <div class="stat"><span class="num">12 yrs</span><span class="label">panel product cover</span></div>
-    <div class="stat"><span class="num">30 yrs</span><span class="label">panel performance cover</span></div>
-    <div class="stat"><span class="num">8–10 yrs</span><span class="label">string inverter, by model</span></div>
-    <div class="stat"><span class="num">10 yrs</span><span class="label">lithium-ion battery</span></div>
   </div>
   <table class="tbl tbl--compact">
     <thead><tr><th>Part or cover</th><th>Term to check</th><th>Typical covered fault</th><th>Typical exclusion</th></tr></thead>
@@ -327,10 +296,7 @@
     </tbody>
   </table>
   <div class="note"><strong>Takeaway:</strong> keep the GST invoice, serial list, net-meter approval, single-line diagram and warranty certificates in one commissioning folder, and photograph serial labels at handover. A low bill alone doesn't prove degradation; rule out dirt, shade and grid downtime first.</div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-panel-warranties-decoded.html</span></div>
-  </div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-panel-warranties-decoded.html</span></div>
 </section>
 
 <!-- ============ 06 CHOOSING AN INSTALLER (1/2) ============ -->
@@ -351,9 +317,9 @@
     <div class="card card--panel">
       <span class="kicker">What you'll learn</span>
       <ul class="checks checks--col">
-        <li>Why wiring, structure and protection matter as much as the panels over 25 to 30 years</li>
+        <li>Why wiring, structure and protection matter as much as panels</li>
         <li>Why subsidy needs a registered PM Surya Ghar vendor and DCR modules</li>
-        <li>What a low-cost contractor, an aggregator and a full-service EPC typically include</li>
+        <li>What contractors, aggregators and full-service EPCs include</li>
         <li>How to tie each payment to a completed stage</li>
       </ul>
     </div>
@@ -378,7 +344,6 @@
       <tr><td><strong>Fault support</strong></td><td>Check for a named local contact</td><td>May start through a call centre</td><td>Local team, proposed 24–48 hour response, monitoring</td></tr>
     </tbody>
   </table>
-  <div class="note push"><strong>Why two quotes differ by ₹20,000 to ₹50,000:</strong> compare structure gauge, switchgear, solar DC cable, net-metering charges and service terms. A lower figure may leave out fees or use cheaper balance-of-system parts. Ask both bidders for an itemised list before judging price.</div>
 </section>
 
 <!-- ============ 06 CHOOSING AN INSTALLER (2/2) ============ -->
@@ -436,14 +401,11 @@
     </div>
     <div class="stack">
       <div class="note"><strong>Subsidy check:</strong> the PM Surya Ghar implementation period runs to 31 March 2027. For a home system of 3 kW or more, central assistance is capped at ₹78,000. Non-DCR modules and unapproved imports do not qualify.</div>
-      <div class="note note--blue"><strong>Check delivered panels:</strong> match each module's RFID or serial details with its flash test sheet (date, rated wattage, cell origin), then check the model against the applicable MNRE ALMM list.</div>
-      <div class="note note--red"><strong>Be wary of</strong> a claim of “zero electricity bills forever” without a load audit. Ask for a revised written scope before you commit.</div>
+      <div class="note note--blue"><strong>Check delivered panels:</strong> match each serial with its flash test sheet, then check the model against the MNRE ALMM list.</div>
+      <div class="note note--red"><strong>Why two quotes differ by ₹20,000 to ₹50,000:</strong> compare structure gauge, switchgear, solar DC cable, net-metering charges and service terms. Be wary of “zero electricity bills forever” without a load audit.</div>
     </div>
   </div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-to-choose-a-solar-installer.html</span></div>
-  </div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-to-choose-a-solar-installer.html</span></div>
 </section>
 
 <!-- ============ 07 NET METERING (1/2) ============ -->
@@ -531,10 +493,7 @@
     <div class="card card--panel"><h4>Exceeding sanctioned load</h4><p>Single-phase homes are the up-to-3 kW example; ask about three-phase for 4 kW+.</p></div>
     <div class="card card--panel"><h4>Buying a meter early</h4><p>Check approval first; feasibility 5–10 days and inspection about 10–15 days are planning estimates.</p></div>
   </div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/net-metering-andhra-pradesh.html</span></div>
-  </div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/net-metering-andhra-pradesh.html</span></div>
 </section>
 
 <!-- ============ 08 PM SURYA GHAR SUBSIDY ============ -->
@@ -557,7 +516,7 @@
       <ul class="checks checks--col">
         <li>How much each home system size receives, and where the grant caps</li>
         <li>Who qualifies: domestic connections only, not commercial or industrial</li>
-        <li>Why a registered vendor and DCR modules made with Indian cells are required</li>
+        <li>Why a registered vendor and DCR modules are required</li>
         <li>How the DISCOM meter and commissioning records unlock the payment</li>
       </ul>
     </div>
@@ -568,7 +527,7 @@
     <div class="stat"><span class="num hl-gold">₹78,000</span><span class="label">cap, reached at 3 kW and above</span></div>
     <div class="stat"><span class="num">31 Mar 2027</span><span class="label">end of the implementation period</span></div>
   </div>
-  <table class="tbl">
+  <table class="tbl tbl--compact">
     <thead><tr><th>System size</th><th>Approximate clear roof</th><th>Central home grant</th><th class="num">Est. units a month</th><th class="num">Indicative bill before solar</th></tr></thead>
     <tbody>
       <tr><td><strong>1 kW</strong></td><td>80 to 100 sq ft</td><td>₹30,000</td><td class="num">120–135</td><td class="num">₹800–₹1,500</td></tr>
@@ -580,13 +539,10 @@
     </tbody>
   </table>
   <div class="grid-2">
-    <div class="note"><strong>Takeaway:</strong> the grant stops rising at 3 kW. Install 5 or 10 kW if your roof, sanctioned load and approvals allow, but size from your bill, not the subsidy. If your connection is sanctioned for 2 kW, ask the DISCOM to raise it before a 3 kW install.</div>
-    <div class="note note--blue"><strong>Business connections</strong> can't claim this home grant. Accelerated depreciation may apply at 40% on written down value under section 33 of the Income-tax Act, 2025; confirm with your chartered accountant.</div>
+    <div class="note"><strong>Takeaway:</strong> the grant stops rising at 3 kW, so size from your bill, not the subsidy. A 2 kW sanctioned load must be raised before a 3 kW install.</div>
+    <div class="note note--blue"><strong>Business connections</strong> can't claim this home grant; 40% accelerated depreciation (section 33, Income-tax Act, 2025) may apply. Ask your CA.</div>
   </div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/pm-surya-ghar-subsidy-guide.html</span></div>
-  </div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/pm-surya-ghar-subsidy-guide.html</span></div>
 </section>
 
 <!-- ============ 09 HOW TO APPLY (1/2) ============ -->
@@ -637,12 +593,12 @@
     <p>Visit the official portal, pmsuryaghar.gov.in, with legible scans or photos. PDF or JPEG files under 2 MB are a useful target; check current upload limits when you apply.</p>
   </div>
   <div class="grid-3">
-    <div class="card"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8H8M16 12H8M12 16H8"/></svg></span><h4>Latest electricity bill</h4><p>The active domestic service or consumer number and sanctioned load, entered exactly as printed.</p></div>
-    <div class="card"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><h4>Identity and address</h4><p>Aadhaar and the mobile number used for OTP. The name should agree with the connection record.</p></div>
-    <div class="card"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg></span><h4>Bank proof</h4><p>Cancelled cheque or passbook front with holder, number and IFSC. Confirm Aadhaar seeding for DBT.</p></div>
-    <div class="card"><span class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><h4>Roof photograph</h4><p>A clear daytime view of the usable terrace and nearby shade. The installer still measures on site.</p></div>
-    <div class="card"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><h4>Property record</h4><p>Tax receipt, sale deed or other ownership proof, if the portal or DISCOM asks for roof rights.</p></div>
-    <div class="card card--gold"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h4>Apartments and RWAs</h4><p>An owner with exclusive roof rights can apply. An RWA can seek ₹18,000 per kWp for common areas, within the 500 kW society cap.</p></div>
+    <div class="card"><div class="row"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8H8M16 12H8M12 16H8"/></svg></span><h4>Latest electricity bill</h4></div><p>The active domestic service or consumer number and sanctioned load, entered exactly as printed.</p></div>
+    <div class="card"><div class="row"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><h4>Identity and address</h4></div><p>Aadhaar and the mobile number used for OTP. The name should agree with the connection record.</p></div>
+    <div class="card"><div class="row"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg></span><h4>Bank proof</h4></div><p>Cancelled cheque or passbook front with holder, number and IFSC. Confirm Aadhaar seeding for DBT.</p></div>
+    <div class="card"><div class="row"><span class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><h4>Roof photograph</h4></div><p>A clear daytime view of the usable terrace and nearby shade. The installer still measures on site.</p></div>
+    <div class="card"><div class="row"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><h4>Property record</h4></div><p>Tax receipt, sale deed or other ownership proof, if the portal or DISCOM asks for roof rights.</p></div>
+    <div class="card card--gold"><div class="row"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h4>Apartments and RWAs</h4></div><p>An owner with exclusive roof rights can apply. An RWA can seek ₹18,000 per kWp for common areas, within the 500 kW society cap.</p></div>
   </div>
   <div class="section-head">
     <span class="kicker">Four details that commonly hold up applications</span>
@@ -653,11 +609,8 @@
     <div class="card card--panel"><h4>Earthing outside the requirement</h4><p>Resistance above 5 ohms may fail inspection. Have the installer measure, document and correct it before requesting the net meter.</p></div>
     <div class="card card--panel"><h4>Non-DCR panels</h4><p>A cheap imported-cell panel can't be substituted into a subsidised DCR design. Check the delivered model and serials against the portal submission.</p></div>
   </div>
-  <div class="note"><strong>Takeaway:</strong> you usually pay the installer by contract milestones first; the eligible grant, up to ₹78,000, reaches your verified bank account after inspection, net-meter work and portal records are complete. Keep your application number handy when asking for updates.</div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-to-apply-pm-surya-ghar.html</span></div>
-  </div>
+  <div class="note"><strong>Takeaway:</strong> you usually pay the installer by contract milestones first; the eligible grant, up to ₹78,000, reaches your verified bank account after inspection, net-meter work and portal records are complete.</div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/how-to-apply-pm-surya-ghar.html</span></div>
 </section>
 
 <!-- ============ 10 DCR VS NON-DCR ============ -->
@@ -678,38 +631,34 @@
     <div class="card card--panel">
       <span class="kicker">What you'll learn</span>
       <ul class="checks checks--col">
-        <li>What DCR and ALMM each mean, and how List-I (modules) and List-II (cells) apply</li>
-        <li>What the June 2026 List-II shift changed for new grid-connected projects</li>
+        <li>What DCR means, and how ALMM List-I and List-II apply</li>
+        <li>What the June 2026 List-II shift changed</li>
         <li>How much more to budget for DCR modules</li>
         <li>The documents to check before panels are ordered and fitted</li>
       </ul>
     </div>
   </div>
-  <div class="stat-strip">
-    <div class="stat"><span class="num">₹9–12</span><span class="label">per Wp, indicative DCR premium by brand</span></div>
-    <div class="stat"><span class="num">₹9,000–12,000</span><span class="label">per kWp over non-DCR modules</span></div>
+  <div class="stat-strip stat-strip--3">
+    <div class="stat"><span class="num">₹9–12 per Wp</span><span class="label">indicative DCR premium by brand, or ₹9,000–12,000 per kWp</span></div>
     <div class="stat"><span class="num">₹78,000</span><span class="label">home subsidy at stake if panels aren't DCR</span></div>
     <div class="stat"><span class="num">June 2026</span><span class="label">ALMM List-II compliance shift</span></div>
   </div>
   <table class="tbl tbl--compact">
-    <thead><tr><th>Module option</th><th>Cells made</th><th>Modules assembled</th><th>PM Surya Ghar</th><th>Approx. cost</th><th>Typical use</th></tr></thead>
+    <thead><tr><th>Module option</th><th>Cells</th><th>Modules</th><th>PM Surya Ghar</th><th>Approx. cost</th><th>Typical use</th></tr></thead>
     <tbody>
       <tr><td><strong>DCR</strong>, with ALMM List-I and List-II checks</td><td>India</td><td>India</td><td>Eligible when all other conditions are met</td><td>About ₹9–12/Wp above non-DCR</td><td>Subsidised homes, government tenders, new C&amp;I</td></tr>
-      <tr><td><strong>Non-DCR</strong>, List-I module only</td><td>Imported</td><td>India</td><td>Ineligible</td><td>Baseline</td><td>Legacy projects or private off-grid use, per project rules</td></tr>
+      <tr><td><strong>Non-DCR</strong>, List-I module only</td><td>Imported</td><td>India</td><td>Ineligible</td><td>Baseline</td><td>Legacy or private off-grid use</td></tr>
       <tr><td><strong>Imported module</strong> outside ALMM</td><td>Imported</td><td>Imported</td><td>Ineligible</td><td>Potentially lowest</td><td>Captive off-grid without grid sync, where permitted</td></tr>
     </tbody>
   </table>
   <div class="grid-2">
     <div class="card card--panel">
       <h4>Ray2Volt's position</h4>
-      <p>We quote verified DCR panels for new residential and C&amp;I projects unless an exemption is confirmed, with a 12-year panel product warranty, 30-year performance warranty, 8 to 10 year inverter warranty by model and 5 years of free workmanship and balance-of-system service.</p>
+      <p>We quote verified DCR panels for new residential and C&amp;I projects unless an exemption is confirmed, with 12-year product and 30-year performance cover on panels.</p>
     </div>
-    <div class="note"><strong>Takeaway:</strong> compare panel quality separately from origin, and check the delivered module and cell serial numbers against the DCR documents. A sales promise that “the subsidy will be arranged” can't replace those records.</div>
+    <div class="note"><strong>Takeaway:</strong> judge quality separately from origin, and check delivered module and cell serials against the DCR documents. A promise that “the subsidy will be arranged” can't replace them.</div>
   </div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/dcr-vs-non-dcr-almm.html</span></div>
-  </div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/dcr-vs-non-dcr-almm.html</span></div>
 </section>
 
 <!-- ============ 11 SOLAR LOANS ============ -->
@@ -733,17 +682,16 @@
         <li>Collateral-free 10-year loans for PM Surya Ghar homes up to 3 kW</li>
         <li>How to test the EMI against a cautious bill-saving estimate</li>
         <li>Whether the subsidy can prepay principal and shorten the loan</li>
-        <li>The documents banks ask for, and the right order to apply in</li>
+        <li>Documents banks ask for: ID, property, bills, income, EPC quote</li>
       </ul>
     </div>
   </div>
   <div class="stack">
-    <span class="kicker">Worked example: a 3 kW on-grid home in Andhra Pradesh</span>
-    <div class="stat-strip">
+    <span class="kicker">Worked example: a 3 kW on-grid home making 360–400 units a month</span>
+    <div class="stat-strip stat-strip--3">
       <div class="stat"><span class="num">₹3,200</span><span class="label">monthly bill before solar</span></div>
       <div class="stat"><span class="num">₹2,600–3,000</span><span class="label">cut each cycle (80–90% of the bill)</span></div>
       <div class="stat"><span class="num">₹2,400–2,800</span><span class="label">estimated EMI, 5-year loan at an illustrative 8%</span></div>
-      <div class="stat"><span class="num">360–400</span><span class="label">units a month from the system</span></div>
     </div>
   </div>
   <table class="tbl tbl--compact">
@@ -755,23 +703,8 @@
       <tr><td><strong>MSME or SIDBI</strong> green energy finance</td><td>Lender-specific</td><td>₹10 lakhs to ₹5 crores</td><td>Equipment, possible business security</td><td>5 to 10 years</td></tr>
     </tbody>
   </table>
-  <div class="grid-2">
-    <div class="card card--panel">
-      <h4>Documents to prepare</h4>
-      <ul class="list small">
-        <li>Aadhaar and PAN for applicant and any co-applicant</li>
-        <li>Property tax receipt, sale deed or assessment</li>
-        <li>Last three electricity bills with service number and sanctioned load</li>
-        <li>Salary slips and Form 16, or two years of ITRs and bank statements</li>
-        <li>Technical quotation and roof feasibility from the EPC</li>
-      </ul>
-    </div>
-    <div class="note"><strong>Takeaway:</strong> add the remaining grid bill to the EMI to see your true monthly outgo, and allow for cloudy months and fixed charges. If the full ₹78,000 subsidy arrives, ask whether paying it against principal shortens the loan or lowers later EMIs, and whether there's a fee.</div>
-  </div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-loans-in-india.html</span></div>
-  </div>
+  <div class="note"><strong>Takeaway:</strong> add the remaining grid bill to the EMI to see your true monthly outgo, and allow for cloudy months and fixed charges. If the full ₹78,000 subsidy arrives, ask whether paying it against principal shortens the loan or lowers later EMIs, and whether there's a fee.</div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/solar-loans-in-india.html</span></div>
 </section>
 
 <!-- ============ 12 READ YOUR BILL ============ -->
@@ -792,9 +725,9 @@
     <div class="card card--panel">
       <span class="kicker">What you'll learn</span>
       <ul class="checks checks--col">
-        <li>The difference between energy charges (kWh or kVAh) and demand charges (kVA)</li>
+        <li>Energy charges (kWh or kVAh) versus demand charges (kVA)</li>
         <li>Which bill lines solar cuts, and which normally stay</li>
-        <li>How time-of-day slots and power factor change the value of a solar unit</li>
+        <li>How time-of-day slots and power factor change a unit's value</li>
         <li>Why 12 months of bills, not one, should size a business plant</li>
       </ul>
     </div>
@@ -815,10 +748,7 @@
     <div class="note note--blue"><strong>Size check:</strong> rooftop capacity is often limited to about 80% to 100% of sanctioned load (LT) or CMD (HT). For a first estimate allow 4.0 to 4.5 units per kWp a day; get DISCOM feasibility before treating any size as final.</div>
     <div class="note"><strong>Takeaway:</strong> a normal on-grid plant cuts daytime energy and the charges tied to those units, but not contracted demand. On a kVAh bill, have the APFC bank inspected and retuned when solar is commissioned.</div>
   </div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/read-your-electricity-bill.html</span></div>
-  </div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/read-your-electricity-bill.html</span></div>
 </section>
 
 <!-- ============ 13 ROI & PAYBACK ============ -->
@@ -842,14 +772,13 @@
         <li>What determines payback: units produced and the grid charges they replace</li>
         <li>A home calculation with the PM Surya Ghar subsidy</li>
         <li>How businesses factor in daytime load and 40% depreciation</li>
-        <li>Costs to include: dust losses, degradation, cleaning, an inverter around years 9–10</li>
+        <li>Later costs: dust, cleaning and an inverter around years 9–10</li>
       </ul>
     </div>
   </div>
   <div class="stack">
-    <span class="kicker">Worked example: a Tirupati district home, 350–450 units a month</span>
-    <div class="stat-strip">
-      <div class="stat"><span class="num">3 kW</span><span class="label">on-grid, on 240–300 sq ft of shade-free roof</span></div>
+    <span class="kicker">Worked example: a 3 kW plant for a Tirupati district home using 350–450 units a month</span>
+    <div class="stat-strip stat-strip--3">
       <div class="stat"><span class="num">4,350</span><span class="label">units a year (example range 4,200–4,500)</span></div>
       <div class="stat"><span class="num">₹32,600–35,000</span><span class="label">annual savings at an illustrative ₹7.50 a unit</span></div>
       <div class="stat"><span class="num">4–5 yrs</span><span class="label">typical payback after the ₹78,000 subsidy</span></div>
@@ -866,11 +795,8 @@
       <tr><td><strong>Panel / inverter cover</strong></td><td colspan="3">12-year product and 30-year performance on panels; inverters 8 to 10 years by model</td></tr>
     </tbody>
   </table>
-  <div class="note"><strong>Look beyond year five:</strong> one illustrative calculation puts 25-year avoided grid charges for a 3 kW home above ₹8,00,000. Treat it as a scenario to test against your tariff, output and future costs, not a promised saving. Dust left through dry periods may cut output 5% to 15%, so budget for cleaning.</div>
-  <div class="g-read push">
-    <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-    <div><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/rooftop-solar-roi-payback.html</span></div>
-  </div>
+  <div class="note"><strong>Look beyond year five:</strong> one illustrative calculation puts 25-year avoided grid charges for a 3 kW home above ₹8,00,000. Treat it as a scenario to test against your tariff, output and future costs, not a promised saving.</div>
+  <div class="g-read push"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><strong>Read the full guide</strong><span class="u">ray2voltsolar.com/blog/rooftop-solar-roi-payback.html</span></div>
 </section>
 
 <!-- ============ 14 TIRUPATI (1/2) ============ -->
@@ -894,7 +820,7 @@
         <li>Local sun: 5.2 to 5.6 kWh/m²/day and 300+ sunny days a year</li>
         <li>How monthly output swings from March peaks to the Northeast Monsoon</li>
         <li>What 3, 5 and 10 kWp layouts need and produce</li>
-        <li>The five APSPDCL net-metering steps, and how to plan for dust and wind</li>
+        <li>APSPDCL steps, and planning for dust and wind</li>
       </ul>
     </div>
   </div>
@@ -924,8 +850,7 @@
   <div class="section-head">
     <span class="kicker">Guide 14 · continued</span>
     <h2>Three sizes, five steps and <span class="hl">local conditions</span></h2>
-    <p>Start with recent bills and measured clear roof area; final capacity should come from an audit of your load and shade.</p>
-  </div>
+      </div>
   <div class="grid-3">
     <div class="card card--accent">
       <span class="tag">Smaller home load</span>
@@ -958,7 +883,7 @@
       <h3>Plan for dust, wind and animals</h3>
       <div class="card card--panel"><h4>Dust from roads and quarries</h4><p>Red soil and quarry dust may cut output by an illustrative 8% to 15%. Try a 10 to 14 day cleaning cycle in dry weather, with clean water on cool panels.</p></div>
       <div class="card card--panel"><h4>Wind-rated supports and safe cables</h4><p>Ask for a structure designed for the site's wind load, and cable routes protected in conduit or tray.</p></div>
-      <div class="note note--blue"><strong>Check the bill first:</strong> capacity can't exceed sanctioned load under the rule cited. For a 2 kW connection and a 3 kW plan, ask APSPDCL for a load extension first. Full cycle: about 3 to 4 weeks with a registered vendor.</div>
+      <div class="note note--blue"><strong>Check the bill first:</strong> capacity can't exceed sanctioned load under the rule cited. For a 2 kW connection and a 3 kW plan, ask APSPDCL for a load extension first.</div>
     </div>
   </div>
   <div class="cta-band push">
