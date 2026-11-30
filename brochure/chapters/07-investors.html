@@ -24,6 +24,7 @@
 .ch-inv .col-labels { display: flex; gap: 2mm; font-size: 7pt; color: var(--muted); font-family: var(--font-heading); }
 .ch-inv .col-labels span { flex: 1; text-align: center; }
 .ch-inv .barrow { display: grid; grid-template-columns: 34mm 1fr 22mm; gap: 3mm; align-items: center; font-size: 8.8pt; }
+.ch-inv .split--wide { grid-template-columns: 1.45fr 0.55fr; }
 .ch-inv .barrow .v { text-align: right; font-family: var(--font-heading); font-weight: 700; color: var(--ink); font-size: 8.8pt; }
 </style>
 </head>
@@ -180,7 +181,7 @@
     <h2>From sunlight to <span class="hl">your payout</span></h2>
     <p>The flow of money from generation to profit distribution in the illustrative 500 kWp example.</p>
   </div>
-  <table class="tbl">
+  <table class="tbl tbl--compact">
     <thead><tr><th>Line item</th><th>Calculation</th><th class="num">Amount</th></tr></thead>
     <tbody>
       <tr><td>(A) Energy generated</td><td>500 kWp × 115 units × 12 months</td><td class="num">6,90,000 units</td></tr>
@@ -201,7 +202,7 @@
     <div class="card card--accent">
       <div class="row"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span><h3>For the client</h3></div>
       <p>Schools, hospitals and hotels paying ~₹10/unit get a plant for ₹0 capex.</p>
-      <p>Grid cost ₹69,00,000 a year vs RESCO cost ₹55,20,000: a projected saving of <strong>₹13,80,000 a year</strong>, portfolio-wide. Ray2Volt handles all maintenance; the client pays only for energy delivered.</p>
+      <p>Grid cost ₹69,00,000 a year vs RESCO ₹55,20,000: a projected saving of <strong>₹13,80,000 a year</strong>, portfolio-wide. We handle all maintenance; the client pays only for energy delivered.</p>
     </div>
     <div class="card card--accent">
       <div class="row"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><h3>For the environment</h3></div>
@@ -283,13 +284,13 @@
 
 <!-- ============ CHANNEL PARTNERS ============ -->
 <section class="page ch-inv" data-chapter="Investors &amp; Partners">
-  <div class="split">
+  <div class="split split--wide">
     <div class="section-head">
       <span class="kicker">Channel partners</span>
       <h2>Know someone who wants solar? <span class="hl">Introduce them.</span></h2>
       <p>If you're an electrician, contractor, builder or fabricator, your customers already ask you about solar. Introduce an interested customer to Ray2Volt Solar and our team does the rest. When the project meets the payment conditions, you receive a referral fee under a written scheme.</p>
     </div>
-    <div class="photo" style="height:56mm"><img src="../../images/blog/how-to-choose-a-solar-installer.jpg" alt=""></div>
+    <div class="photo" style="height:50mm"><img src="../../images/blog/how-to-choose-a-solar-installer.jpg" alt=""></div>
   </div>
   <ol class="steps steps--row">
     <li><h4>Introduce a customer</h4><p>Send us the customer's name, phone number and town on WhatsApp or by phone, once they've agreed that we can contact them.</p></li>
@@ -306,6 +307,7 @@
         <li>Civil contractors and builders</li>
         <li>MEP contractors, fabricators and roofing contractors</li>
       </ul>
+      <span class="tag tag--green mt-2">No training, portal or meeting needed before your first referral</span>
     </div>
     <div class="card">
       <h3>What we need with a referral</h3>
@@ -320,17 +322,10 @@
   </div>
   <div class="note note--red"><strong>The ground rules.</strong> To protect your customers and our name, partners don't quote Ray2Volt prices, promise subsidies, loans, savings or dates, collect money from customers, or present themselves as Ray2Volt staff. Referral fees are earned only under the written scheme.</div>
   <div class="card card--panel push">
-    <div class="row" style="justify-content:space-between">
-      <h3>Register your interest</h3>
-      <span class="tag tag--green">No training, portal or meeting needed before your first referral</span>
-    </div>
-    <p>Send us <strong>your name</strong>, <strong>phone or WhatsApp number</strong>, business name, <strong>your work</strong> (electrician or electrical contractor, EPC company, civil contractor or builder, MEP contractor, fabricator or roofing contractor, other) and <strong>your town</strong>. We'll call you on that number to explain the scheme.</p>
+    <h3>Register your interest</h3>
+    <p>WhatsApp or call <strong>+91 96660 68140</strong>, or register at <strong>ray2voltsolar.com/channel-partner</strong>, with <strong>your name</strong>, <strong>phone or WhatsApp number</strong>, business name, <strong>your work</strong> (electrician, EPC company, civil contractor or builder, MEP contractor, fabricator or roofer, other) and <strong>your town</strong>. We'll call you to explain the scheme.</p>
     <div class="tags">
       <span class="tag">Tirupati</span><span class="tag">Srikalahasti</span><span class="tag">Renigunta</span><span class="tag">Puttur</span><span class="tag">Pichatur</span><span class="tag">Satyavedu</span><span class="tag">Sullurupeta</span><span class="tag">Gudur</span><span class="tag">Nagari</span><span class="tag">Chittoor</span><span class="tag">Nellore</span><span class="tag">Kadapa</span><span class="tag tag--gold">Other towns in Andhra Pradesh</span>
-    </div>
-    <div class="contact-line mt-2">
-      <span><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp or call +91 96660 68140</span>
-      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>ray2voltsolar.com/channel-partner</span>
     </div>
   </div>
 </section>
@@ -386,7 +381,6 @@
   <div class="section-head">
     <span class="kicker">What we need from you</span>
     <h2>Five inputs from <span class="hl">your team</span></h2>
-    <p>The 3–5 working days start once we have inputs 1–4, plus input 5 if your client wants their name and logo shown.</p>
   </div>
   <table class="tbl tbl--compact">
     <tbody>
@@ -394,28 +388,27 @@
       <tr><td class="num"><strong>02</strong></td><td><strong>Site location</strong></td><td>A Google Maps pin, a KML file or the address.</td></tr>
       <tr><td class="num"><strong>03</strong></td><td><strong>Equipment and capacity</strong></td><td>Module and inverter models and counts, and the DC/AC capacity.</td></tr>
       <tr><td class="num"><strong>04</strong></td><td><strong>Site photos</strong></td><td>Phone photos are fine.</td></tr>
-      <tr><td class="num"><strong>05</strong></td><td><strong>Client name and logo</strong></td><td>Only if your client wants them shown in the viewer.</td></tr>
+      <tr><td class="num"><strong>05</strong></td><td><strong>Client name and logo</strong></td><td>Only if your client wants them shown. The 3–5 working days start once we have inputs 1–4, plus 5 if needed.</td></tr>
     </tbody>
   </table>
   <div class="note"><strong>Not offered: PV layout or design from scratch.</strong> A roof and a kWp target alone are not enough: send the layout your team has made and we turn it into 3D. Optional: your string plan, SLD and design notes, if you want them shown in the viewer.</div>
   <div class="section-head">
     <span class="kicker">What the viewer includes</span>
     <h2>More than a <span class="hl">pretty render</span></h2>
-    <p>Six features come with every viewer. Two more show your own design documents, so they are added when you send them. Both live demos have all eight.</p>
   </div>
   <div class="grid-3">
-    <div class="card"><div class="row"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h4>Your plant, in 3D</h4></div><p>The building, the roofs and every module row from your layout, with the site around it.</p></div>
-    <div class="card"><div class="row"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg></span><h4>Orbit, zoom, tap</h4></div><p>Drag, pinch or scroll. Tap a module or inverter for its details from your equipment list.</p></div>
-    <div class="card"><div class="row"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span><h4>One-tap views</h4></div><p>Jump to the overview, the plan, the inverters and the grid connection.</p></div>
-    <div class="card"><div class="row"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><h4>Sun and shadows</h4></div><p>Pick a date and time, or play a whole day, and watch shadows cross the array.</p></div>
+    <div class="card"><div class="row"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h4>Your plant, in 3D</h4></div><p>The building, roofs and every module row from your layout, in its site.</p></div>
+    <div class="card"><div class="row"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg></span><h4>Orbit, zoom, tap</h4></div><p>Drag, pinch or scroll. Tap a module or inverter for its details.</p></div>
+    <div class="card"><div class="row"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span><h4>One-tap views</h4></div><p>Overview, plan, the inverters and the grid connection.</p></div>
+    <div class="card"><div class="row"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><h4>Sun and shadows</h4></div><p>Pick a date and time, or play a whole day of moving shadows.</p></div>
     <div class="card"><div class="row"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg></span><h4>A guided tour</h4></div><p>A step-by-step tour that walks your client through the plant.</p></div>
-    <div class="card"><div class="row"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span><h4>Made for phones</h4></div><p>Built for phones as well as laptops. Save any view as a picture.</p></div>
+    <div class="card"><div class="row"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span><h4>Made for phones</h4></div><p>For phones and laptops. Save any view as a picture.</p></div>
   </div>
   <div class="grid-2">
-    <div class="card card--tile"><div class="row"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg></span><h4>+ String plan and SLD</h4></div><p>Your string plan and single-line diagram, linked to the 3D model, plus your design notes.</p></div>
-    <div class="card card--tile"><div class="row"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h4>+ Energy flow</h4></div><p>Animated power flow from strings to inverters to grid, with hour-by-hour output estimates. Needs your string plan.</p></div>
+    <div class="card card--tile"><div class="row"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg></span><h4>+ String plan and SLD</h4></div><p>Your string plan and SLD, linked to the 3D model, plus design notes.</p></div>
+    <div class="card card--tile"><div class="row"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h4>+ Energy flow</h4></div><p>Animated flow to the grid, with hourly estimates. Needs your string plan.</p></div>
   </div>
-  <p class="fine mt-0">We show your design in 3D; we don't create it. Energy figures in the viewer are model estimates (a clear-day curve and a typical-year total) to help your client understand the plant. They are not a guarantee of generation.</p>
+  <p class="fine mt-0">Six features come with every viewer; the two marked + show your design documents and are added when you send them. Both live demos have all eight. We show your design in 3D; we don't create it. Energy figures are model estimates (a clear-day curve and a typical-year total) to help your client understand the plant. They are not a guarantee of generation.</p>
 </section>
 
 <!-- ============ RAY2VOLT 3D: PRICING + STEPS + FAQ ============ -->
@@ -437,7 +430,7 @@
       <span class="kicker">How it works</span>
       <h3>Three steps, one link</h3>
       <ol class="steps">
-        <li><h4>Send your inputs</h4><p>Send the quick form (name, WhatsApp, company, city, size in kWp) and we reply on WhatsApp with your fixed price. Then send the layout, equipment list, location and photos to sales@ray2voltsolar.com or in the chat.</p></li>
+        <li><h4>Send your inputs</h4><p>Send the quick form and we reply on WhatsApp with your fixed price. Then send the inputs to sales@ray2voltsolar.com or in the chat.</p></li>
         <li><h4>We build it in 3–5 working days</h4><p>Counted from the day we have complete inputs. A sketch may need one round of questions.</p></li>
         <li><h4>Share one link with your client</h4><p>It opens in the browser on a phone or laptop. Nothing to install.</p></li>
       </ol>
@@ -451,17 +444,17 @@
     <div class="faq">
       <div class="faq__item"><h4>Who is Ray2Volt 3D for?</h4><p>Solar EPCs and installers who sell commercial and industrial (C&amp;I) projects. We work on C&amp;I projects only.</p></div>
       <div class="faq__item"><h4>What exactly do I get?</h4><p>One hosted, interactive 3D web viewer of your project, on a link you send to your client. There is one product for now. We don't do the electrical design.</p></div>
-      <div class="faq__item"><h4>Does my client need to install an app?</h4><p>No. The viewer opens in a web browser on a phone or a computer.</p></div>
-      <div class="faq__item"><h4>We only have a hand-drawn sketch. Enough?</h4><p>Yes, if it is clear and shows the roof dimensions and the panel rows. It may need one round of clarification.</p></div>
+            <div class="faq__item"><h4>Is a hand-drawn sketch enough?</h4><p>Yes, if it is clear and shows the roof dimensions and the panel rows. It may need one round of clarification.</p></div>
       <div class="faq__item"><h4>Can you design the PV layout for us?</h4><p>No. We build the viewer from your layout; we don't design layouts from scratch.</p></div>
       <div class="faq__item"><h4>Are the energy numbers a guarantee?</h4><p>No. They are model estimates that help your client understand the plant.</p></div>
     </div>
     <div class="faq">
       <div class="faq__item"><h4>How fast is it ready?</h4><p>3–5 working days after complete inputs. If something is missing or unclear, the clock starts once we have it.</p></div>
       <div class="faq__item"><h4>How is the price decided?</h4><p>Prices start at ₹4,999 and depend on site size. The price is fixed and affordable.</p></div>
-      <div class="faq__item"><h4>Can I just message you on WhatsApp?</h4><p>Yes. Fill in the short enquiry form and tap Send on WhatsApp: your details go into the message and we reply there with your price.</p></div>
-      <div class="faq__item"><h4>Can the viewer show my client's name and logo?</h4><p>Yes, if your client wants them shown. Send them with your other inputs.</p></div>
+      <div class="faq__item"><h4>Can I just message you on WhatsApp?</h4><p>Yes: fill in the short form and tap Send on WhatsApp. We reply there with your price.</p></div>
+      <div class="faq__item"><h4>Can it show my client's logo?</h4><p>Yes, if your client wants them shown. Send them with your other inputs.</p></div>
       <div class="faq__item"><h4>Can you white-label it with our branding?</h4><p>Not yet. White-label viewers are not offered at the moment.</p></div>
+      <div class="faq__item"><h4>Does my client need to install an app?</h4><p>No. The viewer opens in a web browser on a phone or a computer.</p></div>
     </div>
   </div>
   <div class="contact-line push">
@@ -474,23 +467,23 @@
 <!-- ============ FDRE 1: INTRO + WORKED EXAMPLE ============ -->
 <section class="page page--grid ch-inv" data-chapter="Investors &amp; Partners">
   <p class="eyebrow">Knowledge base · Utility-scale renewables</p>
-  <h1>FDRE &amp; RTC: firm renewable power, <span class="hl">from first principles</span></h1>
-  <p class="lead">A solar plant sells energy. A firm renewable plant sells a <strong>promise</strong>: this many megawatts, in these hours, every day, for 25 years, whatever the weather does. India's round-the-clock (RTC) and firm-and-dispatchable (FDRE) contracts are that promise written down, with a price for keeping it and a penalty for breaking it.</p>
+  <h1>FDRE &amp; RTC: <span class="hl">firm renewable power</span></h1>
+  <p>From first principles: a solar plant sells energy. A firm renewable plant sells a <strong>promise</strong>: this many megawatts, in these hours, every day, for 25 years, whatever the weather does. India's round-the-clock (RTC) and firm-and-dispatchable (FDRE) contracts are that promise written down, with a price for keeping it and a penalty for breaking it.</p>
   <div class="grid-3">
     <div class="card">
       <span class="kicker">Plain solar</span><h4>Sell what you make</h4>
       <div><svg class="spark" viewBox="0 0 240 60" preserveAspectRatio="none"><path class="area" d="M0 58 L60 58 C90 58 95 8 120 8 C145 8 150 58 180 58 L240 58 Z"/><line class="base" x1="0" y1="59" x2="240" y2="59"/></svg><div class="hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
-      <p>Where the story starts. Energy only while the sun is up.</p>
+      <p>Energy only while the sun is up.</p>
     </div>
     <div class="card">
       <span class="kicker">RTC</span><h4>Flat 24×7 block</h4>
       <div><svg class="spark" viewBox="0 0 240 60" preserveAspectRatio="none"><path class="area" d="M0 10 L240 10 L240 58 L0 58 Z"/><line class="base" x1="0" y1="59" x2="240" y2="59"/></svg><div class="hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
-      <p>A constant block of power, day and night, all year.</p>
+      <p>Constant power, day and night, all year.</p>
     </div>
     <div class="card">
       <span class="kicker">FDRE</span><h4>The buyer's shape</h4>
       <div><svg class="spark spark--gold" viewBox="0 0 240 60" preserveAspectRatio="none"><path class="area" d="M0 33 L180 33 L180 8 L220 8 L220 33 L240 33 L240 58 L0 58 Z"/><line class="base" x1="0" y1="59" x2="240" y2="59"/></svg><div class="hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
-      <p>Full power in the evening peak, a smaller block the rest of the day.</p>
+      <p>Full evening peak, smaller block otherwise.</p>
     </div>
   </div>
   <div class="section-head">
@@ -622,14 +615,14 @@
     </div>
   </div>
   <table class="tbl tbl--compact">
-    <thead><tr><th>Product</th><th>What the buyer gets</th><th>Performance test</th><th>Settled</th><th>Storage</th><th class="num">Tariff ₹/kWh</th></tr></thead>
+    <thead><tr><th>Product</th><th>What the buyer gets</th><th>Performance test</th><th>Settled</th><th>Storage</th><th class="num">₹/kWh</th></tr></thead>
     <tbody>
-      <tr><td>Solar PPA</td><td>All generation, daytime only</td><td>Min CUF (declared −15%)</td><td>Annual</td><td>None</td><td class="num">2.5–2.7</td></tr>
-      <tr><td>Wind-solar hybrid</td><td>Combined, smoother profile</td><td>Min annual CUF (often ≥ 30%)</td><td>Annual</td><td>Optional</td><td class="num">3.1–3.5</td></tr>
-      <tr><td>RTC (RE + storage)</td><td>Flat block 24×7</td><td>Availability ≥ 80–85%</td><td>Annual</td><td>2–4 h BESS or PSP</td><td class="num">2.9–3.1*</td></tr>
-      <tr><td>RTC (RE + thermal)</td><td>Flat block, RE ≥ 51%</td><td>Availability ≥ 85%</td><td>Annual</td><td>Thermal fills gaps</td><td class="num">Bid-specific</td></tr>
-      <tr><td>FDRE · assured peak</td><td>Full capacity at peak + off-peak energy</td><td>DFR ≥ 90% in peak hours</td><td>Monthly</td><td>3–4 h BESS or PSP</td><td class="num">4.0–5.0</td></tr>
-      <tr><td>FDRE · load-following</td><td>A declared profile, every block</td><td>DFR ≥ 90% across profile</td><td>Monthly</td><td>4 h+, often PSP</td><td class="num">4.3–5.0</td></tr>
+      <tr><td>Solar PPA</td><td>All generation, daytime</td><td>Min CUF (declared −15%)</td><td>Annual</td><td>None</td><td class="num nowrap">2.5–2.7</td></tr>
+      <tr><td>Wind-solar hybrid</td><td>Smoother combined profile</td><td>Annual CUF, often ≥ 30%</td><td>Annual</td><td>Optional</td><td class="num nowrap">3.1–3.5</td></tr>
+      <tr><td>RTC (RE + storage)</td><td>Flat block 24×7</td><td>Availability ≥ 80–85%</td><td>Annual</td><td>2–4 h BESS/PSP</td><td class="num nowrap">2.9–3.1*</td></tr>
+      <tr><td>RTC (RE + thermal)</td><td>Flat block, RE ≥ 51%</td><td>Availability ≥ 85%</td><td>Annual</td><td>Thermal fills</td><td class="num nowrap">Bid-specific</td></tr>
+      <tr><td>FDRE assured peak</td><td>Full peak + off-peak</td><td>DFR ≥ 90%, peak hours</td><td>Monthly</td><td>3–4 h BESS/PSP</td><td class="num nowrap">4.0–5.0</td></tr>
+      <tr><td>FDRE load-following</td><td>Declared profile</td><td>DFR ≥ 90%, all blocks</td><td>Monthly</td><td>4 h+, often PSP</td><td class="num nowrap">4.3–5.0</td></tr>
     </tbody>
   </table>
   <p class="fine mt-0">* First-year, escalating. Indicative of 2020–2025 auctions; every tender sets its own thresholds, penalty multiples and peak windows. Shortfall compensation = shortfall below threshold × tariff × multiple.</p>
@@ -645,7 +638,7 @@
       </ul>
     </div>
     <div class="card">
-      <h4>Worked example: monthly DFR in peak hours</h4>
+      <h4>Worked example: monthly DFR</h4>
       <div class="cols">
         <div><b>93</b><i class="g" style="height:65%"></i></div>
         <div><b>96</b><i style="height:80%"></i></div>
@@ -659,10 +652,10 @@
         <div><b>93</b><i class="g" style="height:66%"></i></div>
         <div><b>93</b><i class="g" style="height:66.5%"></i></div>
         <div><b>92</b><i class="g" style="height:62%"></i></div>
-        <span class="thr" style="bottom:50%"><span>90% threshold</span></span>
+        <span class="thr" style="bottom:50%"></span>
       </div>
       <div class="col-labels"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
-      <p class="fine">Axis 80–100%. Every month passes; Oct–Jan are tightest. Year: 42,450 of 43,800 MWh delivered (96.9%), plus 45,531 MWh excess sold.</p>
+      <p class="small muted">Peak-hour DFR, axis 80–100%, dashed line = 90% pass mark. Every month passes; Oct–Jan are tightest. Year: 96.9% delivered, plus 45,531 MWh excess sold.</p>
     </div>
   </div>
 </section>
@@ -675,15 +668,15 @@
     <p>What has gone wrong, or could, on firm RE projects in India, and what changes for an EPC compared with a plain solar build.</p>
   </div>
   <table class="tbl tbl--compact">
-    <thead><tr><th style="width:36mm">Risk</th><th style="width:16mm">Severity</th><th>What happens · Mitigation</th></tr></thead>
+    <thead><tr><th style="width:40mm">Risk</th><th style="width:18mm">Severity</th><th>What happens · Mitigation</th></tr></thead>
     <tbody>
-      <tr><td><strong>PSA not signed</strong></td><td><span class="tag tag--gold">High</span></td><td>Awarded capacity waits for a DISCOM to sign; tens of GW sat this way in 2024–25. · Bid where DISCOM demand is identified; stage land and connectivity commitments.</td></tr>
-      <tr><td><strong>Winter wind drought</strong></td><td><span class="tag tag--gold">High</span></td><td>Oct–Feb DFR falls below 90% and penalties stack up. · Size to the P90 worst month; diversify wind sites; add battery hours or solar.</td></tr>
-      <tr><td><strong>Transmission delay</strong></td><td><span class="tag tag--gold">High</span></td><td>The plant is ready but the ISTS substation or line isn't, or pockets get curtailed. · Pick substations with commissioned bays; track CTU progress monthly.</td></tr>
-      <tr><td><strong>BESS degradation</strong></td><td><span class="tag">Medium</span></td><td>Cycling and heat age the battery faster than modelled. · OEM capacity-maintenance contract; augmentation reserve; thermal management.</td></tr>
-      <tr><td><strong>Module and cell cost (ALMM)</strong></td><td><span class="tag">Medium</span></td><td>ALMM List-II for cells (from June 2026) and duties raise module cost. · Lock supply early; check change-in-law cover; price domestic cells.</td></tr>
-      <tr><td><strong>Interface risk</strong></td><td><span class="tag">Medium</span></td><td>Solar, wind, BESS and substation slip against each other. · One owner's engineer; an interface matrix; EMS tests on a digital twin.</td></tr>
-      <tr><td><strong>DISCOM payment delay</strong></td><td><span class="tag">Medium</span></td><td>Receivables build up and DSCR suffers. · REIA intermediation, LC, Payment Security Fund, LPS Rules 2022.</td></tr>
+      <tr><td><strong>PSA not signed</strong></td><td><span class="tag tag--gold">High</span></td><td>Awarded capacity waits for a DISCOM; tens of GW sat so in 2024–25. · Bid where demand is identified; stage land and connectivity.</td></tr>
+      <tr><td><strong>Winter wind drought</strong></td><td><span class="tag tag--gold">High</span></td><td>Oct–Feb DFR falls below 90%; penalties stack up. · Size to the P90 worst month; diversify wind sites.</td></tr>
+      <tr><td><strong>Transmission delay</strong></td><td><span class="tag tag--gold">High</span></td><td>Plant ready, ISTS line or bay not; curtailment. · Pick commissioned bays; track CTU progress monthly.</td></tr>
+      <tr><td><strong>BESS degradation</strong></td><td><span class="tag">Medium</span></td><td>Battery ages faster than modelled. · OEM capacity-maintenance contract; augmentation reserve.</td></tr>
+      <tr><td><strong>Module cost (ALMM)</strong></td><td><span class="tag">Medium</span></td><td>ALMM List-II for cells (from June 2026) and duties raise module cost. · Lock supply early; check change-in-law cover; price domestic cells.</td></tr>
+      <tr><td><strong>Interface risk</strong></td><td><span class="tag">Medium</span></td><td>Packages slip against each other. · One owner's engineer; interface matrix; EMS tested on a digital twin.</td></tr>
+      <tr><td><strong>DISCOM payment delay</strong></td><td><span class="tag">Medium</span></td><td>Receivables build up; DSCR suffers. · REIA, LC, payment security fund, LPS Rules 2022.</td></tr>
       <tr><td><strong>Forecast error, BESS fire</strong></td><td><span class="tag tag--green">Low–med</span></td><td>Deviation charges; thermal runaway. · Forecasting vendor and battery headroom; spacing, gas detection, NFPA 855 / UL 9540A.</td></tr>
     </tbody>
   </table>
@@ -692,8 +685,8 @@
     <tbody>
       <tr><td><strong>Solar blocks</strong></td><td>EPC</td><td>DC/AC of 1.4–1.5 and trackers, to stretch output into the evening shoulder.</td></tr>
       <tr><td><strong>Wind</strong></td><td>WTG OEM + BoP contractor</td><td>Often in a different state from solar: two pooling points or a long line.</td></tr>
-      <tr><td><strong>BESS</strong></td><td>Integrator + EPC civil/electrical</td><td>Augmentation space, fire spacing and HVAC load in the layout from day one.</td></tr>
-      <tr><td><strong>Pooling substation &amp; line</strong></td><td>EPC or specialist</td><td>Sized to connectivity (30 MW), not installed capacity (about 109 MW).</td></tr>
+      <tr><td><strong>BESS</strong></td><td>Integrator + EPC</td><td>Augmentation space, fire spacing and HVAC load in the layout from day one.</td></tr>
+      <tr><td><strong>Pooling substation</strong></td><td>EPC or specialist</td><td>Substation and line sized to connectivity (30 MW), not installed capacity (~109 MW).</td></tr>
       <tr><td><strong>PPC / EMS / SCADA</strong></td><td>Controls specialist</td><td>The controller that delivers DFR: profile tracking, forecasts, audit-grade logs.</td></tr>
     </tbody>
   </table>
@@ -717,7 +710,7 @@
       </ul>
     </div>
   </div>
-  <p class="fine mt-0">Prepared by Ray2Volt Solar. Models are illustrative and simplified: use project-specific resource data and the governing tender documents for any bid. Full interactive playbook with dispatch and finance models: ray2voltsolar.com/share/fdre-rtc-playbook.html</p>
+  <p class="fine mt-0">Illustrative, simplified models; use the governing tender documents for any bid. Interactive version: ray2voltsolar.com/share/fdre-rtc-playbook.html</p>
 </section>
 
 <script src="../book.js"></script>
