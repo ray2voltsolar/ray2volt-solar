@@ -11,7 +11,7 @@ const buildDir = path.join(root, 'build');
 fs.mkdirSync(buildDir, { recursive: true });
 
 const files = fs.readdirSync(chDir)
-    .filter(f => /^\d\d-.*\.html$/.test(f) && f !== '00-template.html')
+    .filter(f => /^\d\d[a-z]?-.*\.html$/.test(f) && f !== '00-template.html')
     .sort();
 
 let body = '';
