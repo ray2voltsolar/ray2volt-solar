@@ -23,7 +23,8 @@
 .ch-inv .cols .thr span { position: absolute; right: 0; top: -4mm; font-size: 7pt; color: var(--error); font-family: var(--font-heading); }
 .ch-inv .col-labels { display: flex; gap: 2mm; font-size: 7pt; color: var(--muted); font-family: var(--font-heading); }
 .ch-inv .col-labels span { flex: 1; text-align: center; }
-.ch-inv .barrow { display: grid; grid-template-columns: 34mm 1fr 22mm; gap: 3mm; align-items: center; font-size: 8.8pt; }
+.ch-inv .barrow { display: grid; grid-template-columns: 1fr auto; gap: 0.8mm 3mm; align-items: center; font-size: 8.8pt; }
+.ch-inv .barrow > .bar { grid-column: 1 / -1; order: 3; }
 .ch-inv .split--wide { grid-template-columns: 1.45fr 0.55fr; }
 .ch-inv .barrow .v { text-align: right; font-family: var(--font-heading); font-weight: 700; color: var(--ink); font-size: 8.8pt; }
 </style>
@@ -60,7 +61,7 @@
     <span class="btn btn-ghost">investors@ray2voltsolar.com</span>
   </div>
   <div class="photo-wrap">
-    <div class="photo" style="height:74mm"><img src="../../images/blog/solar-for-warehouses-logistics-case-study.jpg" alt=""></div>
+    <div class="photo" style="height:82mm"><img src="../../images/blog/solar-for-warehouses-logistics-case-study.jpg" alt=""></div>
     <div class="float-chip" style="top:5mm; left:-4mm">
       <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></span>
       <div><strong>Fixed-rate PPAs</strong><span>Power sold to the host at an agreed rate</span></div>
@@ -137,6 +138,15 @@
     <li><h4>Power generation</h4><p>The solar plant generates electricity, which is sold to the host at the agreed rate.</p></li>
     <li><h4>Regular returns</h4><p>You receive your share of revenue as monthly or quarterly payments throughout the contract period.</p></li>
   </ol>
+  <div class="card card--panel push">
+    <h4>Why the RESCO model</h4>
+    <ul class="checks">
+      <li><strong>Predictable cash flow:</strong>&nbsp;revenue fixed by a long-term PPA</li>
+      <li><strong>Tax-efficient:</strong>&nbsp;40% Yr-1 depreciation, 0% GST on power</li>
+      <li><strong>Asset-backed:</strong>&nbsp;spread across many independent sites</li>
+      <li><strong>Fully managed:</strong>&nbsp;O&amp;M by Ray2Volt for the asset's life</li>
+    </ul>
+  </div>
 </section>
 
 <!-- ============ DARK: 500 kWp ILLUSTRATIVE PORTFOLIO ============ -->
@@ -171,6 +181,15 @@
       <tr><td><strong>Risk buffer</strong></td><td>Consumer security deposit</td><td class="num">₹13,80,000 (3 months' billing)</td></tr>
     </tbody>
   </table>
+  <div class="card">
+    <h4>Annual return: RESCO example vs traditional options</h4>
+    <div class="grid-2" style="gap:2.5mm 8mm">
+      <div class="barrow"><span>Ray2Volt RESCO (illustrative, pre-tax)</span><div class="bar bar--gold"><i style="width:100%"></i></div><span class="v">25.7%</span></div>
+      <div class="barrow"><span>Mutual funds</span><div class="bar"><i style="width:54%"></i></div><span class="v">12–14%</span></div>
+      <div class="barrow"><span>Fixed deposit</span><div class="bar"><i style="width:27%"></i></div><span class="v">7.0%</span></div>
+      <div class="barrow"><span>Commercial real estate</span><div class="bar"><i style="width:27%"></i></div><span class="v">5–7%</span></div>
+    </div>
+  </div>
   <div class="note push"><strong>Illustrative figures, not a guarantee of returns and not an offer to invest.</strong> The example shows the mechanics of the model. Actual figures for any project depend on its site, tariff and costs. Contact us for current project-specific terms.</div>
 </section>
 
