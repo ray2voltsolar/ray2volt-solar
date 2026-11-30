@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Front matter — Ray2Volt Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..800&family=Assistant:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../book.css">
+<style>
+/* Front matter helpers (cover only) */
+.ch-front .cover__photo::after { background: linear-gradient(180deg, rgba(10,15,29,0.6) 0%, rgba(10,15,29,0) 20%, rgba(10,15,29,0) 40%, rgba(10,15,29,0.72) 70%, rgba(10,15,29,1) 100%); }
+.ch-front .cover__top { position: absolute; top: 12mm; left: var(--pad-x); right: var(--pad-x); z-index: 3; display: flex; align-items: center; justify-content: space-between; }
+.ch-front .logo-chip { display: inline-flex; align-items: center; background: var(--bg); border-radius: 999px; padding: 3.2mm 6mm; box-shadow: var(--float-shadow); }
+.ch-front .logo-chip img { height: 6.5mm; width: auto; display: block; }
+.ch-front .cover__body { position: relative; z-index: 2; margin-top: -66mm; padding: 0 var(--pad-x) 13mm; display: flex; flex-direction: column; gap: 5mm; flex: 1; }
+.ch-front .cover__title { font-size: 46pt; }
+.ch-front .cover__foot { margin-top: auto; border-top: 1px solid var(--line); padding-top: 4mm; display: flex; justify-content: space-between; align-items: center; gap: 4mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page page--bare page--dark ch-front" data-chapter="Cover">
+  <div class="bleed cover__photo" style="height:200mm"><img src="../../images/hero-1600.jpg" alt="Rooftop solar plant with an engineer and a client"></div>
+  <div class="cover__top">
+    <span class="logo-chip"><img src="../../images/logo.png" alt="Ray2Volt Solar"></span>
+    <span class="kicker">The Ray2Volt Solar Book &middot; 2026</span>
+  </div>
+  <div class="cover__body">
+    <p class="eyebrow">Rooftop solar across Andhra Pradesh</p>
+    <h1 class="display cover__title">Solar for businesses, homes <span class="hl">and industry</span></h1>
+    <p class="lead">The Ray2Volt Solar Book &mdash; 2026 edition. One local team for the whole job: the power audit, design, DISCOM approvals, installation and after-sales.</p>
+    <div class="stat-strip">
+      <div class="stat"><span class="num">1,000+</span><span class="label">Installations across Andhra Pradesh</span></div>
+      <div class="stat"><span class="num">10 MW+</span><span class="label">Solar capacity deployed</span></div>
+      <div class="stat"><span class="num">30 yrs</span><span class="label">Panel performance warranty</span></div>
+      <div class="stat"><span class="num">5 yrs</span><span class="label">Free service</span></div>
+    </div>
+    <ul class="checks">
+      <li>Free power audit</li><li>PM Surya Ghar subsidy help</li><li>Buy, borrow or pay per unit</li><li>Every quote itemised</li>
+    </ul>
+    <div class="cover__foot">
+      <div class="contact-line">
+        <span><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 96660 68140</span>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>ray2voltsolar.com</span>
+        <span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>sales@ray2voltsolar.com</span>
+      </div>
+      <span class="fine">Srikalahasti &middot; Tirupati &middot; Nagari &middot; Puttur</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. WELCOME ============ -->
+<section class="page page--grid ch-front" data-chapter="Welcome">
+  <p class="eyebrow">Welcome to the Ray2Volt Solar Book</p>
+  <h1>One local team for <span class="hl">the whole job</span></h1>
+  <p class="lead">Ray2Volt Solar Private Limited designs, installs and maintains on-grid and hybrid rooftop plants for factories, hospitals, hotels, cold storage, schools, warehouses and offices, and for homes under PM Surya Ghar. We handle the APSPDCL net-metering and subsidy paperwork, and every quote is itemised down to the bill of materials.</p>
+  <ul class="checks">
+    <li>Free power audit</li><li>PM Surya Ghar subsidy help</li><li>Buy, borrow or pay per unit</li><li>Bank-loan support and RESCO</li>
+  </ul>
+  <div class="split split--top">
+    <div class="photo-wrap">
+      <div class="photo" style="height:84mm"><img src="../../images/blog/how-to-choose-a-solar-installer.jpg" alt="Engineer and client reviewing a rooftop layout"></div>
+      <div class="float-chip" style="top:5mm; left:-4mm">
+        <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div><strong>1,000+ installations</strong><span>across Andhra Pradesh</span></div>
+      </div>
+      <div class="float-chip" style="bottom:5mm; right:-4mm">
+        <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div><strong>Local team</strong><span>Srikalahasti &middot; Tirupati &middot; Nagari &middot; Puttur</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div>
+        <span class="kicker">Our mission</span>
+        <p class="mt-2">To accelerate the adoption of solar energy in India by making it accessible, affordable and hassle-free for every household and business.</p>
+      </div>
+      <div>
+        <span class="kicker">Our vision</span>
+        <p class="mt-2">To be the most trusted solar energy partner in Andhra Pradesh, known for our commitment to quality, customer satisfaction and community impact.</p>
+      </div>
+      <div class="card card--panel">
+        <h4>Who leads Ray2Volt Solar</h4>
+        <p><strong>P Harsha Vardhan Reddy</strong>, Managing Director; <strong>M Praveen</strong>, Head of Operations; and <strong>P Mallikarjuna Reddy</strong>, Director and Advisor.</p>
+      </div>
+    </div>
+  </div>
+  <div class="section-head">
+    <span class="kicker">How to use this book</span>
+    <h2>Start with the chapter <span class="hl">that describes you</span></h2>
+  </div>
+  <div class="grid-4">
+    <div class="card">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span>
+      <h4>Find your path</h4>
+      <p>Homes, businesses and factories each have their own chapter. The contents are on the next page.</p>
+    </div>
+    <div class="card">
+      <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 19h.01M12 19h.01M16 15v4"/></svg></span>
+      <h4>Calculators in print</h4>
+      <p>Each website tool appears as a worked example. Try it live at ray2voltsolar.com.</p>
+    </div>
+    <div class="card">
+      <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>
+      <h4>Estimates, not offers</h4>
+      <p>Figures are indicative. A final quotation follows a technical site visit.</p>
+    </div>
+    <div class="card">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <h4>Talk to a person</h4>
+      <p>Every page carries our number. Call or WhatsApp, Monday to Saturday.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CONTENTS ============ -->
+<section class="page ch-front" data-chapter="Contents">
+  <div class="section-head">
+    <span class="kicker">Inside this book</span>
+    <h1>Contents</h1>
+    <p>Each chapter opens with a photo page and a short list of what it covers. Homeowners, business owners and finance teams can read in any order.</p>
+  </div>
+  <div class="toc" data-toc style="min-height:172mm"></div>
+  <div class="cta-band push">
+    <div><h3>Can't find what you need?</h3><p>Call or WhatsApp our team, Monday to Saturday, 9:00 AM to 6:00 PM.</p></div>
+    <span class="btn btn-gold">+91 96660 68140</span>
+  </div>
+</section>
+
+<!-- ============ 4. AT A GLANCE: WHAT WE DO ============ -->
+<section class="page page--grid ch-front" data-chapter="At a glance">
+  <div class="section-head">
+    <span class="kicker">Ray2Volt at a glance</span>
+    <h1>Choose the solar that fits <span class="hl">your roof and your bills</span></h1>
+    <p>A house, a hospital and a factory use power very differently. Start with the one that describes you.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card card--accent">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg></span>
+      <h3>Homes and apartments</h3>
+      <p>On-grid systems that cut your bill, hybrid systems with battery backup for power cuts, and common-area solar for housing societies.</p>
+      <div class="divider"></div>
+      <p class="small"><strong>Up to &#8377;78,000</strong> PM Surya Ghar subsidy for a 3 kW home system</p>
+      <div class="tags"><span class="tag">On-grid</span><span class="tag">Hybrid with battery</span><span class="tag">Apartments and RWAs</span></div>
+    </div>
+    <div class="card card--accent">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
+      <h3>Businesses and institutions</h3>
+      <p>Rooftop plants for hospitals, hotels, schools, offices and shops, sized to the power you use during the day.</p>
+      <div class="divider"></div>
+      <p class="small"><strong>3 to 5 yrs</strong> estimated payback on a plant bought outright</p>
+      <div class="tags"><span class="tag">Hospitals</span><span class="tag">Hotels</span><span class="tag">Schools and colleges</span><span class="tag">Offices</span><span class="tag">Retail and malls</span></div>
+    </div>
+    <div class="card card--accent">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/></svg></span>
+      <h3>Factories and industry</h3>
+      <p>Plants for factories, cold stores and warehouses, on the roof, on your own land or through open access when the roof is not enough.</p>
+      <div class="divider"></div>
+      <p class="small"><strong>Roof, land or open access</strong> to cover a large daytime load</p>
+      <div class="tags"><span class="tag">Manufacturing</span><span class="tag">Cold storage</span><span class="tag">Warehousing</span><span class="tag">Ground-mounted</span></div>
+      <p class="fine">Industrial areas: Sri City, Satyavedu, Renigunta, Yerpedu, Tada and Naidupeta</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card card--tile">
+      <div class="row">
+        <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        <h3>RayCare solar maintenance</h3>
+      </div>
+      <p>Cleaning, checks and annual care for your existing plant, including plants installed by other companies. Solar Health Check from &#8377;999 + GST; free for existing Ray2Volt customers.</p>
+    </div>
+    <div class="card card--gold">
+      <div class="row">
+        <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+        <h3>For investors</h3>
+      </div>
+      <p>Invest in solar plants on business rooftops. Fund RESCO plants that sell power to businesses at an agreed per-unit rate, without the technical hassles.</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="note note--blue">
+      <strong>How solar cuts your bill.</strong> With solar, most of the units you use come from your own roof, so the energy charges on your bill fall. Fixed and demand charges stay the same.
+    </div>
+    <div class="note">
+      <strong>On-grid or hybrid?</strong> By day the panels run the building first and send spare units to the grid; after dark the grid or a battery takes over. In a power cut an on-grid system switches off for safety; a hybrid keeps essential loads running.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. AT A GLANCE: HOW WE WORK ============ -->
+<section class="page ch-front" data-chapter="At a glance">
+  <div class="section-head">
+    <span class="kicker">How we work</span>
+    <h2>One team from the first visit <span class="hl">to after-sales</span></h2>
+    <p>Ray2Volt Solar Private Limited is based in Srikalahasti, with branches in Tirupati, Nagari and Puttur. The same team audits, designs, installs and services your plant, whether it sits on a house or a factory.</p>
+  </div>
+  <div class="split split--top">
+    <ol class="steps">
+      <li><h4>Power audit</h4><p>A free visit to read your bills and check your roof and load.</p></li>
+      <li><h4>Design and proposal</h4><p>System size, cost, savings and ways to pay, set out in writing.</p></li>
+      <li><h4>Approvals and installation</h4><p>DISCOM, net-metering and subsidy paperwork, then installation.</p></li>
+      <li><h4>After-sales service</h4><p>Five years of free service from a branch near you.</p></li>
+    </ol>
+    <div class="photo-wrap">
+      <div class="photo" style="height:74mm"><img src="../../images/blog/how-to-size-a-solar-system.jpg" alt="Aerial view of a rooftop solar plant"></div>
+      <div class="float-chip" style="bottom:-5mm; left:6mm">
+        <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        <div><strong>5 yrs free service</strong><span>from a branch near you</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section-head mt-2">
+    <span class="kicker">Why choose us</span>
+    <h2>What you get with <span class="hl">Ray2Volt Solar</span></h2>
+  </div>
+  <div class="grid-4">
+    <div class="card">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+      <h4>Itemised quotes</h4>
+      <p>Brands, structure, cables, earthing and a full bill of materials in every quote.</p>
+    </div>
+    <div class="card">
+      <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      <h4>Quality components</h4>
+      <p>Tier-1 panels with a 30-year performance warranty; inverters warranted 8 to 10 years, by model.</p>
+    </div>
+    <div class="card">
+      <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4Z"/></svg></span>
+      <h4>Subsidy and loan help</h4>
+      <p>PM Surya Ghar paperwork for homes, and bank-loan guidance for homes and businesses.</p>
+    </div>
+    <div class="card">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></svg></span>
+      <h4>Room to grow</h4>
+      <p>On-grid systems that can add battery backup later as a hybrid.</p>
+    </div>
+  </div>
+  <div class="stat-strip">
+    <div class="stat"><span class="num">1,000+</span><span class="label">Installations across Andhra Pradesh</span></div>
+    <div class="stat"><span class="num">10 MW+</span><span class="label">Solar capacity deployed</span></div>
+    <div class="stat"><span class="num">30 yrs</span><span class="label">Panel performance warranty</span></div>
+    <div class="stat"><span class="num">5 yrs</span><span class="label">Free service</span></div>
+  </div>
+</section>
+
+<!-- ============ 6. AT A GLANCE: WAYS TO PAY + TOOLS ============ -->
+<section class="page ch-front" data-chapter="At a glance">
+  <div class="section-head">
+    <span class="kicker">Ways to pay</span>
+    <h2>Buy it, borrow for it <span class="hl">or pay per unit</span></h2>
+    <p>Pay for the plant once (CAPEX), spread the cost with a loan, or pay only for the solar power you use (OPEX). Homes can add the PM Surya Ghar subsidy.</p>
+  </div>
+  <div class="grid-4">
+    <div class="card">
+      <span class="tag">Homes and businesses</span>
+      <h4>Buy outright &middot; CAPEX</h4>
+      <p>Pay once, own the plant and keep all of the bill savings. Businesses that pay income tax can claim 40% depreciation on the plant.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Homes and businesses</span>
+      <h4>Bank loan &middot; EMI</h4>
+      <p>Own the plant and spread the cost over monthly instalments. We guide you through the loan, with collateral-free options where eligible.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Businesses</span>
+      <h4>RESCO &middot; OPEX</h4>
+      <p>A developer funds, installs and owns the plant, and you pay an agreed rate for the solar units you use. Offered site by site.</p>
+    </div>
+    <div class="card card--gold">
+      <span class="tag tag--gold">Homes and societies</span>
+      <h4>PM Surya Ghar subsidy</h4>
+      <p>Central support of up to &#8377;78,000 for a 3 kW home system, and &#8377;18,000 per kWp for a society's common areas.</p>
+    </div>
+  </div>
+  <div class="section-head">
+    <span class="kicker">Tools and services</span>
+    <h2>Work out your numbers <span class="hl">before you decide</span></h2>
+    <p>Free calculators, a second opinion on a quote you already have, and ways to reach our team.</p>
+  </div>
+  <table class="tbl tbl--compact">
+    <thead><tr><th>Tool or service</th><th>What it does</th><th>Find it at ray2voltsolar.com/</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Business ROI calculator</strong></td><td>Payback, IRR and a 25-year cash flow, with every assumption editable.</td><td class="nowrap">solar-roi-calculator</td></tr>
+      <tr><td><strong>Solar loan EMI calculator</strong></td><td>Monthly EMI and total interest on a home or business loan.</td><td class="nowrap">solar-emi-calculator</td></tr>
+      <tr><td><strong>Battery vs diesel backup</strong></td><td>What each unit from your DG set costs, next to solar with a battery.</td><td class="nowrap">solar-battery-vs-diesel</td></tr>
+      <tr><td><strong>Free quote check</strong></td><td>Send us any solar quote and we'll compare it line by line.</td><td class="nowrap">solar-quote-check</td></tr>
+      <tr><td><strong>Book a free power audit</strong></td><td>Pick a preferred date and we'll call to confirm.</td><td class="nowrap">book-power-audit</td></tr>
+      <tr><td><strong>Send your electricity bill</strong></td><td>Share a bill and get a proposal sized for your site.</td><td class="nowrap">upload-electricity-bill</td></tr>
+      <tr><td><strong>Tenders and RFQs</strong></td><td>Buying by tender? Tell us what your tender needs.</td><td class="nowrap">tender-rfq</td></tr>
+      <tr><td><strong>RayCare solar maintenance</strong></td><td>Cleaning, checks and annual care for your existing solar plant.</td><td class="nowrap">raycare</td></tr>
+      <tr><td><strong>Avoid subsidy fraud</strong></td><td>Simple checks before you pay anyone for rooftop solar.</td><td class="nowrap">avoid-solar-fraud</td></tr>
+    </tbody>
+  </table>
+  <div class="cta-band cta-band--dark push">
+    <div><h3>Ready to see your numbers?</h3><p>Get a free proposal for your home, business or factory. No obligation, just honest advice from a local team.</p></div>
+    <span class="btn btn-gold nowrap">+91 96660 68140</span>
+  </div>
+</section>
+
+<script src="../book.js"></script>
+</body>
+</html>

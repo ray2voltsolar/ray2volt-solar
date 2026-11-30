@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For Homes — Ray2Volt Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..800&family=Assistant:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../book.css">
+<style>
+/* For Homes: 12-month bill chart, chart key, continued step numbering */
+.ch-homes .yr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2mm; height: 40mm; }
+.ch-homes .yr > div { position: relative; height: 100%; padding-bottom: 5mm; display: flex; align-items: flex-end; justify-content: center; gap: 0.8mm; }
+.ch-homes .yr i, .ch-homes .yr b, .ch-homes .key i, .ch-homes .key b { display: block; width: 3.2mm; border-radius: 1mm 1mm 0 0; }
+.ch-homes .yr i, .ch-homes .key i { background: var(--line-strong); }
+.ch-homes .yr b, .ch-homes .key b { background: linear-gradient(180deg, var(--sky), var(--blue)); }
+.ch-homes .yr span { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 7.5pt; color: var(--muted); }
+.ch-homes .key { display: flex; gap: 4mm; font-size: 8pt; color: var(--muted); }
+.ch-homes .key span { display: inline-flex; align-items: center; gap: 1.4mm; }
+.ch-homes .key i, .ch-homes .key b { height: 3mm; border-radius: 0.8mm; }
+.ch-homes .steps--from4 { counter-reset: step 3; }
+</style>
+</head>
+<body>
+
+<!-- ============ CHAPTER OPENER ============ -->
+<section class="page page--bare page--dark chapter-opener" data-chapter="For Homes"
+         data-toc-num="02" data-toc-title="For Homes" data-toc-sub="Rooftop solar for homes and apartments, subsidy, discounts and staying safe">
+  <div class="bleed chapter-opener__photo"><img src="../../images/blog/how-rooftop-solar-works.jpg" alt=""></div>
+  <div class="chapter-opener__body">
+    <span class="chapter-opener__num">02</span>
+    <p class="eyebrow">Rooftop solar for homes</p>
+    <h1 class="display">Solar for <span class="hl">every home</span></h1>
+    <p class="lead">On-grid or hybrid, an independent house or a housing society: a rooftop plant sized to your bill, up to ₹78,000 back under PM Surya Ghar, and the checks that keep your money safe.</p>
+    <ul class="chapter-opener__toc">
+      <li><span>Residential solar</span></li>
+      <li><span>On-grid or hybrid</span></li>
+      <li><span>What solar does to your bill</span></li>
+      <li><span>Apartments &amp; RWAs</span></li>
+      <li><span>PM Surya Ghar subsidy</span></li>
+      <li><span>Save up to ₹1,02,000</span></li>
+      <li><span>Avoid subsidy fraud</span></li>
+      <li><span>Questions homeowners ask</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 1. RESIDENTIAL OVERVIEW (hero) ============ -->
+<section class="page page--grid ch-homes" data-chapter="For Homes">
+  <p class="eyebrow">Residential solar</p>
+  <h1>Solar solutions for <span class="hl">your home</span></h1>
+  <p class="lead">Power your home with clean energy. Reduce bills, gain independence, and contribute to a greener future.</p>
+  <div class="btn-row">
+    <span class="btn btn-gold">Request site visit &rarr;</span>
+    <span class="btn btn-ghost">Call +91 96660 68140</span>
+  </div>
+  <ul class="checks">
+    <li>On-grid and hybrid systems</li><li>Free site survey &amp; power audit</li><li>Subsidy paperwork handled for you</li><li>Tier-1 panels</li>
+  </ul>
+  <div class="photo-wrap">
+    <div class="photo" style="height:96mm"><img src="../../images/blog/pm-surya-ghar-subsidy-guide.jpg" alt="Rooftop solar on a row of homes"></div>
+    <div class="float-chip" style="top:6mm; left:-4mm">
+      <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/></svg></span>
+      <div><strong>Up to ₹78,000 subsidy</strong><span>under PM Surya Ghar for a 3 kW system</span></div>
+    </div>
+    <div class="float-chip" style="bottom:6mm; right:-4mm">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <div><strong>Local team</strong><span>Srikalahasti · Tirupati · Nagari · Puttur</span></div>
+    </div>
+  </div>
+  <div class="stat-strip">
+    <div class="stat"><span class="num">Up to 90%</span><span class="label">Lower eligible bills</span></div>
+    <div class="stat"><span class="num">4 to 5 yrs</span><span class="label">Estimated payback after subsidy</span></div>
+    <div class="stat"><span class="num">12 yrs</span><span class="label">Panel product warranty</span></div>
+    <div class="stat"><span class="num">30 yrs</span><span class="label">Performance warranty</span></div>
+  </div>
+  <p class="fine push">Payback is an estimate for an on-grid system bought outright, at current APSPDCL tariffs and typical daytime use. Your own figure depends on your tariff, how much solar you use yourself and the system cost.</p>
+</section>
+
+<!-- ============ 2. CHOOSE YOUR SYSTEM TYPE ============ -->
+<section class="page ch-homes" data-chapter="For Homes">
+  <div class="section-head">
+    <span class="kicker">Solar systems</span>
+    <h2>Choose your <span class="hl">system type</span></h2>
+    <p>We offer two main types of solar systems to match your needs and budget.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card card--accent">
+      <div class="row">
+        <span class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        <div><h3>On-grid solar system</h3><p class="small muted">Connected to the electricity grid. Most economical option.</p></div>
+      </div>
+      <ul class="checks checks--col">
+        <li>Lower upfront cost, no battery required</li>
+        <li>Export excess power to the grid and earn credits</li>
+        <li>Eligible for PM Surya Ghar subsidy</li>
+        <li>Minimal maintenance</li>
+      </ul>
+      <p class="small"><strong>Note:</strong> Does not provide backup during power cuts, as it needs the grid connection to operate.</p>
+    </div>
+    <div class="card card--tile">
+      <div class="row">
+        <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><path d="m10 9-2 3h4l-2 3"/></svg></span>
+        <div><h3>Hybrid solar system</h3><p class="small muted">Grid-connected with battery backup. Best of both worlds.</p></div>
+      </div>
+      <ul class="checks checks--col">
+        <li>Power backup during outages</li>
+        <li>Store excess energy for night use</li>
+        <li>Maximum energy independence</li>
+        <li>Still eligible for net metering benefits</li>
+      </ul>
+      <p class="small"><strong>Ideal for:</strong> areas with frequent power cuts, or homes that need uninterrupted power.</p>
+    </div>
+  </div>
+  <table class="tbl">
+    <thead><tr><th style="width:30mm"></th><th>On-grid</th><th>Hybrid</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Battery</strong></td><td>None, so the lowest upfront cost</td><td>Lithium-ion battery storage</td></tr>
+      <tr><td><strong>Sunny day</strong></td><td>Runs the home first, exports spare units for net-metering credit</td><td>Runs the home, charges the battery, then exports what is left</td></tr>
+      <tr><td><strong>After dark</strong></td><td>The grid runs the home; daytime exports are set off against it</td><td>The battery runs the evening load, then keeps a reserve for power cuts</td></tr>
+      <tr><td><strong>Power cut</strong></td><td>Switches off for safety, restarts when supply returns</td><td>Automatic switchover; essential loads run as long as the battery lasts</td></tr>
+      <tr><td><strong>Payback</strong></td><td>Estimated 4 to 5 years after PM Surya Ghar subsidy</td><td>Longer: a battery adds cost, and its value is backup in power cuts</td></tr>
+      <tr><td><strong>Warranty</strong></td><td>12-yr panel product, 30-yr performance, 8 to 10-yr inverter</td><td>The same, plus a 10-year lithium battery warranty</td></tr>
+      <tr><td><strong>Best for</strong></td><td>Homes with reliable grid supply and few power cuts</td><td>Frequent power cuts; ACs, Wi-Fi or medical equipment that must stay on</td></tr>
+    </tbody>
+  </table>
+  <div class="grid-3">
+    <div class="card card--panel">
+      <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg></span>
+      <h4>Significant savings</h4><p>Cut eligible grid energy charges by up to 90%.</p>
+    </div>
+    <div class="card card--panel">
+      <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+      <h4>Power backup</h4><p>With hybrid, uninterrupted power through grid outages. No more inverter hassles.</p>
+    </div>
+    <div class="card card--panel">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <h4>Peace of mind for decades</h4><p>Tier-1 panels: 12-year product and 30-year performance warranty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. WHAT SOLAR DOES TO YOUR BILL ============ -->
+<section class="page ch-homes" data-chapter="For Homes">
+  <div class="section-head">
+    <span class="kicker">Before and after solar</span>
+    <h2>What solar does to <span class="hl">your bill</span></h2>
+    <p>With solar, most of the units you use come from your own roof, so the energy charges on your bill fall. Fixed and demand charges stay the same. Net metering sets the units you export against the units you buy.</p>
+  </div>
+  <div class="split split--top">
+    <table class="tbl">
+      <thead><tr><th>A ₹3,000 monthly bill</th><th class="num">Before solar</th><th class="num">With solar</th></tr></thead>
+      <tbody>
+        <tr><td>Units from the grid</td><td class="num">380</td><td class="num">260</td></tr>
+        <tr><td>Units exported</td><td class="num">0</td><td class="num">−180</td></tr>
+        <tr><td>Net units billed<br><span class="fine">Grid units minus exported units</span></td><td class="num">380</td><td class="num">80</td></tr>
+        <tr><td>Energy charges<br><span class="fine">Net units × ₹7.50</span></td><td class="num">₹2,850</td><td class="num">₹600</td></tr>
+        <tr><td>Fixed and customer charges</td><td class="num">₹150</td><td class="num">₹150</td></tr>
+        <tr class="is-total"><td>Monthly bill</td><td class="num">₹3,000</td><td class="num">₹750</td></tr>
+      </tbody>
+    </table>
+    <div class="card card--gold">
+      <span class="kicker">The same month, with solar</span>
+      <span class="big-num">₹750</span>
+      <p><strong>a month, 75% less.</strong> About 380 units a month, suited to a <strong>2.5 kW</strong> system. Solar covers 79% of the units you use.</p>
+      <div class="divider"></div>
+      <p>First-year saving: <strong>about ₹26,800</strong>, as bills fall from about ₹35,860 to about ₹9,060 a year.</p>
+    </div>
+  </div>
+  <div class="card card--panel">
+    <div class="row" style="justify-content:space-between">
+      <h4>Your first year, month by month (April to March)</h4>
+      <div class="key"><span><i></i>Without solar</span><span><b></b>With solar</span></div>
+    </div>
+    <div class="yr">
+      <div><i style="height:93%"></i><b style="height:27%"></b><span>Apr</span></div>
+      <div><i style="height:100%"></i><b style="height:37%"></b><span>May</span></div>
+      <div><i style="height:89%"></i><b style="height:33%"></b><span>Jun</span></div>
+      <div><i style="height:78%"></i><b style="height:25%"></b><span>Jul</span></div>
+      <div><i style="height:74%"></i><b style="height:20%"></b><span>Aug</span></div>
+      <div><i style="height:74%"></i><b style="height:19%"></b><span>Sep</span></div>
+      <div><i style="height:72%"></i><b style="height:19%"></b><span>Oct</span></div>
+      <div><i style="height:67%"></i><b style="height:17%"></b><span>Nov</span></div>
+      <div><i style="height:65%"></i><b style="height:12%"></b><span>Dec</span></div>
+      <div><i style="height:67%"></i><b style="height:5%"></b><span>Jan</span></div>
+      <div><i style="height:70%"></i><b style="height:5%"></b><span>Feb</span></div>
+      <div><i style="height:82%"></i><b style="height:14%"></b><span>Mar</span></div>
+    </div>
+    <p class="small muted">Without solar the bills peak in May at about ₹3,855. With solar they run between about ₹195 and ₹1,425 a month: use peaks with summer cooling, and output dips in the monsoon and the north-east rains.</p>
+  </div>
+  <table class="tbl tbl--compact">
+    <thead><tr><th>Monthly bill today</th><th class="num">Units a month</th><th class="num">Suggested size</th><th class="num">Same month with solar</th><th class="num">First-year saving</th></tr></thead>
+    <tbody>
+      <tr><td>₹1,500</td><td class="num">about 180</td><td class="num">1 kW</td><td class="num">about ₹600</td><td class="num">about ₹10,700</td></tr>
+      <tr><td>₹2,000</td><td class="num">about 247</td><td class="num">1.5 kW</td><td class="num">about ₹650</td><td class="num">about ₹16,100</td></tr>
+      <tr><td>₹3,000</td><td class="num">about 380</td><td class="num">2.5 kW</td><td class="num">about ₹750</td><td class="num">about ₹26,800</td></tr>
+      <tr><td>₹5,000</td><td class="num">about 647</td><td class="num">4.5 kW</td><td class="num">about ₹950</td><td class="num">about ₹48,200</td></tr>
+    </tbody>
+  </table>
+  <p class="fine">Illustrative, from the website's bill calculator: ₹7.50 a unit, ₹150 a month in fixed charges, 120 units per kW a month on average and net metering, with spare units banked from April to March. The system is sized for about 90% of the units used. Most homes recover the cost in 4 to 5 years after subsidy, subject to a site audit. Your tariff, roof and usage set the real figures. <strong>Set your own bill at ray2voltsolar.com/residential</strong></p>
+</section>
+
+<!-- ============ 4. ON-GRID ============ -->
+<section class="page ch-homes" data-chapter="For Homes">
+  <div class="section-head">
+    <span class="kicker">On-grid · Most popular choice</span>
+    <h2>On-grid solar solutions <span class="hl">for your home</span></h2>
+    <p>The most cost-effective way to reduce your electricity bills. Connected directly to the grid with net metering support.</p>
+  </div>
+  <div class="split">
+    <div class="photo-wrap">
+      <div class="photo" style="height:80mm"><img src="../../images/blog/net-metering-andhra-pradesh.jpg" alt="Net meter beside a home with rooftop solar"></div>
+      <div class="float-chip" style="bottom:5mm; left:-3mm">
+        <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+        <div><strong>Net metering</strong><span>Exports set against the units you buy</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <h3>What is an on-grid system?</h3>
+      <p class="small">An on-grid solar system is directly connected to the electricity grid. It generates power during the day, and any excess energy is exported to the grid, earning you credits through net metering.</p>
+      <p class="small">It is the most affordable type of solar system since it doesn't need expensive batteries, and it suits homes with a reliable grid supply and few power cuts.</p>
+      <ul class="checks checks--col">
+        <li>Lower upfront cost, with no battery required</li>
+        <li>Export excess power to the grid and earn credits</li>
+        <li>Eligible for PM Surya Ghar subsidy up to ₹78,000</li>
+        <li>Minimal maintenance with Tier-1 components</li>
+      </ul>
+    </div>
+  </div>
+  <div class="stack">
+    <span class="kicker">How we work</span>
+    <h3>A simple 4-step process, from consultation to clean energy</h3>
+  </div>
+  <ol class="steps steps--row">
+    <li><h4>Site survey</h4><p>Our team visits your home, inspects your roof and analyses your electricity consumption.</p></li>
+    <li><h4>Custom design</h4><p>We design the right system size for your energy needs and available roof space.</p></li>
+    <li><h4>Installation</h4><p>Professional installation by certified engineers, typically completed in 1 to 2 days.</p></li>
+    <li><h4>Go live</h4><p>Net meter installation, DISCOM approvals and subsidy filing. We handle it all.</p></li>
+  </ol>
+  <div class="grid-3">
+    <div class="card card--accent">
+      <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg></span>
+      <h4>Significant savings</h4>
+      <p>Cut eligible grid energy charges by up to 90%. Estimated payback of 4 to 5 years after the PM Surya Ghar subsidy, then free power for 25+ years.</p>
+    </div>
+    <div class="card card--accent">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+      <h4>Net metering credits</h4>
+      <p>Earn credits by exporting excess power. Offset your night-time and cloudy-day use seamlessly through APSPDCL net metering.</p>
+    </div>
+    <div class="card card--accent">
+      <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+      <h4>30-year performance warranty</h4>
+      <p>Tier-1 panels with a 30-year performance warranty and an 8 to 10-year inverter warranty. Peace of mind for decades.</p>
+    </div>
+  </div>
+  <div class="note push"><strong>Note:</strong> an on-grid system does not provide backup during power cuts, as it needs the grid connection to operate. Payback is an estimate for a system bought outright, at current APSPDCL tariffs and typical daytime use.</div>
+</section>
+
+<!-- ============ 5. HYBRID ============ -->
+<section class="page ch-homes" data-chapter="For Homes">
+  <div class="section-head">
+    <span class="kicker">Hybrid · Best of both worlds</span>
+    <h2>Hybrid solar: <span class="hl">never lose power</span></h2>
+    <p>Grid-connected solar with battery backup for uninterrupted power, day and night.</p>
+  </div>
+  <div class="stat-strip">
+    <div class="stat"><span class="num">Auto</span><span class="label">Battery switchover</span></div>
+    <div class="stat"><span class="num">Backup</span><span class="label">During power cuts</span></div>
+    <div class="stat"><span class="num">10 yrs</span><span class="label">Battery warranty</span></div>
+    <div class="stat"><span class="num">30 yrs</span><span class="label">Performance warranty</span></div>
+  </div>
+  <div class="split">
+    <div class="stack">
+      <h3>What is a hybrid system?</h3>
+      <p class="small">A hybrid solar system combines grid connectivity with lithium-ion battery storage. It generates solar power during the day, stores excess energy in batteries, and switches to backup during power cuts.</p>
+      <p class="small">Unlike on-grid systems that shut down during outages, hybrid systems keep your essential appliances running for as long as the battery charge lasts, and you still enjoy net metering benefits.</p>
+      <ul class="checks checks--col">
+        <li>Uninterrupted power during grid outages</li>
+        <li>Store excess solar energy for night-time use</li>
+        <li>Less dependence on the grid</li>
+        <li>Still eligible for net metering credits</li>
+      </ul>
+    </div>
+    <div class="photo-wrap">
+      <div class="photo" style="height:84mm"><img src="../../images/blog/solar-battery-storage-worth-it.jpg" alt="Wall-mounted lithium battery and hybrid inverter"></div>
+      <div class="float-chip" style="top:5mm; right:-3mm">
+        <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><path d="m10 9-2 3h4l-2 3"/></svg></span>
+        <div><strong>Lithium-ion storage</strong><span>10-year battery warranty</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="stack">
+    <span class="kicker">How hybrid solar works</span>
+  </div>
+  <ol class="steps steps--row">
+    <li><h4>Daytime</h4><p>Panels generate solar power. Your home runs on free solar energy directly.</p></li>
+    <li><h4>Excess stored</h4><p>Extra solar energy charges your lithium-ion batteries for later use.</p></li>
+    <li><h4>Night use</h4><p>Batteries power your home after sunset, so you draw less from the grid.</p></li>
+    <li><h4>Power cuts</h4><p>Automatic switchover to battery backup. No inverter hassles, no interruption.</p></li>
+  </ol>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Savings, honestly stated</h4>
+      <p>Cut eligible grid energy charges by up to 90%. On-grid homes typically pay back in an estimated 4 to 5 years after the subsidy. A battery adds cost, so hybrid systems take longer to pay back; the battery's value is backup during power cuts. Panels generate power for 25+ years.</p>
+    </div>
+    <div class="card card--panel">
+      <h4>Premium warranty</h4>
+      <table class="tbl tbl--compact">
+        <tbody>
+          <tr><td>Panel product</td><td class="num">12 years</td></tr>
+          <tr><td>Panel performance</td><td class="num">30 years</td></tr>
+          <tr><td>Inverter (by model)</td><td class="num">8 to 10 years</td></tr>
+          <tr><td>Lithium battery</td><td class="num">10 years</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note note--blue push"><strong>Ideal for:</strong> areas with frequent power cuts, or homes that need uninterrupted power for ACs, Wi-Fi, medical equipment and more.</div>
+</section>
+
+<!-- ============ 6. A DAY ON A 3 kW HOME ============ -->
+<section class="page ch-homes" data-chapter="For Homes">
+  <div class="section-head">
+    <span class="kicker">See it working</span>
+    <h2>A day on a 3 kW home, <span class="hl">on-grid and hybrid</span></h2>
+    <p>On a sunny day the panels run the home first and send spare units to the grid. After dark the grid takes over, or a battery on a hybrid system. In a power cut an on-grid system switches off for safety, while a hybrid system keeps essential loads running.</p>
+  </div>
+  <table class="tbl">
+    <thead><tr><th style="width:27mm">Moment</th><th>On-grid home</th><th>Hybrid home</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Sunny noon</strong><br><span class="fine">12:30 pm</span></td>
+        <td><span class="tags"><span class="tag">Solar 2.8 kW</span><span class="tag">Home 0.8 kW</span><span class="tag tag--green">2.0 kW exported</span></span><p class="small mt-2">The sun runs your home. The 2 kW it does not need flows out through the net meter, recorded as export units for your bill.</p></td>
+        <td><span class="tags"><span class="tag">Solar 2.8 kW</span><span class="tag tag--gold">Battery +1.2 kW</span><span class="tag tag--green">0.8 kW exported</span></span><p class="small mt-2">Spare power charges the battery first (64%). Only what is left goes out through the net meter.</p></td>
+      </tr>
+      <tr>
+        <td><strong>Cloudy</strong><br><span class="fine">11:00 am</span></td>
+        <td><span class="tags"><span class="tag">Solar 0.9 kW</span><span class="tag">Home 1.4 kW</span><span class="tag">Grid 0.5 kW</span></span><p class="small mt-2">Thick cloud can cut output to about a third of a clear day. Every solar unit is used at home; the grid tops up with no switching.</p></td>
+        <td><span class="tags"><span class="tag">Solar 0.9 kW</span><span class="tag tag--gold">Battery −0.5 kW</span><span class="tag">Grid 0</span></span><p class="small mt-2">The battery covers what the clouds take away, so the home draws little from the grid, depending on how the system is set to run.</p></td>
+      </tr>
+      <tr>
+        <td><strong>Evening</strong><br><span class="fine">6:15 pm</span></td>
+        <td><span class="tags"><span class="tag">Solar 0.3 kW</span><span class="tag">Home 1.9 kW</span><span class="tag">Grid 1.6 kW</span></span><p class="small mt-2">Output fades as lights, fans and TV come on. The grid supplies the difference; noon's exports are set off against it.</p></td>
+        <td><span class="tags"><span class="tag">Solar 0.3 kW</span><span class="tag tag--gold">Battery −1.6 kW</span><span class="tag">Grid 0</span></span><p class="small mt-2">The energy stored at noon runs the evening load, so you draw less from the grid when everyone is home.</p></td>
+      </tr>
+      <tr>
+        <td><strong>Night</strong><br><span class="fine">10:00 pm</span></td>
+        <td><span class="tags"><span class="tag">Solar 0</span><span class="tag">Home 1.2 kW</span><span class="tag">Grid 1.2 kW</span></span><p class="small mt-2">The inverter sleeps. Units imported now are netted against the day's exports, so you pay for the difference.</p></td>
+        <td><span class="tags"><span class="tag">Solar 0</span><span class="tag tag--gold">Battery holds 30%</span><span class="tag">Grid 1.2 kW</span></span><p class="small mt-2">At its reserve level the battery stops discharging and holds that charge for an outage. The grid runs the home until morning.</p></td>
+      </tr>
+      <tr>
+        <td><strong>Power cut</strong><br><span class="fine">1:00 pm</span></td>
+        <td><span class="tags"><span class="tag tag--gold">System off</span></span><p class="small mt-2">Even in bright sun, the inverter disconnects within milliseconds to protect line workers, and restarts by itself when supply returns.</p></td>
+        <td><span class="tags"><span class="tag">Solar 2.6 kW</span><span class="tag">Essentials 0.9 kW</span><span class="tag tag--gold">Battery +1.7 kW</span></span><p class="small mt-2">A changeover switch separates the home from the grid in milliseconds. Lights, fans, fridge and Wi-Fi keep running; the AC waits for the grid.</p></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="cta-band push">
+    <div><h3>Watch it move, step by step</h3><p>The website's animated home switches between on-grid and hybrid and steps through sun, cloud, evening, night and a power cut. Every figure is illustrative.</p></div>
+    <span class="btn btn-gold">ray2voltsolar.com/residential</span>
+  </div>
+</section>
+
+<!-- ============ 7. APARTMENTS & RWAs (1) ============ -->
+<section class="page page--grid ch-homes" data-chapter="For Homes">
+  <p class="eyebrow">Apartments and RWAs</p>
+  <h1>Rooftop solar for apartments, <span class="hl">RWAs and housing societies</span></h1>
+  <p class="lead">Common-area power for lifts, water pumps, corridor lights and EV charging is often a society's biggest shared bill. A rooftop plant on the common connection can cut it, and eligible societies can get central support under PM Surya Ghar.</p>
+  <div class="split">
+    <div class="photo" style="height:74mm"><img src="../../images/blog/on-grid-vs-off-grid-vs-hybrid-solar.jpg" alt="Solar panels on apartment rooftops"></div>
+    <div class="stack">
+      <span class="kicker">Common-area solar</span>
+      <h3>What a society can run on solar</h3>
+      <ul class="checks checks--col">
+        <li>Lifts and water pumps</li>
+        <li>Corridor, staircase, parking and street lights</li>
+        <li>Security cabins, gates and CCTV</li>
+        <li>Clubhouse, gym and other shared amenities</li>
+        <li>EV charging points for residents</li>
+      </ul>
+      <p class="small muted">The plant is connected to the society's common-area electricity connection and offsets the units that connection would otherwise buy from the grid.</p>
+    </div>
+  </div>
+  <div class="stack">
+    <span class="kicker">PM Surya Ghar support for RWAs</span>
+    <div class="stat-strip stat-strip--3">
+      <div class="stat"><span class="num">₹18,000</span><span class="label">per kWp of central financial assistance for common facilities, including EV charging</span></div>
+      <div class="stat"><span class="num">3 kWp</span><span class="label">maximum supported capacity per house in the society</span></div>
+      <div class="stat"><span class="num">500 kWp</span><span class="label">maximum in total for one society</span></div>
+    </div>
+  </div>
+  <div class="stack">
+    <h4>How much support: two worked examples from MNRE's guidelines</h4>
+    <p class="small">The subsidised capacity is the smaller of the plant size and 3 kWp for every house.</p>
+    <table class="tbl">
+      <thead><tr><th>Plant size</th><th class="num">Houses</th><th>Capacity that gets support</th><th class="num">Support</th></tr></thead>
+      <tbody>
+        <tr><td>100 kWp</td><td class="num">20</td><td>60 kWp (20 × 3 kWp)</td><td class="num">₹10,80,000</td></tr>
+        <tr class="is-total"><td>100 kWp</td><td class="num">50</td><td>100 kWp (the whole plant)</td><td class="num">₹18,00,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note push"><strong>Shared limit:</strong> any subsidised plants that residents have put up on their own count towards the same society limit. PM Surya Ghar runs until 31 March 2027 (MNRE scheme guidelines, as of 23 Sep 2026).</div>
+</section>
+
+<!-- ============ 8. APARTMENTS & RWAs (2) ============ -->
+<section class="page ch-homes" data-chapter="For Homes">
+  <div class="section-head">
+    <span class="kicker">Apartments and RWAs</span>
+    <h2>Who is eligible, and <span class="hl">what to decide</span></h2>
+  </div>
+  <div class="grid-3">
+    <div class="card card--tile">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span>
+      <h4>Who can apply</h4>
+      <p>Group housing societies and resident welfare associations, including apartment owners' associations and co-operative housing societies that look after the common facilities.</p>
+    </div>
+    <div class="card card--tile">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></span>
+      <h4>Common facilities only</h4>
+      <p>The society's electricity connection must be used only for common facilities. It cannot supply power to the residents' own flats.</p>
+    </div>
+    <div class="card card--tile">
+      <span class="icon-tile"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
+      <h4>No association yet?</h4>
+      <p>The developer or promoter can receive the support directly, undertaking to hand the plant to the association once formed and pass the benefit on through lower common-area charges.</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Solar for your own flat</h4>
+      <p>If you own an independent house or have your own share of roof space, you can apply for the home subsidy of up to ₹78,000 for your own connection. In an apartment, check first with your association, because individual plants count towards the society's limit.</p>
+    </div>
+    <div class="card">
+      <h4>Metering options in Andhra Pradesh</h4>
+      <p>APERC's rooftop solar regulation provides for individual net metering, and also for group and virtual net metering, where one plant's units are shared across more than one connection. Which fits depends on your society's connections and APSPDCL's approval, so we check this for each building.</p>
+    </div>
+  </div>
+  <div class="stack">
+    <span class="kicker">What the association needs to decide</span>
+    <ol class="steps">
+      <li><h4>Pass a resolution</h4><p>Agree to explore rooftop solar and name who will coordinate.</p></li>
+      <li><h4>Share 12 months of bills</h4><p>The last 12 months of common-area electricity bills.</p></li>
+      <li><h4>Arrange roof access</h4><p>For a site visit to check the shade-free area and the structure.</p></li>
+      <li><h4>Compare on the same scope</h4><p>Panels, inverter, structure, cabling, earthing, net metering and service, in the proposal and every quote.</p></li>
+    </ol>
+  </div>
+  <p class="fine">Every figure in a proposal is an estimate until the site visit and the DISCOM's approval. Subsidy support is released under the scheme's rules to eligible applicants. Sources (checked 23 Sep 2026): MNRE, Operational Guidelines for CFA to Residential Consumers, PM Surya Ghar: Muft Bijli Yojana (OM of 07.06.2024); MNRE, Clarification regarding CFA to RWA/GHS cases (OM of 19.11.2024); APERC Regulation No. 4 of 2023 on grid-interactive rooftop solar, as amended by Regulation No. 10 of 2025. Scheme rules can change; check the national portal before you apply.</p>
+  <div class="cta-band push">
+    <div><h3>Get a common-area solar estimate</h3><p>Send us your society's common-area electricity bills on WhatsApp, or book a site visit.</p></div>
+    <span class="btn btn-gold">WhatsApp +91 96660 68140</span>
+  </div>
+</section>
+
+<!-- ============ 9. PM SURYA GHAR SUBSIDY ============ -->
+<section class="page ch-homes" data-chapter="For Homes">
+  <div class="section-head">
+    <span class="kicker">Government scheme</span>
+    <h2>PM Surya Ghar: <span class="hl">free electricity</span></h2>
+    <p>Get up to ₹78,000 subsidy on your rooftop solar installation under the PM Surya Ghar: Muft Bijli Yojana, the Government of India's flagship programme that makes solar more affordable than ever.</p>
+  </div>
+  <div class="split split--top">
+    <div class="card card--gold">
+      <span class="kicker">Maximum subsidy</span>
+      <span class="big-num">₹78,000</span>
+      <p>for a 3 kW home system. As an empanelled vendor, <strong>Ray2Volt handles the complete subsidy application process for you.</strong></p>
+      <span class="tag tag--gold">Scheme runs until 31 March 2027</span>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>System size</th><th>How it's worked out</th><th class="num">Subsidy</th></tr></thead>
+      <tbody>
+        <tr><td>1 kW</td><td>₹30,000 per kW</td><td class="num">₹30,000</td></tr>
+        <tr><td>2 kW</td><td>₹30,000 per kW for 1 to 2 kW</td><td class="num">₹60,000</td></tr>
+        <tr><td>3 kW</td><td>+ ₹18,000 per kW for 2 to 3 kW</td><td class="num">₹78,000</td></tr>
+        <tr class="is-total"><td>Above 3 kW</td><td>Capped at the 3 kW amount</td><td class="num">₹78,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="stack">
+    <span class="kicker">Six stages from registration to subsidy</span>
+    <div class="grid-2">
+      <ol class="steps">
+        <li><h4>Register</h4><p>At pmsuryaghar.gov.in, pick Andhra Pradesh and your DISCOM (e.g. APSPDCL), enter your service number and verify by OTP.</p></li>
+        <li><h4>Apply for feasibility</h4><p>Enter the proposed capacity, such as 3 kW, check it against your sanctioned load and upload your bill.</p></li>
+        <li><h4>DISCOM review</h4><p>The local office checks the transformer and grid connection. Wait for approval before any work starts.</p></li>
+      </ol>
+      <ol class="steps steps--from4">
+        <li><h4>Choose a registered vendor</h4><p>Agree in writing on equipment, DCR panels, price, scope, payment stages and service.</p></li>
+        <li><h4>Install and commission</h4><p>The vendor installs and uploads records; the DISCOM inspects and fits the bi-directional net meter.</p></li>
+        <li><h4>Submit bank details</h4><p>After inspection, the eligible grant is released by DBT to your bank account. There is no fixed credit date.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card card--panel">
+      <h4>Keep these ready</h4>
+      <ul class="checks checks--col">
+        <li>Latest electricity bill (service number, sanctioned load)</li>
+        <li>Aadhaar and the mobile number used for OTP</li>
+        <li>Bank proof: cancelled cheque or passbook, Aadhaar-seeded for DBT</li>
+        <li>A clear daytime photo of the roof</li>
+      </ul>
+    </div>
+    <div class="card card--tile">
+      <h4>What Ray2Volt handles</h4>
+      <p>Portal records, the single-line diagram, DCR and warranty documents, net meter installation, DISCOM approvals and coordination for meter testing. Keep access to your own portal account and check every detail submitted, especially your name, service number and bank information.</p>
+    </div>
+  </div>
+  <p class="fine push">PM Surya Ghar runs until 31 March 2027 (MNRE scheme guidelines, as of 23 Sep 2026). Subsidy is released by the government under the scheme's rules to eligible applicants. Portal steps and DISCOM procedures can change; confirm current requirements before paying or borrowing.</p>
+</section>
+
+<!-- ============ 10. SAVE UP TO ₹1,02,000 (dark) ============ -->
+<section class="page page--dark ch-homes" data-chapter="For Homes">
+  <p class="eyebrow">PM Surya Ghar subsidy + Ray2Volt discount</p>
+  <h1>Save up to <span class="hl">₹1,02,000</span> on your solar system</h1>
+  <p class="lead">Take control of your electricity bills today. Claim your government subsidy and the exclusive Ray2Volt discount. T&amp;C apply.</p>
+  <div class="grid-3">
+    <div class="card price-card">
+      <span class="kicker">Government</span>
+      <span class="price">₹78,000</span>
+      <p>PM Surya Ghar subsidy, for a 3 kW home system</p>
+    </div>
+    <div class="card price-card">
+      <span class="kicker">Ray2Volt</span>
+      <span class="price">₹24,000</span>
+      <p>Ray2Volt special discount</p>
+    </div>
+    <div class="card card--feature price-card">
+      <span class="ribbon">Total</span>
+      <span class="kicker">You save up to</span>
+      <span class="price">₹1,02,000</span>
+      <p>Subsidy and discount together</p>
+    </div>
+  </div>
+  <div class="split">
+    <div class="photo-wrap">
+      <div class="photo" style="height:72mm"><img src="../../images/blog/solar-loans-in-india.jpg" alt="Home with rooftop solar"></div>
+      <div class="float-chip" style="bottom:5mm; left:-3mm">
+        <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
+        <div><strong>1,000+ installations</strong><span>across Andhra Pradesh</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <h3>Every offer includes</h3>
+      <ul class="checks checks--col">
+        <li>Free site survey &amp; power audit</li>
+        <li>30-year Tier-1 panel performance warranty</li>
+        <li>Subsidy application handled by an empanelled vendor</li>
+      </ul>
+      <p class="small">Join the clean energy revolution. Checking your eligibility takes less than 60 seconds.</p>
+    </div>
+  </div>
+  <div class="stack">
+    <span class="kicker">How to claim the offer</span>
+    <ol class="steps steps--row">
+      <li><h4>Your property</h4><p>Building type, your approximate monthly bill and your available roof area.</p></li>
+      <li><h4>Your details</h4><p>Your name, phone number and location.</p></li>
+      <li><h4>Claim my offer</h4><p>Submit online, or send the same details on WhatsApp. We follow up with your free survey.</p></li>
+    </ol>
+  </div>
+  <table class="tbl tbl--compact">
+    <tbody>
+      <tr><td><strong>Building type</strong></td><td>Residential or commercial</td></tr>
+      <tr><td><strong>Monthly bill</strong></td><td>Less than ₹500 · ₹500–₹1,000 · ₹1,000–₹2,000 · ₹2,000–₹4,000 · ₹4,000+</td></tr>
+      <tr><td><strong>Roof area</strong></td><td>Approximate available roof area, in sq ft</td></tr>
+    </tbody>
+  </table>
+  <div class="cta-band cta-band--dark push">
+    <div><h3>Check your eligibility</h3><p>ray2voltsolar.com/save-on-solar · /claim-subsidy · /claim-discount</p></div>
+    <span class="btn btn-gold">Call +91 96660 68140</span>
+  </div>
+</section>
+
+<!-- ============ 11. AVOID SUBSIDY FRAUD ============ -->
+<section class="page ch-homes" data-chapter="For Homes">
+  <div class="section-head">
+    <span class="kicker">Fraud prevention</span>
+    <h2>How to avoid <span class="hl">solar subsidy fraud</span></h2>
+    <p>Rooftop solar is a big purchase, and the subsidy attracts people who pretend to offer it. A few simple checks protect your money, whoever you buy from, including us.</p>
+  </div>
+  <div class="stack">
+    <span class="kicker">Five checks before you pay anyone</span>
+    <ol class="steps">
+      <li><h4>The subsidy comes from the government, to your bank account</h4><p>The central subsidy is released by the government straight into your bank account, after your plant is installed and inspected. No installer, agent or caller can hand you the subsidy, or take a fee to "release" it.</p></li>
+      <li><h4>Apply only on the official portal</h4><p>Applications are made on the national portal, pmsuryaghar.gov.in. You can register there yourself with your electricity bill details. Be careful with look-alike websites and links sent by message.</p></li>
+      <li><h4>Always ask for a GST invoice</h4><p>A proper GST invoice in the company's name, with its GSTIN. Check that the capacity, panel and inverter brands and model numbers match what was installed.</p></li>
+      <li><h4>Never share an OTP</h4><p>Don't share OTPs, your bank login or your Aadhaar OTP with anyone who calls or messages about the subsidy, even if they say they are from the government or a solar company.</p></li>
+      <li><h4>Get the quote in writing, item by item</h4><p>A cheap-looking quote may leave things out. Ask for brands, models, structure, cabling, earthing, net metering and service in writing. We'll check any quote for free.</p></li>
+    </ol>
+  </div>
+  <div class="grid-2">
+    <div class="note note--red">
+      <h4>Warning signs</h4>
+      <ul class="list list--cross small mt-2">
+        <li>A "registration" or "processing" fee to get the subsidy</li>
+        <li>The subsidy promised in cash, or as an on-the-spot discount "from the government"</li>
+        <li>No GST invoice or written, itemised quote</li>
+        <li>Pressure to decide or pay today</li>
+      </ul>
+    </div>
+    <div class="note note--green">
+      <h4>How to pay Ray2Volt Solar</h4>
+      <p class="small mt-2">Only into the company bank account, in the name of <strong>Ray2Volt Solar Private Limited</strong>. We never ask for payment to a personal account.</p>
+      <p class="small mt-2"><strong>Solar loans</strong> under the scheme are given by banks, subject to the lender's approval. An installer can help you apply, but the loan is between you and the bank.</p>
+    </div>
+  </div>
+  <div class="note note--blue"><strong>If you think you've been cheated:</strong> call the national cyber crime helpline <strong>1930</strong> or report it at <strong>cybercrime.gov.in</strong>, and tell your bank straight away.</div>
+  <div class="cta-band push">
+    <div><h3>Not sure about a caller or a quote?</h3><p>Ask us on WhatsApp. We'll tell you what to check.</p></div>
+    <span class="btn btn-gold">WhatsApp +91 96660 68140</span>
+  </div>
+</section>
+
+<!-- ============ 12. FAQs ============ -->
+<section class="page ch-homes" data-chapter="For Homes">
+  <div class="section-head">
+    <span class="kicker">Questions homeowners ask</span>
+    <h2>Home solar, <span class="hl">answered</span></h2>
+  </div>
+  <div class="grid-2">
+    <div class="faq">
+      <div class="faq__item"><h4>Will an on-grid system work in a power cut?</h4><p>No. Even in bright sun the inverter disconnects within milliseconds when the grid fails, to protect line workers, and restarts by itself when supply returns. For backup, choose hybrid.</p></div>
+      <div class="faq__item"><h4>How much subsidy will I get?</h4><p>₹30,000 per kW up to 2 kW, plus ₹18,000 for the third kW: up to ₹78,000 for a 3 kW system. The scheme runs until 31 March 2027.</p></div>
+      <div class="faq__item"><h4>Who pays the subsidy, and when?</h4><p>The government, straight into your bank account after your plant is installed and inspected. No installer or agent can hand it to you or charge a fee to release it.</p></div>
+      <div class="faq__item"><h4>How long does installation take?</h4><p>Typically 1 to 2 days, by certified engineers. Net meter installation, DISCOM approvals and subsidy filing follow, and we handle them all.</p></div>
+      <div class="faq__item"><h4>Can I get a solar loan?</h4><p>Home solar loans under the scheme are given by banks, subject to the lender's approval. We can help you apply; the loan is between you and the bank.</p></div>
+    </div>
+    <div class="faq">
+      <div class="faq__item"><h4>How soon does it pay back?</h4><p>On-grid homes: an estimated 4 to 5 years after the subsidy, at current APSPDCL tariffs. Hybrid takes longer because of the battery. Panels generate for 25+ years.</p></div>
+      <div class="faq__item"><h4>Can our apartment association get the subsidy?</h4><p>Yes, for common facilities: ₹18,000 per kWp, including EV charging, at up to 3 kWp per house and 500 kWp per society.</p></div>
+      <div class="faq__item"><h4>Can the society's plant supply our flats?</h4><p>Not under this support. The society's connection must be used only for common facilities, not to supply residents' own homes.</p></div>
+      <div class="faq__item"><h4>Our building has no RWA yet. What now?</h4><p>Under an MNRE clarification of 19 November 2024, the developer or promoter can receive the support, if they undertake to hand the plant over and pass the benefit on to residents.</p></div>
+      <div class="faq__item"><h4>What warranties do I get?</h4><p>12-year panel product, 30-year panel performance, 8 to 10-year inverter (by model) and, on hybrid systems, a 10-year lithium battery warranty.</p></div>
+    </div>
+  </div>
+  <div class="cta-band push">
+    <div>
+      <h3>Get your free quote today</h3>
+      <p>Our experts will visit your home, assess your rooftop and give you a customised solar solution with a detailed cost-benefit analysis.</p>
+      <div class="contact-line mt-2">
+        <span><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 96660 68140 (call &amp; WhatsApp)</span>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>ray2voltsolar.com</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Srikalahasti HQ</span>
+      </div>
+    </div>
+    <span class="btn btn-gold">Request site visit &rarr;</span>
+  </div>
+</section>
+
+<script src="../book.js"></script>
+</body>
+</html>
