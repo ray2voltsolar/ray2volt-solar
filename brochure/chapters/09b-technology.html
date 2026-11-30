@@ -19,7 +19,7 @@
 .ch-tech .kc p { font-size: 9.2pt; line-height: 1.45; }
 .ch-tech .work { display: grid; grid-template-columns: 72mm minmax(0, 1fr); gap: 4mm; align-items: start; }
 .ch-tech .eq {
-    font-family: var(--font-heading); font-size: 11.5pt; font-weight: 600; color: var(--ink);
+    font-family: var(--font-heading); font-size: 10.5pt; font-weight: 600; color: var(--ink);
     letter-spacing: 0; text-align: center; line-height: 1.35;
     background: var(--bg); border: 1px solid var(--tile-line); border-radius: var(--radius-sm);
     padding: 2.2mm 2.5mm;
@@ -66,12 +66,6 @@
   <p class="eyebrow">From the Ray2Volt blog</p>
   <h1>From buying guides to <span class="hl">first-principles engineering</span></h1>
   <p class="lead">Our blog explains solar for owners and for engineers. This chapter condenses fourteen of those guides: each page gives the key concepts, one worked example with the real numbers, and where to read the full article online.</p>
-  <div class="stat-strip">
-    <div class="stat"><span class="num">14</span><span class="label">Technology guides in this chapter</span></div>
-    <div class="stat"><span class="num">8–9 min</span><span class="label">Buying guides for owners</span></div>
-    <div class="stat"><span class="num">16–17 min</span><span class="label">Engineering deep dives</span></div>
-    <div class="stat"><span class="num">4–4.5</span><span class="label">Units per kW per day, our local rule</span></div>
-  </div>
   <div class="grid-2" style="align-items:start">
     <table class="tbl tbl--compact">
       <thead><tr><th>Buying guides</th><th class="num">Read</th></tr></thead>
@@ -84,7 +78,8 @@
     </table>
     <div class="card card--tile">
       <span class="kicker">How to read these pages</span>
-      <p>Every guide gets the same layout: the photo and summary from the blog, four key concepts, one worked example or comparison table, and a takeaway. The figures are the blog's own illustrative values; your datasheets and a site audit govern a real design.</p>
+      <p>Each guide gets the same layout: the blog's photo and summary, four key concepts, a worked example and a takeaway. Figures are the blog's illustrative values; datasheets and a site audit govern a real design.</p>
+      <p><strong>Safety:</strong> PV strings are live whenever light falls on them. Wiring and earthing are for licensed electricians only.</p>
     </div>
   </div>
   <table class="tbl tbl--compact">
@@ -102,7 +97,6 @@
       <tr><td><strong>14</strong> &nbsp;Lithium battery mathematics</td><td>C-rate, efficiency, state of charge, ageing, sizing</td><td class="num">17 min</td></tr>
     </tbody>
   </table>
-  <div class="note note--red"><strong>Safety first.</strong> These pages explain behaviour, not installation. PV strings are live whenever light falls on them, and battery terminals are live all the time. Wiring, earthing and commissioning are work for qualified, licensed electricians only.</div>
   <div class="cta-band push">
     <div><h3>Want these numbers worked for your roof?</h3><p>Every Ray2Volt enquiry starts with a free power audit of your bills, roof and loads.</p></div>
     <span class="btn btn-gold">Call +91 96660 68140</span>
@@ -185,13 +179,13 @@
     <table class="tbl tbl--compact">
       <thead><tr><th>Check</th><th>String</th><th>Micro</th><th>Hybrid</th></tr></thead>
       <tbody>
-        <tr><td>DC voltage</td><td>300–1,000 V</td><td>&lt; 60 V / module</td><td>150–600 V</td></tr>
-        <tr><td>MPPT</td><td>1–4 per string</td><td>Every panel</td><td>1–2 per string</td></tr>
-        <tr><td>Shade</td><td>String limited</td><td>Independent</td><td>String limited</td></tr>
-        <tr><td>In an outage</td><td>Stops</td><td>Stops</td><td>Backup &lt; 20 ms</td></tr>
+        <tr><td>DC voltage</td><td>300–1,000 V</td><td>&lt; 60 V</td><td>150–600 V</td></tr>
+        <tr><td>Trackers</td><td>1–4</td><td>Every panel</td><td>1–2</td></tr>
+        <tr><td>Shade</td><td>Limits string</td><td>Independent</td><td>Limits string</td></tr>
+        <tr><td>Outage</td><td>Stops</td><td>Stops</td><td>Backup &lt; 20 ms</td></tr>
         <tr><td>Efficiency</td><td>97.5–98.6%</td><td>96.5–97.5%</td><td>96.5–97.8%</td></tr>
-        <tr><td>Price</td><td>Baseline</td><td>+35–50%</td><td>+25–40%, battery extra</td></tr>
-        <tr><td>Suits</td><td>Clear roofs</td><td>Shaded, multi-pitch</td><td>Backup needed</td></tr>
+        <tr><td>Price</td><td>Baseline</td><td>+35–50%</td><td>+25–40% + battery</td></tr>
+        <tr><td>Suits</td><td>Clear roofs</td><td>Shaded roofs</td><td>Backup needs</td></tr>
       </tbody>
     </table>
   </div>
@@ -471,7 +465,25 @@
       </tbody>
     </table>
   </div>
-  <div class="note note--blue"><strong>A bound, not a measurement:</strong> the cold rule pairs Voc at 1,000 W/m² with the lowest air temperature. A module in full sun runs about 30 K above ambient, so that combination never occurs; the rule is deliberately conservative because a wrong guess destroys an inverter. Light matters less: from 1,000 to 200 W/m², Voc at 10 °C falls only 6%.</div>
+  <div class="grid-2" style="align-items:start">
+    <table class="tbl tbl--compact">
+      <thead><tr><th>Parallel strings</th><th class="num">Reverse, 10% rear</th><th>vs 25 A</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td class="num">15.75 A</td><td>Within rating</td></tr>
+        <tr><td>3</td><td class="num">31.49 A</td><td>Exceeds: protect</td></tr>
+        <tr><td>4</td><td class="num">47.24 A</td><td>Exceeds: protect</td></tr>
+      </tbody>
+    </table>
+    <table class="tbl tbl--compact">
+      <thead><tr><th>Irradiance</th><th class="num">Voc at 10 °C</th><th class="num">Below 1,000 W/m²</th></tr></thead>
+      <tbody>
+        <tr><td>1,000 W/m²</td><td class="num">51.61 V</td><td class="num">0.0%</td></tr>
+        <tr><td>200 W/m²</td><td class="num">48.50 V</td><td class="num">6.0%</td></tr>
+        <tr><td>100 W/m²</td><td class="num">47.16 V</td><td class="num">8.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note note--blue"><strong>A bound, not a measurement:</strong> full-sun Voc never meets the coldest air (modules run about 30 K above ambient), but the rule stays conservative on purpose: a wrong guess destroys an inverter.</div>
   <div class="more push"><span>Worked 50 kW example overleaf</span><strong>ray2voltsolar.com/blog/solar-string-sizing-temperature.html &rarr;</strong></div>
 </section>
 
@@ -640,7 +652,7 @@
     <div class="card card--tile">
       <span class="kicker">Light on a tilted plane</span>
       <div class="eq"><i>G</i><sub>poa</sub> = DNI cos <i>θ</i> + DHI (1 + cos <i>β</i>)/2 + GHI <i>ρ</i><sub>g</sub> (1 − cos <i>β</i>)/2</div>
-      <p class="calc">Beam 700 × cos 10° = <b>689.4</b><br>Sky 130 × 0.9830 = <b>127.8</b><br>Ground 764.4 × 0.2 × 0.0170 = <b>2.6</b><br>Plane of array = <b>819.8 W/m²</b></p>
+      <p class="calc">Example: 15° tilt, DNI 700, DHI 130, albedo 0.2.<br>Beam 700 × cos 10° = <b>689.4</b><br>Sky 130 × 0.9830 = <b>127.8</b><br>Ground 764.4 × 0.2 × 0.0170 = <b>2.6</b><br>Plane of array = <b>819.8 W/m²</b></p>
     </div>
   </div>
   <div class="note"><strong>Temperature must be weighted by sunlight.</strong> On a worked clear day the irradiance-weighted cell temperature is 52.5 °C, giving an 8.2% loss; a simple daily average (47.6 °C) would understate it at 6.8%.</div>
@@ -698,9 +710,25 @@
     <div class="stat"><span class="num">18.2%</span><span class="label">CUF, 1,594 ÷ 8,760</span></div>
     <div class="stat"><span class="num">43.7 kWh</span><span class="label">Whole plant per day, 4.37 per kW</span></div>
   </div>
-  <div class="grid-2">
-    <div class="note note--blue"><strong>How uncertain?</strong> With every loss at its optimistic end, PR is 0.863 (about 17,300 kWh); at the pessimistic end, 0.710 (about 14,300 kWh). Over 25 years at 0.5% a year, lifetime energy is about 375,000 kWh.</div>
+  <div class="grid-2" style="align-items:start">
+    <div class="stack">
+      <span class="kicker">25 years at 0.5% a year</span>
+      <table class="tbl tbl--compact">
+        <thead><tr><th>Year</th><th class="num">Factor (1 − d)<sup>n−1</sup></th><th class="num">Energy</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num">1.0000</td><td class="num">15,936 kWh</td></tr>
+          <tr><td>5</td><td class="num">0.9801</td><td class="num">15,620 kWh</td></tr>
+          <tr><td>10</td><td class="num">0.9559</td><td class="num">15,233 kWh</td></tr>
+          <tr><td>15</td><td class="num">0.9322</td><td class="num">14,856 kWh</td></tr>
+          <tr><td>20</td><td class="num">0.9092</td><td class="num">14,489 kWh</td></tr>
+          <tr><td>25</td><td class="num">0.8867</td><td class="num">14,130 kWh</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stack">
+    <div class="note note--blue"><strong>How uncertain?</strong> With every loss at its optimistic end, PR is 0.863 (about 17,300 kWh); at the pessimistic end, 0.710 (about 14,300 kWh). Over 25 years at 0.5% a year (a planning value, not a promise), lifetime energy is about 375,000 kWh.</div>
     <div class="note note--green"><strong>Where to act:</strong> after installation you control soiling and availability, through cleaning and prompt fault response. A falling monthly PR flags a problem before the bill does.</div>
+    </div>
   </div>
 </section>
 
@@ -877,7 +905,7 @@
     </div>
   </div>
   <div class="grid-2">
-    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.52-4.52-9.86-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.52 4.52 9.86 6.54 11.9 4.5Z"/></svg></span><div><h4>Faraday's law</h4><p><i>q</i> = <i>F</i>/(3.6<i>M</i>) = 96,485 ÷ (3.6 × 157.76) ≈ 170 mAh/g for LFP. Sixteen 3.2 V, 100 Ah cells make a 51.2 V, 5.12 kWh pack.</p></div></div></div>
+    <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4 20h16L14 9V3"/><path d="M7 15h10"/></svg></span><div><h4>Faraday's law</h4><p><i>q</i> = <i>F</i>/(3.6<i>M</i>) = 96,485 ÷ (3.6 × 157.76) ≈ 170 mAh/g for LFP. Sixteen 3.2 V, 100 Ah cells make a 51.2 V, 5.12 kWh pack.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span><div><h4>Loss grows with I²</h4><p>With 15 mΩ, battery round-trip efficiency falls from 98.8% at 0.2C to 94.3% at 1C. Lithium keeps 94% of capacity at 1C; lead-acid only 55%.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><div><h4>State of charge drifts</h4><p>A 0.1 A sensor offset adds 2.4 Ah of error a day on 100 Ah, and the flat LFP curve makes voltage a poor gauge. Let it reach full charge regularly.</p></div></div></div>
     <div class="card kc-card"><div class="kc"><span class="icon-tile"><svg viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg></span><div><h4>Heat ages cells</h4><p>Arrhenius, with <i>E</i><sub>a</sub> = 50 kJ/mol: ageing runs about 1.9 times faster per 10 °C. Install in a shaded, ventilated space.</p></div></div></div>
