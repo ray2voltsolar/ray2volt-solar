@@ -535,9 +535,12 @@ strong, b { color: var(--ink); font-weight: 700; }
 .bar--gold > i { background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
 
 /* --------------------------------------------------------------------------
-   9. Chapter opener (bare, dark, full-bleed photo top)
-   Markup:
-   <section class="page page--bare page--dark chapter-opener" data-chapter="For Homes"
+   9. Chapter opener — light, built like the website hero:
+   white page + 44px-style grid, nav-style bar (logo + chapter pill, injected
+   by book.js), gold chapter number, eyebrow, navy headline with a blue
+   highlight, lead, a framed rounded photo, then "In this chapter".
+   Markup (unchanged from earlier chapters):
+   <section class="page page--bare chapter-opener" data-chapter="For Homes"
             data-toc-num="02" data-toc-title="For Homes" data-toc-sub="...">
      <div class="bleed chapter-opener__photo"><img src="../../images/blog/x.jpg" alt=""></div>
      <div class="chapter-opener__body">
@@ -549,34 +552,87 @@ strong, b { color: var(--ink); font-weight: 700; }
      </div>
    </section>
    -------------------------------------------------------------------------- */
-.chapter-opener__photo { height: 165mm; }
-.chapter-opener__photo::after { background: linear-gradient(180deg, rgba(10,15,29,0.05) 30%, rgba(10,15,29,1) 100%); }
-.chapter-opener__body {
-    position: relative; z-index: 2;
-    margin-top: -46mm;
-    padding: 0 var(--pad-x) 16mm;
-    display: flex; flex-direction: column; gap: 5mm;
-    flex: 1;
+.chapter-opener { background: var(--bg); }
+.chapter-opener::before {
+    content: '';
+    position: absolute; inset: 0 0 auto 0; height: 175mm;
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 11mm 11mm;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 120% 75% at 50% 0%, #000 35%, transparent 80%);
+    mask-image: radial-gradient(ellipse 120% 75% at 50% 0%, #000 35%, transparent 80%);
+    z-index: 0; pointer-events: none;
 }
+.chapter-opener > .page__content { padding: 11mm var(--pad-x) 13mm; }
+.chapter-opener__body { display: contents; }
+
+/* Nav-style bar, as on the website */
+.opener-bar {
+    order: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 4mm;
+    padding: 3.2mm 3.4mm 3.2mm 6mm;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: 0 12px 30px -20px rgba(15, 23, 42, 0.35);
+    margin-bottom: 13mm;
+}
+.opener-bar img { height: 6.2mm; width: auto; display: block; }
+.opener-bar__meta { display: flex; align-items: center; gap: 2.5mm; }
+.opener-bar__title { font-family: var(--font-heading); font-size: 9pt; font-weight: 600; color: var(--body); }
+.opener-bar__pill {
+    font-family: var(--font-heading); font-size: 8pt; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--eyebrow-ink); background: var(--tile-bg); border: 1px solid var(--tile-line);
+    padding: 1.6mm 3.8mm; border-radius: 999px;
+}
+
 .chapter-opener__num {
+    order: 1;
     font-family: var(--font-heading); font-weight: 800;
-    font-size: 64pt; line-height: 0.9; letter-spacing: -0.05em;
-    color: transparent;
-    -webkit-text-stroke: 0.5mm var(--gold);
+    font-size: 58pt; line-height: 0.9; letter-spacing: -0.05em;
+    color: var(--gold);
+    margin-bottom: 5mm;
 }
-.chapter-opener .display { color: #fff; }
-.chapter-opener .lead { color: var(--d-body); max-width: 160mm; }
+.chapter-opener .eyebrow { order: 2; margin-bottom: 4.5mm; }
+.chapter-opener .display { order: 3; font-size: 36pt; color: var(--ink); max-width: 172mm; }
+.chapter-opener .display .hl { color: var(--blue); }
+.chapter-opener .lead { order: 4; margin-top: 4.5mm; max-width: 165mm; color: var(--body); }
+
+/* Framed rounded photo, like the site hero image */
+.chapter-opener__photo {
+    order: 5;
+    flex: 1 1 auto; min-height: 60mm;
+    margin-top: 9mm;
+    border-radius: 7mm;
+    border: 2mm solid var(--bg);
+    outline: 1px solid var(--line);
+    box-shadow: var(--frame-shadow);
+    background: var(--panel);
+}
+.chapter-opener__photo::after { display: none; }
+.chapter-opener__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 5mm; }
+
 .chapter-opener__toc {
-    list-style: none; margin-top: auto;
+    order: 6;
+    list-style: none; margin-top: 9mm;
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8mm;
-    border-top: 1px solid var(--d-line); padding-top: 4mm;
+}
+.chapter-opener__toc::before {
+    content: 'In this chapter';
+    grid-column: 1 / -1;
+    font-family: var(--font-heading); font-size: 8pt; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue);
+    padding-bottom: 2mm; border-bottom: 1px solid var(--line-strong);
 }
 .chapter-opener__toc li {
-    display: flex; justify-content: space-between; gap: 3mm;
-    padding: 1.8mm 0; border-bottom: 1px solid var(--d-line);
-    font-family: var(--font-heading); font-size: 9pt; font-weight: 600; color: var(--d-body);
+    display: flex; justify-content: space-between; align-items: center; gap: 3mm;
+    padding: 2.3mm 0; border-bottom: 1px solid var(--line);
+    font-family: var(--font-heading); font-size: 9.5pt; font-weight: 600; color: var(--ink);
 }
-.chapter-opener__toc li::after { content: '\2192'; color: var(--gold); }
+.chapter-opener__toc li::after { content: '\2192'; color: var(--gold-tile-ink); font-weight: 700; }
 
 /* --------------------------------------------------------------------------
    10. Table of contents (filled by book.js into [data-toc])
@@ -590,6 +646,29 @@ strong, b { color: var(--ink); font-weight: 700; }
 .toc__title { font-family: var(--font-heading); font-weight: 700; font-size: 13pt; color: var(--ink); letter-spacing: -0.02em; }
 .toc__sub { display: block; font-family: var(--font-body); font-weight: 400; font-size: 9pt; color: var(--muted); letter-spacing: 0; margin-top: 0.6mm; }
 .toc__page { font-family: var(--font-heading); font-weight: 700; font-size: 11pt; color: var(--blue); }
+
+/* --------------------------------------------------------------------------
+   11. Front and back covers — the website hero, printed (light theme)
+   -------------------------------------------------------------------------- */
+.cover-page { background: var(--bg); }
+.cover-page::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 200mm;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 11mm 11mm; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 120% 75% at 50% 0%, #000 35%, transparent 80%);
+  mask-image: radial-gradient(ellipse 120% 75% at 50% 0%, #000 35%, transparent 80%);
+  z-index: 0;
+}
+.cover-page > .page__content { padding: 11mm var(--pad-x) 12mm; gap: 0; }
+.cover__nav { display: flex; align-items: center; justify-content: space-between; padding: 3.6mm 3.6mm 3.6mm 6.5mm; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 12px 30px -20px rgba(15,23,42,0.35); }
+.cover__nav img { height: 7.4mm; width: auto; display: block; }
+.cover__edition { font-family: var(--font-heading); font-size: 8pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--eyebrow-ink); background: var(--tile-bg); border: 1px solid var(--tile-line); padding: 1.8mm 4mm; border-radius: 999px; }
+.cover__title { font-size: 44pt; letter-spacing: -0.045em; line-height: 1.02; margin-top: 5mm; }
+.cover__lead { margin-top: 5mm; max-width: 170mm; }
+.cover__photo { flex: 1 1 auto; min-height: 70mm; margin-top: 9mm; }
+.cover__photo .photo { position: absolute; inset: 0; border: 2mm solid var(--bg); outline: 1px solid var(--line); }
+.cover__photo .photo img { border-radius: 5mm; object-position: 50% 62%; }
+.cover__foot { margin-top: 6mm; border-top: 1px solid var(--line); padding-top: 4mm; display: flex; justify-content: space-between; align-items: center; gap: 4mm; }
 
 /* Utilities */
 .mt-0 { margin-top: 0 !important; }

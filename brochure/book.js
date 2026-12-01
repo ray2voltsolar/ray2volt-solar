@@ -18,6 +18,15 @@
                 while (page.firstChild) wrap.appendChild(page.firstChild);
                 page.appendChild(wrap);
             }
+            if (page.classList.contains('chapter-opener') && !page.querySelector('.opener-bar')) {
+                var bar = document.createElement('div');
+                bar.className = 'opener-bar';
+                bar.innerHTML = '<img src="' + LOGO + '" alt="Ray2Volt Solar">' +
+                    '<span class="opener-bar__meta"><span class="opener-bar__title">' + (page.getAttribute('data-toc-title') || '') + '</span>' +
+                    '<span class="opener-bar__pill">Chapter ' + (page.getAttribute('data-toc-num') || '') + '</span></span>';
+                var content = page.querySelector(':scope > .page__content');
+                content.insertBefore(bar, content.firstChild);
+            }
             if (page.classList.contains('page--bare')) return;
             var chapter = page.getAttribute('data-chapter') || '';
             var dark = page.classList.contains('page--dark');

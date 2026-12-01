@@ -8,22 +8,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..800&family=Assistant:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../book.css">
 <style>
-/* Back matter helpers (back cover only) */
-.ch-back .logo-chip { display: inline-flex; align-items: center; background: var(--bg); border-radius: 999px; padding: 3.6mm 7mm; box-shadow: var(--float-shadow); width: max-content; }
-.ch-back .logo-chip img { height: 8mm; width: auto; display: block; }
-.ch-back .backcover__body { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; gap: 5mm; padding: 22mm var(--pad-x) 13mm; }
-.ch-back .backcover__title { font-size: 60pt; }
-.ch-back .backcover__foot { border-top: 1px solid var(--line); padding-top: 5mm; display: flex; flex-direction: column; gap: 4mm; }
-.ch-back .backcover__branches { gap: 5mm; }
-.ch-back .backcover__branches h4 { margin-bottom: 1mm; }
+/* Back cover helpers (shared cover styles live in book.css section 11) */
+.ch-back .backcover__title { font-size: 54pt; letter-spacing: -0.045em; line-height: 1; margin-top: 4mm; }
+.ch-back .backcover__branches { gap: 3mm; }
+.ch-back .backcover__branches .card { padding: 3.5mm 4mm; gap: 1mm; }
 </style>
 </head>
 <body>
 
 <!-- ============ CHAPTER OPENER ============ -->
-<section class="page page--bare page--dark chapter-opener" data-chapter="Contact &amp; Policies"
+<section class="page page--bare chapter-opener" data-chapter="Contact &amp; Policies"
          data-toc-num="10" data-toc-title="Contact &amp; Policies" data-toc-sub="Offices, how to reach us, and the policies behind every install">
-  <div class="bleed chapter-opener__photo"><img src="../../images/og-default.jpg" alt="" style="height:130%"></div>
+  <div class="bleed chapter-opener__photo"><img src="../../images/blog/pm-surya-ghar-subsidy-guide.jpg" alt=""></div>
   <div class="chapter-opener__body">
     <span class="chapter-opener__num">10</span>
     <p class="eyebrow">Get in touch</p>
@@ -287,43 +283,42 @@
 </section>
 
 <!-- ============ BACK COVER ============ -->
-<section class="page page--bare page--dark page--grid ch-back" data-chapter="Back cover">
-  <div class="backcover__body">
-    <span class="logo-chip"><img src="../../images/logo.png" alt="Ray2Volt Solar"></span>
-    <p class="lead" style="max-width:130mm">Powering businesses and homes in Tirupati district and across Andhra Pradesh with clean, affordable solar energy.</p>
-    <div class="stack-lg" style="margin-top:auto">
-      <p class="eyebrow">For your home, business or factory</p>
-      <h1 class="display backcover__title">Get a free <span class="hl">proposal</span></h1>
-      <p class="lead" style="max-width:150mm">No obligation, just honest advice from a local team. We'll go through your electricity bill with you and size a plant for your roof and your load.</p>
-      <div class="btn-row">
-        <span class="btn btn-gold">Call +91 96660 68140</span>
-        <span class="btn btn-ghost">ray2voltsolar.com</span>
-      </div>
-      <ul class="checks">
-        <li>Free power audit</li><li>PM Surya Ghar subsidy help</li><li>Buy, borrow or pay per unit</li><li>5 years of free service</li>
-      </ul>
+<section class="page page--bare ch-back cover-page" data-chapter="Back cover">
+  <div class="cover__nav">
+    <img src="../../images/logo.png" alt="Ray2Volt Solar">
+    <span class="cover__edition">Rooftop solar &middot; Andhra Pradesh</span>
+  </div>
+  <p class="eyebrow" style="margin-top:12mm">For your home, business or factory</p>
+  <h1 class="display backcover__title">Get a free <span class="hl">proposal</span></h1>
+  <p class="lead cover__lead">No obligation, just honest advice from a local team. We'll go through your electricity bill with you and size a plant for your roof and your load.</p>
+  <div class="btn-row mt-6">
+    <span class="btn btn-gold">Call +91 96660 68140 &rarr;</span>
+    <span class="btn btn-ghost">ray2voltsolar.com</span>
+  </div>
+  <ul class="checks mt-4">
+    <li>Free power audit</li><li>PM Surya Ghar subsidy help</li><li>Buy, borrow or pay per unit</li><li>5 years of free service</li>
+  </ul>
+  <div class="photo-wrap cover__photo" style="min-height:58mm">
+    <div class="photo"><img src="../../images/blog/how-to-choose-a-solar-installer.jpg" alt=""></div>
+    <div class="float-chip" style="bottom:7mm; left:-5mm">
+      <span class="icon-tile icon-tile--green"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+      <div><strong>1,000+ installations</strong><span>10 MW+ deployed across Andhra Pradesh</span></div>
     </div>
-    <div class="stat-strip mt-6">
-      <div class="stat"><span class="num">1,000+</span><span class="label">Installations across Andhra Pradesh</span></div>
-      <div class="stat"><span class="num">10 MW+</span><span class="label">Solar capacity deployed</span></div>
-      <div class="stat"><span class="num">30 yrs</span><span class="label">Panel performance warranty</span></div>
-      <div class="stat"><span class="num">5 yrs</span><span class="label">Free service</span></div>
-    </div>
-    <div class="backcover__foot" style="margin-top:auto">
-      <div class="grid-4 backcover__branches">
-        <div><h4>Srikalahasti</h4><p class="fine">Registered office<br>1-278, J.K.Nagar, Pichatur Road, Srikalahasti 517644</p></div>
-        <div><h4>Tirupati</h4><p class="fine">Beside District Collector Office, Daminedu, Tirupati 517503</p></div>
-        <div><h4>Nagari</h4><p class="fine">Beside Smart Bazar, Nagari Town 517590</p></div>
-        <div><h4>Puttur</h4><p class="fine">Near Railway Gate, Puttur Town 517583</p></div>
-      </div>
-      <div class="contact-line">
+  </div>
+  <div class="grid-4 backcover__branches mt-6">
+    <div class="card card--panel"><h4>Srikalahasti</h4><p class="fine">Registered office<br>1-278, J.K.Nagar, Pichatur Road, Srikalahasti 517644</p></div>
+    <div class="card card--panel"><h4>Tirupati</h4><p class="fine">Beside District Collector Office, Daminedu, Tirupati 517503</p></div>
+    <div class="card card--panel"><h4>Nagari</h4><p class="fine">Beside Smart Bazar, Nagari Town 517590</p></div>
+    <div class="card card--panel"><h4>Puttur</h4><p class="fine">Near Railway Gate, Puttur Town 517583</p></div>
+  </div>
+  <div class="cover__foot" style="flex-direction:column; align-items:flex-start; gap:2.5mm">
+    <div class="contact-line">
         <span><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 96660 68140</span>
         <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>ray2voltsolar.com</span>
         <span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>sales@ray2voltsolar.com</span>
         <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Mon&ndash;Sat, 9:00 AM to 6:00 PM</span>
       </div>
-      <p class="fine">&copy; 2026 Ray2Volt Solar Private Limited. All rights reserved.<br>Registered office: 1-278, J.K.Nagar, Revenue Ward No-1, Pichatur Road, Srikalahasti, 517644, Andhra Pradesh</p>
-    </div>
+    <p class="fine">&copy; 2026 Ray2Volt Solar Private Limited. All rights reserved. Registered office: 1-278, J.K.Nagar, Revenue Ward No-1, Pichatur Road, Srikalahasti, 517644, Andhra Pradesh</p>
   </div>
 </section>
 
