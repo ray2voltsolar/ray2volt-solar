@@ -590,11 +590,11 @@ def sc_openaccess():
 
 def sc_investor():
     plane(-900, -400, 900, 900, -.03, grass_ground())
-    W, Dp = 37, 23
+    W, Dp = 37, 29
     T = block(0, 0, W, Dp, 2, 3.6, ribbon=True, bay=3.7, win=(2.6, 1.7), chajja=False, m=plaster('#E8E5DD', .25))
-    rack_rows(1.6, 1.7, T, 21, 3, 6.5, 13, 2, .45)
+    rack_rows(1.6, 1.7, T, 21, 4, 6.5, 13, 2, .45)
     k = plain('#C2C5C4', .7, .2)
-    for a in ((1.4, 6.75, 25.6, .7), (1.4, 13.25, 25.6, .7), (26.6, 1.2, .8, 15.0)):
+    for a in ((1.4, 6.75, 25.6, .7), (1.4, 13.25, 25.6, .7), (1.4, 19.75, 25.6, .7), (26.6, 1.2, .8, 24.5)):
         x, y, w, d = a
         box(x, y, T + .08, w, d, .035, k, 0)
         n = int(max(w, d) / 1.2)
@@ -603,7 +603,7 @@ def sc_investor():
                 box(x + (w - .1) * i / n, y, T, .1, d, .078, BLACK(), 0)
             else:
                 box(x, y + (d - .1) * i / n, T, w, .1, .078, BLACK(), 0)
-    hx, hy = 28.0, 15.4
+    hx, hy = 28.2, 18.6
     c = plaster('#DFDACF', .3)
     box(hx, hy, T, 8.2, 6.6, 3.1, c, 0), box(hx - .25, hy - .9, T + 3.1, 8.7, 7.7, .16, concrete('#D3CFC6', '#B3AEA3'))
     f = Face((hx, hy, T), (1, 0), 8.2, 3.1)
@@ -626,21 +626,21 @@ def sc_investor():
     f.box(6.5, 0, 1.05, 2.15, 0, .04, plain('#6B7174', .5, .3), .01), f.box(7.35, 1.0, .1, .05, .04, .04, ALU(), .01)
     for i in range(2):
         for j in range(2):
-            ac_cube(29.6 + i * 2.9, 8.0 + j * 3.2, T, 1.5, 1.1, 1.7)
-    water_tank(32.4, 19.2, T + 3.26, .8, 1.5)
+            ac_cube(29.6 + i * 2.9, 9.0 + j * 3.4, T, 1.5, 1.1, 1.7)
+    water_tank(32.4, 22.4, T + 3.26, .8, 1.5)
     plane(-9, -9, W + 9, Dp + 8, .0, tiles_floor('#B5AEA2', .5))
     road(-24, -15)
     compound_wall([(-9, Dp + 8), (-9, -9), (8, -9)], 1.5), compound_wall([(16, -9), (W + 9, -9), (W + 9, Dp + 8)], 1.5), compound_wall([(W + 9, Dp + 8), (-9, Dp + 8)], 1.5)
     for i, col in enumerate(('#C9CDD0', '#E4E4E1', '#8E9498', '#D8DADB')):
         car(-5.5, 1 + i * 3.4, 0, col, 'saloon' if i % 2 else 'hatch')
         car(W + 5.6, 3 + i * 3.4, math.pi, col, 'hatch' if i % 2 else 'saloon')
-    town(38, -75, 85, 4)
+    town(44, -75, 85, 4)
     town(-2, -75, -20, 2, 9), town(2, 56, 100, 2, 3)
     ridges(1100, 90)
     anchor('panels', 12, 4, T + 1), anchor('walkway', 27, 5, T + .1), anchor('inverters', ix + 2.4, iy - .4, T + 1.2)
-    anchor('chillers', 31.5, 9, T + 1.8), anchor('panels-back', 12, 17, T + 1.2), anchor('meter-panel', ix + 5.7, iy - .45, T + 1.3), anchor('host', 20, 0, T - 2)
+    anchor('chillers', 31.5, 10, T + 1.8), anchor('meter-panel', ix + 5.7, iy - .45, T + 1.3), anchor('host', 20, 0, T - 2)
     world(elev=36, azim=236)
-    frame((5, 0, T - .6), (W, Dp - 4, T + 1.6), az=27, pitch=27, lens=50, fill=1.06, up=0)
+    frame((6, .8, T), (W, 21, T + 1.6), az=27, pitch=32, lens=50, fill=1.06, up=-.03)
 
 
 def sc_money():
@@ -677,13 +677,13 @@ def sc_money():
     m = plain('#D9DBD9', .4, coat=.3)
     f.box(.98, 1.02, .4, .6, .03, .15, m, .03), f.box(1.02, 1.3, .32, .25, .182, .004, plain('#23282B', .25, coat=.6), 0)
     f.box(1.045, 1.36, .27, .13, .187, .002, glow('#B7CFB4', 1.3), 0)
-    text('04827.6', .062, d, f.at(1.165, 1.427, .1895), depth=.0004), text('kWh', .028, d, f.at(1.285, 1.415, .1895), depth=.0004)
+    text('04827.6', .058, d, f.at(1.18, 1.44, .1895), depth=.0004), text('kWh', .028, d, f.at(1.27, 1.382, .1895), depth=.0004)
     f.box(1.1, 1.17, .16, .05, .182, .004, WHITE(), 0)
     for u in (.2, .33, .46, .59):
         tube([f.at(u, .93, .15), f.at(u, .72, .14), f.at(u, .06 - h, .05)], .012, BLACK(), 8, bez=True)
     tube([f.at(.68, .93, .15), f.at(.75, .72, .12), f.at(1.1, .72, .12), f.at(1.18, 1.03, .1)], .014, BLACK(), 8, bez=True)
     anchor('inverter', *f.at(.4, 1.48, .3)), anchor('meter', *f.at(1.18, 1.42, .2))
-    town(30, -90, 90, 4), ridges(1000, 95)
+    town(30, -90, 90, 4), belt(105, 900, -520, 380, 600), ridges(1000, 95)
     world(elev=7, azim=248, haze=2.2, size=1.5)
     l = D.lights.new('gold', 'SUN')
     l.energy, l.color, l.angle = 1.6, hexlin('#FFA85C')[:3], .02
@@ -783,10 +783,10 @@ def sc_team():
     inverter(f, 7.35, 1.5, .62, .72), panel_board(f, 8.15, 1.55, .42, .6)
     yard(-6, -7, W + 9, Dp + 6)
     compound_wall([(-6, Dp + 6), (-6, -7), (2, -7)], 1.4), compound_wall([(7, -7), (W + 9, -7), (W + 9, Dp + 6)], 1.4), compound_wall([(W + 9, Dp + 6), (-6, Dp + 6)], 1.4)
-    van(W + 3.5, 6.8, -math.pi / 2 + .06)
+    van(W + 3.0, 7.9, -math.pi / 2 + .06)
     tool_case(W + 2.35, 4.7, .012, .3, .74, .46, .36)
     road(-17, -9)
-    anchor('panels', *c), anchor('van', W + 4, 7.2, 1.9), anchor('helmets', 8.8, 1.75, z + .5)
+    anchor('panels', *c), anchor('van', W + 3, 7.9, 1.9), anchor('helmets', 8.8, 1.75, z + .5)
     town(26, -55, 60, 4), town(-4, -60, -14, 2, 9), town(-3, 48, 72, 2, 3)
     ridges(1100, 95)
     world(elev=36, azim=236)

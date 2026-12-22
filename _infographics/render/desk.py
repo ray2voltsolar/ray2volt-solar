@@ -641,7 +641,7 @@ def sc_audit():
     c = raised_array(-7.4, 2.1, F, 4, 3, 14, .55)
     anchor('panels', *c)
     x, y = marked_out(-2.2, 2.5, F + .004, 3, 3)
-    anchor('terrace', x, y + 1.2, F), anchor('area', x - .5, y - .9, F)
+    anchor('terrace', x, y + 1.2, F), anchor('area', x - .5, y - .2, F)
     f = headroom(-1.9, 10.4, F)
     f.box(2.0, 1.0, .5, .65, .02, .18, plain('#8A9196', .45, .3), .012), f.box(2.12, 1.28, .26, .24, .201, .006, glass_window('#C9D2D2'), 0)
     tube([f.at(2.25, 1.0, .1), f.at(2.25, .05, .1)], .02, plain('#D5D5D2', .5))

@@ -267,6 +267,21 @@ def sc_home(battery=False, lit=False):
     frame((-.4, -.4, 4.2), (10, 9.5, 10.4), az=28, pitch=27, lens=50, fill=.93, up=-.02)
 
 
+def sc_home_3kw():
+    """The same house with six modules, 3 kW: for the pictures that say 3 kW or 240 to 300 sq ft."""
+    home_site()
+    house_model(panels=(3, 2))
+    e = lane_line((-3.4, 30), 15.2)
+    lane_line((-3.4, -36), 15.2)
+    sagline(e[0], (9.3, 10.42, 6.4), .3, .014)
+    anchor('grid', -3.4, 15.2, 7.8)
+    anchor('headroom', 7.4, 6.9, 8.4)
+    anchor('terrace', 7.4, .9, 6.85)
+    anchor('front', 3.6, 1.5, 6.1)
+    world(elev=36, azim=236)
+    frame((.2, -.3, 5.4), (9.2, 7.0, 10.2), az=28, pitch=30, lens=50, fill=.96, up=-.02)
+
+
 def sc_home_hybrid():
     """The same house from its right-hand side, where the battery and inverter hang."""
     home_site(open_right=True)

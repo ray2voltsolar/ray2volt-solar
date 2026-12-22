@@ -60,7 +60,7 @@ def labels(src):
     for p in pages:
         s = open(p).read()
         out, at = [], 0
-        for m in re.finditer(r'<img[^>]*?r3d/([a-z-]+)\.webp[^>]*>', s):
+        for m in re.finditer(r'<img[^>]*?r3d/([a-z0-9-]+)\.webp[^>]*>', s):
             scene, end = m[1], s.find('</div>', m.end())
             seg = s[m.end():end]
             if 'ig-num' not in seg and 'ig-pin' not in seg:
