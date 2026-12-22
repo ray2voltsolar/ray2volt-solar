@@ -6,3 +6,6 @@ Ray2Volt_Context.md
 CAREERS_OPERATIONS.md
 SITE_LINKS.md
 requirements.md
+
+# Python cache of the infographic scripts
+__pycache__/

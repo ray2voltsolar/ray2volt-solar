@@ -52,6 +52,7 @@
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="solar-visuals.css">
+    <link rel="stylesheet" href="visual.css">
     <meta property="og:site_name" content="Ray2Volt Solar">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ray2Volt Solar | Rooftop Solar for Homes, Businesses &amp; Industry in Andhra Pradesh">
@@ -268,12 +269,7 @@
                 </div>
 
                 <div class="home-hero__visual">
-                    <div class="home-hero__frame">
-                        <picture>
-                            <source type="image/webp" srcset="images/hero-800.webp 800w, images/hero-1200.webp 1200w, images/hero-1600.webp 1600w, images/hero-2400.webp 2400w" sizes="(max-width: 960px) 92vw, 44vw">
-                            <img src="images/hero-1600.jpg" alt="Rooftop solar panel array" width="1600" height="1195" fetchpriority="high" decoding="async">
-                        </picture>
-                    </div>
+                    <img class="hero-art" src="images/iso/town.svg" alt="A town in Andhra Pradesh with solar on its homes, school, hospital, factory and shops" width="958" height="654" fetchpriority="high">
                     <div class="home-float home-float--top">
                         <span class="home-float__icon home-float__icon--gold"><svg class="home-icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
                         <span><strong>Tier-1 panels</strong> with local after-sales support</span>
@@ -356,7 +352,7 @@
             </div>
             <div class="home-segments reveal">
                 <article class="home-segment">
-                    <span class="home-tile home-tile--gold"><svg class="home-icon" aria-hidden="true"><use href="#i-home"/></svg></span>
+                    <img class="card-art" src="images/iso/home.svg" alt="" width="342" height="322" loading="lazy">
                     <h3>Homes and apartments</h3>
                     <p>On-grid systems that cut your bill, hybrid systems with battery backup for power cuts, and common-area solar for housing societies.</p>
                     <p class="home-segment__fact"><strong>Up to ₹78,000</strong> PM Surya Ghar subsidy for a 3 kW home system</p>
@@ -368,7 +364,7 @@
                     <a href="residential.html" class="home-head__link">Explore home solar <svg class="home-icon home-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 </article>
                 <article class="home-segment">
-                    <span class="home-tile"><svg class="home-icon" aria-hidden="true"><use href="#i-office"/></svg></span>
+                    <img class="card-art" src="images/iso/hospital.svg" alt="" width="510" height="431" loading="lazy">
                     <h3>Businesses and institutions</h3>
                     <p>Rooftop plants for hospitals, hotels, schools, offices and shops, sized to the power you use during the day.</p>
                     <p class="home-segment__fact"><strong>3 to 5 yrs</strong> estimated payback on a plant bought outright</p>
@@ -382,7 +378,7 @@
                     <a href="commercial.html" class="home-head__link">Explore business solar <svg class="home-icon home-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 </article>
                 <article class="home-segment">
-                    <span class="home-tile"><svg class="home-icon" aria-hidden="true"><use href="#i-factory"/></svg></span>
+                    <img class="card-art" src="images/iso/factory.svg" alt="" width="566" height="372" loading="lazy">
                     <h3>Factories and industry</h3>
                     <p>Plants for factories, cold stores and warehouses, on the roof, on your own land or through open access when the roof is not enough.</p>
                     <p class="home-segment__fact"><strong>Roof, land or open access</strong> to cover a large daytime load</p>
@@ -413,28 +409,49 @@
             <div class="home-pay reveal">
                 <article class="home-pay__item">
                     <p class="home-pay__for">Homes and businesses</p>
+                    <div class="ig-mini" aria-hidden="true"><span class="c-violet"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#rupee"/></svg></i>Pay once</span><b></b><span class="c-sun"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#panel"/></svg></i>Own it</span><b></b><span class="c-green"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#down"/></svg></i>Bill falls</span></div>
                     <h3>Buy outright <span>CAPEX</span></h3>
                     <p>Pay for the plant once, own it and keep all of the bill savings. Businesses that pay income tax can claim 40% depreciation on the plant.</p>
                     <a href="blog/accelerated-depreciation-solar.html" class="home-pay__link">How depreciation works</a>
                 </article>
                 <article class="home-pay__item">
                     <p class="home-pay__for">Homes and businesses</p>
+                    <div class="ig-mini" aria-hidden="true"><span class="c-violet"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#bank"/></svg></i>Bank lends</span><b></b><span class="c-sun"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#panel"/></svg></i>You own it</span><b></b><span class="c-coral"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#calendar"/></svg></i>Pay by EMI</span></div>
                     <h3>Bank loan <span>EMI</span></h3>
                     <p>Own the plant and spread the cost over monthly instalments. We guide you through the loan, with collateral-free options where eligible.</p>
                     <a href="solar-emi-calculator.html" class="home-pay__link">Work out your EMI</a>
                 </article>
                 <article class="home-pay__item">
                     <p class="home-pay__for">Businesses</p>
+                    <div class="ig-mini" aria-hidden="true"><span class="c-violet"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#handshake"/></svg></i>Developer pays</span><b></b><span class="c-sun"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#panel"/></svg></i>They own it</span><b></b><span class="c-sky"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#meter"/></svg></i>Pay per unit</span></div>
                     <h3>RESCO <span>OPEX</span></h3>
                     <p>A developer funds, installs and owns the plant, and you pay an agreed rate for the solar units you use. Offered site by site.</p>
                     <a href="resco-solar-for-business.html" class="home-pay__link">How RESCO works</a>
                 </article>
                 <article class="home-pay__item home-pay__item--gold">
                     <p class="home-pay__for">Homes and housing societies</p>
+                    <div class="ig-mini" aria-hidden="true"><span class="c-sun"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#home"/></svg></i>Install</span><b></b><span class="c-sky"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#check"/></svg></i>Commission</span><b></b><span class="c-green"><i><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#coins"/></svg></i>Get subsidy</span></div>
                     <h3>PM Surya Ghar <span>Subsidy</span></h3>
                     <p>Central support of up to ₹78,000 for a 3 kW home system, and ₹18,000 per kWp for a society's common areas.</p>
                     <a href="blog/pm-surya-ghar-subsidy-guide.html" class="home-pay__link">Read the subsidy guide</a>
                 </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- The numbers, drawn -->
+    <section class="home-section home-section--sky">
+        <div class="container">
+            <div class="home-head reveal">
+                <div>
+                    <p class="home-kicker">At a glance</p>
+                    <h2>The numbers people ask us for first</h2>
+                </div>
+            </div>
+            <div class="ig-grid is-3">
+<figure class="ig "><figcaption class="ig-cap"><b>Subsidy for a home</b><span>PM Surya Ghar, by system size</span></figcaption><div class="ig-plot" role="img" aria-label="PM Surya Ghar subsidy by system size: ₹30,000 for 1 kW, ₹60,000 for 2 kW and ₹78,000 for 3 kW and above"><svg class="ig-wide" viewBox="0 0 720 300" aria-hidden="true"><path class="ig-base" d="M10 254H710"/><path class="ig-col" fill="var(--ig-sun)" d="M94.7 254v-81.2q0 -5 5 -5h54q5 0 5 5v81.2z"><title>1 kW ₹30,000</title></path><text class="ig-val" x="126.7" y="159.8" text-anchor="middle">₹30,000</text><text class="ig-lab" x="126.7" y="272" text-anchor="middle">1 kW</text><path class="ig-col" fill="var(--ig-sun)" d="M328 254v-167.3q0 -5 5 -5h54q5 0 5 5v167.3z"><title>2 kW ₹60,000</title></path><text class="ig-val" x="360" y="73.7" text-anchor="middle">₹60,000</text><text class="ig-lab" x="360" y="272" text-anchor="middle">2 kW</text><path class="ig-col" fill="var(--ig-green)" d="M561.3 254v-219q0 -5 5 -5h54q5 0 5 5v219z"><title>3 kW+ ₹78,000</title></path><text class="ig-val" x="593.3" y="22" text-anchor="middle">₹78,000</text><text class="ig-lab" x="593.3" y="272" text-anchor="middle">3 kW+</text></svg><svg class="ig-narrow" viewBox="0 0 340 270" aria-hidden="true"><path class="ig-base" d="M10 224H330"/><path class="ig-col" fill="var(--ig-sun)" d="M31.3 224v-69.6q0 -5 5 -5h54q5 0 5 5v69.6z"><title>1 kW ₹30,000</title></path><text class="ig-val" x="63.3" y="141.4" text-anchor="middle">₹30,000</text><text class="ig-lab" x="63.3" y="242" text-anchor="middle">1 kW</text><path class="ig-col" fill="var(--ig-sun)" d="M138 224v-144.2q0 -5 5 -5h54q5 0 5 5v144.2z"><title>2 kW ₹60,000</title></path><text class="ig-val" x="170" y="66.8" text-anchor="middle">₹60,000</text><text class="ig-lab" x="170" y="242" text-anchor="middle">2 kW</text><path class="ig-col" fill="var(--ig-green)" d="M244.7 224v-189q0 -5 5 -5h54q5 0 5 5v189z"><title>3 kW+ ₹78,000</title></path><text class="ig-val" x="276.7" y="22" text-anchor="middle">₹78,000</text><text class="ig-lab" x="276.7" y="242" text-anchor="middle">3 kW+</text></svg></div><p class="ig-note"><a href="blog/pm-surya-ghar-subsidy-guide.html">Who qualifies and how it is paid</a></p></figure>
+<figure class="ig "><figcaption class="ig-cap"><b>How long each part is covered</b><span>Warranties and free service</span></figcaption><div class="ig-bars ig-ranges"><div class="c-sun"><span>Panels: power output</span><i class="ig-track"><i class="x0 w100"></i></i><b>30 yrs</b></div><div class="c-sky"><span>Panels: product</span><i class="ig-track"><i class="x0 w40"></i></i><b>12 yrs</b></div><div class="c-green"><span>Lithium battery</span><i class="ig-track"><i class="x0 w33"></i></i><b>10 yrs</b></div><div class="c-violet"><span>Inverter</span><i class="ig-track"><i class="x0 w27"></i></i><b>8 to 10 yrs</b></div><div class="c-coral"><span>Our free service</span><i class="ig-track"><i class="x0 w17"></i></i><b>5 yrs</b></div><div class="ig-axis"><span></span><i class="ig-track"><small class="x0">0</small><small class="x33">10</small><small class="x67">20</small><small class="x100 is-end">30 years</small></i><b></b></div></div><p class="ig-note">Inverter cover depends on the model.</p></figure>
+<figure class="ig "><figcaption class="ig-cap"><b>When a plant pays for itself</b><span>Estimated payback, next to panel life</span></figcaption><div class="ig-bars ig-ranges"><div class="c-sun"><span>Homes, after subsidy</span><i class="ig-track"><i class="x13 w3"></i></i><b>4 to 5 yrs</b></div><div class="c-green"><span>Businesses, bought outright</span><i class="ig-track"><i class="x10 w7"></i></i><b>3 to 5 yrs</b></div><div class="c-sky"><span>Panels keep working</span><i class="ig-track"><i class="x0 w100"></i></i><b>30-yr warranty</b></div><div class="ig-axis"><span></span><i class="ig-track"><small class="x0">0</small><small class="x33">10</small><small class="x67">20</small><small class="x100 is-end">30 years</small></i><b></b></div></div><p class="ig-note">Estimates for plants bought outright, subject to a site audit.</p></figure>
             </div>
         </div>
     </section>
@@ -586,63 +603,10 @@
                 </div>
             </div>
 
-            <ol class="home-process reveal">
-                <li>
-                    <span class="home-process__step">01</span>
-                    <span class="home-tile"><svg class="home-icon" aria-hidden="true"><use href="#i-search"/></svg></span>
-                    <h3>Power audit</h3>
-                    <p>A free visit to read your bills and check your roof and load.</p>
-                </li>
-                <li>
-                    <span class="home-process__step">02</span>
-                    <span class="home-tile"><svg class="home-icon" aria-hidden="true"><use href="#i-filetext"/></svg></span>
-                    <h3>Design and proposal</h3>
-                    <p>System size, cost, savings and ways to pay, set out in writing.</p>
-                </li>
-                <li>
-                    <span class="home-process__step">03</span>
-                    <span class="home-tile"><svg class="home-icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
-                    <h3>Approvals and installation</h3>
-                    <p>DISCOM, net-metering and subsidy paperwork, then installation.</p>
-                </li>
-                <li>
-                    <span class="home-process__step">04</span>
-                    <span class="home-tile"><svg class="home-icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>
-                    <h3>After-sales service</h3>
-                    <p>Five years of free service from a branch near you.</p>
-                </li>
-            </ol>
+            <figure class="ig "><figcaption class="ig-cap"><b>Four steps, one team</b></figcaption><ol class="ig-steps n4 "><li class="c-sun"><span class="ig-dot c-sun "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#search"/></svg></span><em>1</em><b>Power audit</b><span>A free visit to read your bills and check your roof and load.</span><small>Free</small></li><li class="c-sky"><span class="ig-dot c-sky "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#pen"/></svg></span><em>2</em><b>Design and proposal</b><span>System size, cost, savings and ways to pay, set out in writing.</span></li><li class="c-green"><span class="ig-dot c-green "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#doc"/></svg></span><em>3</em><b>Approvals and installation</b><span>DISCOM, net-metering and subsidy paperwork, then installation.</span></li><li class="c-coral"><span class="ig-dot c-coral "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#wrench"/></svg></span><em>4</em><b>After-sales service</b><span>Five years of free service from a branch near you.</span><small>5 years</small></li></ol></figure>
 
-            <div class="home-features reveal">
-                <div class="home-feature">
-                    <svg class="home-icon" aria-hidden="true"><use href="#i-filetext"/></svg>
-                    <div>
-                        <h3>Itemised quotes</h3>
-                        <p>Brands, structure, cables, earthing and a full bill of materials in every quote.</p>
-                    </div>
-                </div>
-                <div class="home-feature">
-                    <svg class="home-icon" aria-hidden="true"><use href="#i-shield"/></svg>
-                    <div>
-                        <h3>Quality components</h3>
-                        <p>Tier-1 panels with a 30-year performance warranty; inverters warranted 8 to 10 years, depending on the model.</p>
-                    </div>
-                </div>
-                <div class="home-feature">
-                    <svg class="home-icon" aria-hidden="true"><use href="#i-landmark"/></svg>
-                    <div>
-                        <h3>Subsidy and loan help</h3>
-                        <p>PM Surya Ghar paperwork for homes, and bank-loan guidance for homes and businesses.</p>
-                    </div>
-                </div>
-                <div class="home-feature">
-                    <svg class="home-icon" aria-hidden="true"><use href="#i-bolt"/></svg>
-                    <div>
-                        <h3>Room to grow</h3>
-                        <p>On-grid systems that can add battery backup later as a hybrid.</p>
-                    </div>
-                </div>
-            </div>
+            <div class="ig-grid is-wide-right">
+<figure class="ig "><figcaption class="ig-cap"><b>A branch near you</b><span>Registered office and three branches</span></figcaption><div class="ig-map" role="img" aria-label="Map of the towns Ray2Volt works in around Tirupati district"><svg viewBox="0 0 560 397" aria-hidden="true"><path class="ig-sea" d="M506 559.6L530.5 458.3L550.2 357L530.5 281.1L486.3 205.1L506 129.1L456.8 53.2L447 -48.1L451.9 -149.4L466.7 -250.7L432.3 -352L432.3 -200L1400 -200L1400 1400L506 1400z"/><path class="ig-coast" d="M506 559.6L530.5 458.3L550.2 357L530.5 281.1L486.3 205.1L506 129.1L456.8 53.2L447 -48.1L451.9 -149.4L466.7 -250.7L432.3 -352"/><path class="ig-route" d="M235.8 129.1L98.2 189.9"/><path class="ig-route" d="M235.8 129.1L179.3 346.9"/><path class="ig-route" d="M235.8 129.1L162.1 286.1"/><circle class="ig-town is-office" cx="235.8" cy="129.1" r="9"><title>Srikalahasti</title></circle><text class="ig-place is-hot" x="249.8" y="134.1" text-anchor="start">Srikalahasti</text><circle class="ig-town is-branch" cx="98.2" cy="189.9" r="9"><title>Tirupati</title></circle><text class="ig-place is-hot" x="84.2" y="194.9" text-anchor="end">Tirupati</text><circle class="ig-town is-branch" cx="179.3" cy="346.9" r="9"><title>Nagari</title></circle><text class="ig-place is-hot" x="165.3" y="351.9" text-anchor="end">Nagari</text><circle class="ig-town is-branch" cx="162.1" cy="286.1" r="9"><title>Puttur</title></circle><text class="ig-place is-hot" x="148.1" y="291.1" text-anchor="end">Puttur</text><circle class="ig-town " cx="144.9" cy="179.8" r="5"><title>Renigunta</title></circle><text class="ig-place" x="144.9" y="204.8" text-anchor="middle">Renigunta</text><circle class="ig-town " cx="186.7" cy="159.5" r="5"><title>Yerpedu</title></circle><text class="ig-place" x="172.7" y="151.5" text-anchor="end">Yerpedu</text><circle class="ig-town " cx="361.5" cy="287.6" r="5"><title>Satyavedu</title></circle><text class="ig-place" x="347.5" y="292.6" text-anchor="end">Satyavedu</text><circle class="ig-town " cx="383.2" cy="240.5" r="5"><title>Sri City</title></circle><text class="ig-place" x="397.2" y="259.5" text-anchor="start">Sri City</text><circle class="ig-town " cx="397.9" cy="211.7" r="5"><title>Tada</title></circle><text class="ig-place" x="411.9" y="218.7" text-anchor="start">Tada</text><circle class="ig-town " cx="393" cy="154.5" r="5"><title>Sullurupeta</title></circle><text class="ig-place" x="379" y="159.5" text-anchor="end">Sullurupeta</text><circle class="ig-town " cx="331.6" cy="50.6" r="5"><title>Naidupeta</title></circle><text class="ig-place" x="317.6" y="55.6" text-anchor="end">Naidupeta</text><text class="ig-seaname" x="548" y="167" text-anchor="middle" transform="rotate(-90 548 167)">Bay of Bengal</text></svg></div><div class="ig-legend"><span class="c-red"><i></i>Registered office</span><span class="c-sun"><i></i>Branch</span><span class="c-sky"><i></i>Towns we work in</span></div></figure><div class="ig-tiles k2 is-fill"><div class="ig-tile c-sun"><span class="ig-dot c-sun "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#list"/></svg></span><b>Itemised quotes</b><span>Brands, structure, cables, earthing and a full bill of materials in every quote.</span></div><div class="ig-tile c-sky"><span class="ig-dot c-sky "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#shield"/></svg></span><b>Quality components</b><span>Tier-1 panels with a 30-year performance warranty; inverters warranted 8 to 10 years, depending on the model.</span></div><div class="ig-tile c-green"><span class="ig-dot c-green "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#bank"/></svg></span><b>Subsidy and loan help</b><span>PM Surya Ghar paperwork for homes, and bank-loan guidance for homes and businesses.</span></div><div class="ig-tile c-coral"><span class="ig-dot c-coral "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#battery"/></svg></span><b>Room to grow</b><span>On-grid systems that can add battery backup later as a hybrid.</span></div></div></div>
 
             <div class="home-center-link">
                 <a href="about.html" class="home-head__link">About Ray2Volt Solar <svg class="home-icon home-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -750,36 +714,42 @@
             </div>
             <div class="home-guides reveal">
                 <a class="home-guide" href="blog/pm-surya-ghar-subsidy-guide.html">
+                    <img class="card-art" src="images/iso/money.svg" alt="" width="370" height="232" loading="lazy">
                     <span class="home-guide__tag">Homes</span>
                     <h3>PM Surya Ghar subsidy</h3>
                     <p>Who qualifies, how much you get and how it is paid.</p>
                     <span class="home-guide__read">Read guide <svg class="home-icon home-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span>
                 </a>
                 <a class="home-guide" href="blog/on-grid-vs-off-grid-vs-hybrid-solar.html">
+                    <img class="card-art" src="images/iso/hybridkit.svg" alt="" width="482" height="334" loading="lazy">
                     <span class="home-guide__tag">Homes</span>
                     <h3>On-grid, off-grid or hybrid</h3>
                     <p>Which system suits your home and your power cuts.</p>
                     <span class="home-guide__read">Read guide <svg class="home-icon home-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span>
                 </a>
                 <a class="home-guide" href="blog/capex-vs-opex-resco-solar.html">
+                    <img class="card-art" src="images/iso/investor.svg" alt="" width="580" height="377" loading="lazy">
                     <span class="home-guide__tag">Finance</span>
                     <h3>CAPEX vs RESCO</h3>
                     <p>Buy the plant or pay per unit: how the two compare.</p>
                     <span class="home-guide__read">Read guide <svg class="home-icon home-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span>
                 </a>
                 <a class="home-guide" href="blog/rooftop-solar-roi-payback.html">
+                    <img class="card-art" src="images/iso/quote.svg" alt="" width="370" height="241" loading="lazy">
                     <span class="home-guide__tag">Finance</span>
                     <h3>ROI and payback</h3>
                     <p>How to work out the return on a rooftop plant.</p>
                     <span class="home-guide__read">Read guide <svg class="home-icon home-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span>
                 </a>
                 <a class="home-guide" href="blog/commercial-solar-for-factories.html">
+                    <img class="card-art" src="images/iso/factory.svg" alt="" width="566" height="372" loading="lazy">
                     <span class="home-guide__tag">Industry</span>
                     <h3>Solar for factories</h3>
                     <p>Sizing, roofs and what to expect from a factory plant.</p>
                     <span class="home-guide__read">Read guide <svg class="home-icon home-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span>
                 </a>
                 <a class="home-guide" href="blog/net-metering-andhra-pradesh.html">
+                    <img class="card-art" src="images/iso/home.svg" alt="" width="342" height="322" loading="lazy">
                     <span class="home-guide__tag">Approvals</span>
                     <h3>Net metering in Andhra Pradesh</h3>
                     <p>How exported units are credited on your bill.</p>
@@ -793,7 +763,7 @@
     <section class="home-section home-section--tight">
         <div class="container">
             <div class="home-band reveal">
-                <span class="home-tile"><svg class="home-icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
+                <img class="home-band__art" src="images/iso/investor.svg" alt="" width="580" height="377" loading="lazy">
                 <div class="home-band__copy">
                     <p class="home-kicker">For investors</p>
                     <h2>Invest in solar plants on business rooftops</h2>

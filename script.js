@@ -811,6 +811,26 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // ──────────────────────────────────────────────────────────
+    // 6b. Infographics (visual.css): bars grow and lines draw once, when
+    //     they scroll into view. Without this class they are simply there.
+    // ──────────────────────────────────────────────────────────
+    const infographics = document.querySelectorAll('.ig');
+    if (infographics.length > 0 && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('ig-anim');
+        const igObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-in');
+                    igObserver.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -12% 0px' });
+        infographics.forEach(el => igObserver.observe(el));
+        // Printing must never catch a chart before it has drawn
+        window.addEventListener('beforeprint', () => infographics.forEach(el => el.classList.add('is-in')));
+    }
+
+    // ──────────────────────────────────────────────────────────
     // 7. Animated Counter for Hero Stats
     // ──────────────────────────────────────────────────────────
     // The counter always ends on the exact published text, so approved wording

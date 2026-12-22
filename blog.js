@@ -108,13 +108,156 @@
         sync();
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () {
-            initFilters();
-            initTocSpy();
+    // ──────────────────────────────────────────────────────────
+    // 3. Quick read (post pages)
+    //    Each section keeps its first paragraph, figures, tables and callouts;
+    //    the longer text folds behind a button. The whole article is always in
+    //    the page, so search engines, find-in-page and printing still see it.
+    // ──────────────────────────────────────────────────────────
+    const KEEP = 'figure, .ig-grid, .ig-tiles, .ig-stats, .table-wrap, .callout, .deadline, .key-takeaways, .post-hero, .ig-keep';
+    const END = '.faq-list, .author-box, .post-cta';
+    const FOLD_MIN_WORDS = 45;
+    const WORDS_PER_MINUTE = 220;
+
+    function wordsIn(el) {
+        return (el.textContent.match(/\S+/g) || []).length;
+    }
+
+    function initQuickRead() {
+        const body = document.querySelector('.post-body');
+        if (!body) return;
+
+        // Split the article at its h2 headings
+        const parts = [{ head: null, items: [] }];
+        for (const el of Array.from(body.children)) {
+            if (el.matches(END)) break;
+            if (el.matches('h2')) parts.push({ head: el, items: [] });
+            else parts[parts.length - 1].items.push(el);
+        }
+
+        const sections = [];
+        let kept = 0;
+        let total = 0;
+
+        parts.forEach(function (part, index) {
+            let seenIntro = false;
+            let leadsOn = false;
+            const extra = [];
+            part.items.forEach(function (el) {
+                const count = wordsIn(el);
+                total += count;
+                const isIntro = !seenIntro && el.matches('p:not(.callout)');
+                if (isIntro) seenIntro = true;
+                // "The optimal load is:" needs the line that follows it
+                const keep = isIntro || leadsOn || el.matches(KEEP);
+                leadsOn = keep && el.matches('p, .equation') && /:\s*$/.test(el.textContent);
+                if (keep) kept += count;
+                else extra.push(el);
+            });
+            // A heading or two with nothing under it is not worth a button
+            const words = extra.reduce(function (sum, el) { return sum + wordsIn(el); }, 0);
+            if (words < FOLD_MIN_WORDS) {
+                kept += words;
+                return;
+            }
+
+            const folds = [];
+            extra.forEach(function (el) {
+                const last = folds[folds.length - 1];
+                if (last && last.nextElementSibling === el) {
+                    last.appendChild(el);
+                    return;
+                }
+                const fold = document.createElement('div');
+                fold.className = 'qr-fold';
+                fold.id = 'qr-' + index + '-' + folds.length;
+                el.before(fold);
+                fold.appendChild(el);
+                folds.push(fold);
+            });
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'qr-more';
+            button.setAttribute('aria-controls', folds.map(function (f) { return f.id; }).join(' '));
+            const lastItem = part.items[part.items.length - 1];
+            const lastFold = folds[folds.length - 1];
+            (lastFold.contains(lastItem) ? lastFold : lastItem).after(button);
+
+            const section = {
+                open: true,
+                set: function (open) {
+                    section.open = open;
+                    folds.forEach(function (fold) {
+                        if (open) fold.removeAttribute('hidden');
+                        else fold.setAttribute('hidden', 'until-found');
+                    });
+                    button.setAttribute('aria-expanded', String(open));
+                    button.textContent = open ? 'Show less' : (part.head ? 'Read this section in full' : 'Read the full introduction');
+                },
+                holds: function (el) { return folds.some(function (f) { return f.contains(el); }); }
+            };
+            button.addEventListener('click', function () {
+                section.set(!section.open);
+                window.dispatchEvent(new Event('resize'));
+            });
+            folds.forEach(function (fold) {
+                fold.addEventListener('beforematch', function () { section.set(true); });
+            });
+            sections.push(section);
         });
-    } else {
+
+        if (!sections.length) return;
+
+        const minutes = function (words) { return Math.max(1, Math.round(words / WORDS_PER_MINUTE)); };
+        const bar = document.createElement('div');
+        bar.className = 'qr-bar';
+        bar.innerHTML = '<span>Short on time? Start with the pictures and key points.</span>' +
+            '<div class="qr-switch" role="group" aria-label="How much to show">' +
+            '<button type="button" data-mode="quick">Quick read, ' + minutes(kept) + ' min</button>' +
+            '<button type="button" data-mode="full">Full guide, ' + minutes(total) + ' min</button></div>';
+        body.prepend(bar);
+        const buttons = bar.querySelectorAll('button');
+
+        function setMode(mode) {
+            sections.forEach(function (s) { s.set(mode === 'full'); });
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        buttons.forEach(function (b) {
+            b.addEventListener('click', function () {
+                setMode(b.dataset.mode);
+                try { localStorage.setItem('r2v-read', b.dataset.mode); } catch (e) { /* private mode */ }
+            });
+        });
+
+        let saved = null;
+        try { saved = localStorage.getItem('r2v-read'); } catch (e) { /* private mode */ }
+        setMode(saved === 'full' ? 'full' : 'quick');
+
+        // A link to something inside a fold opens that section first
+        function openHash() {
+            let target = null;
+            try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+            if (!target) return;
+            sections.forEach(function (s) {
+                if (!s.open && s.holds(target)) {
+                    s.set(true);
+                    target.scrollIntoView();
+                }
+            });
+        }
+        window.addEventListener('hashchange', openHash);
+        openHash();
+    }
+
+    function init() {
         initFilters();
+        initQuickRead();
         initTocSpy();
     }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
 })();

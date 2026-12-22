@@ -1,0 +1,111 @@
+"""Builds images/ig-icons.svg, the icon sprite behind every infographic."""
+import os
+from iso import GLYPH
+
+I = dict(GLYPH)
+I.update({
+    'moon': '<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/>',
+    'cloud': '<path d="M7 19a5 5 0 0 1-.5-10A6 6 0 0 1 18 10a4.500 4.500 0 0 1 0 9z"/>',
+    'rain': '<path d="M7 15a4.500 4.500 0 0 1-.5-9A6 6 0 0 1 18 7a4 4 0 0 1 0 8zM8 18l-1 3M13 18l-1 3M18 18l-1 3"/>',
+    'panel': '<path d="M6 4h12l3 12H3zM12 4v12M4.500 10h15M12 16v5M8 21h8"/>',
+    'inverter': '<rect x="4" y="3" width="16" height="18" rx="2.500"/><path d="M8 7h8v4H8zM7.500 16c1.500-3 3-3 4.500 0s3 3 4.500 0"/>',
+    'grid': '<path d="M12 2 7 22M12 2l5 20M9.200 13h5.600M8 18h8M4 8h16M6 5h12M4 8v2M20 8v2"/>',
+    'meter': '<circle cx="12" cy="12" r="9"/><path d="M8 9h8v4H8zM9 17h6"/>',
+    'plug': '<path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/>',
+    'fan': '<circle cx="12" cy="12" r="2"/><path d="M12 10c-3-3-2-7 0-8 3 1 3 5 0 8zM13.700 13c4-1 7 1.500 7 4-3 1.500-6-.5-7-4zM10.300 13c-1 4-4.500 5.500-7 4 0-3 3-5 7-4z"/>',
+    'ac': '<rect x="2" y="4" width="20" height="8" rx="2"/><path d="M6 9h12M7 16c0 2-1 2-1 4M12 16c0 2-1 2-1 4M17 16c0 2-1 2-1 4"/>',
+    'tv': '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/>',
+    'fridge': '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 9h12M9 5v1.500M9 12v3"/>',
+    'pump': '<path d="M4 21v-7h8v7M8 14V9a4 4 0 0 1 8 0v2M14 11h4v3h-4zM2 21h20M16 17v2"/>',
+    'lift': '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="m9 9 3-3 3 3M9 15l3 3 3-3"/>',
+    'cctv': '<path d="M3 6l14 5-2 5L1 11zM17 11l4 1.500M7 14v5H3"/>',
+    'dumbbell': '<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
+    'ev': '<path d="M3 16v-4l2-5h11l3 5h2v4h-3M8 16h7M3 12h16"/><circle cx="6.500" cy="16.500" r="2"/><circle cx="17" cy="16.500" r="2"/>',
+    'truck': '<path d="M2 5h12v11H2zM14 9h4l4 4v3h-8"/><circle cx="6.500" cy="18" r="2"/><circle cx="17.500" cy="18" r="2"/>',
+    'office': '<path d="M4 22V3h11v19M15 9h5v13M2 22h20M8 7h3M8 11h3M8 15h3"/>',
+    'hotel': '<path d="M4 22V4h16v18M2 22h20M8 8h2M14 8h2M8 12h2M14 12h2M10 22v-5h4v5"/>',
+    'warehouse': '<path d="M2 21V9l10-6 10 6v12M6 21v-9h12v9M6 15h12M6 18h12"/>',
+    'thread': '<path d="M6 3h12M6 21h12M8 3v18M16 3v18M8 7l8 2M8 11l8 2M8 15l8 2"/>',
+    'grain': '<path d="M12 22V8M12 8c-3-1-3-4 0-6 3 2 3 5 0 6zM12 14c-4 0-5-3-5-5 3 0 5 2 5 5zM12 14c4 0 5-3 5-5-3 0-5 2-5 5zM12 20c-4 0-5-3-5-5 3 0 5 2 5 5zM12 20c4 0 5-3 5-5-3 0-5 2-5 5z"/>',
+    'bank': '<path d="M3 9l9-6 9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18"/>',
+    'card': '<rect x="2" y="5" width="20" height="14" rx="2.500"/><path d="M2 10h20M6 15h4"/>',
+    'wallet': '<path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14.500h.1"/>',
+    'coins': '<ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v5c0 1.700 2.700 3 6 3M15 6v3M3 11v5c0 1.700 2.700 3 6 3"/><ellipse cx="15.500" cy="12.500" rx="5.500" ry="2.700"/><path d="M10 12.500v6c0 1.500 2.500 2.700 5.500 2.700S21 20 21 18.500v-6"/>',
+    'percent': '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.700"/><circle cx="17" cy="17" r="2.700"/>',
+    'chart': '<path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/>',
+    'trend': '<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
+    'down': '<path d="M3 7l6 6 4-4 8 9M15 18h6v-6"/>',
+    'calc': '<rect x="4" y="2" width="16" height="20" rx="2.500"/><path d="M8 6h8v3H8zM8 13h.1M12 13h.1M16 13h.1M8 17h.1M12 17h.1M16 17h.1"/>',
+    'calendar': '<rect x="3" y="5" width="18" height="16" rx="2.500"/><path d="M3 10h18M8 2v5M16 2v5"/>',
+    'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
+    'star': '<path d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21l1.400-7L2 9.300l7-.8z"/>',
+    'award': '<circle cx="12" cy="9" r="6"/><path d="m8.500 14-1.500 8 5-3 5 3-1.500-8"/>',
+    'leaf': '<path d="M4 20C3 9 9 3 21 3c0 12-6 18-14 15M4 20c2-6 6-9 11-11"/>',
+    'heart': '<path d="M12 21C5 16 2 12.500 2 8.500A5 5 0 0 1 12 6a5 5 0 0 1 10 2.500c0 4-3 7.500-10 12.500z"/>',
+    'eye': '<path d="M1.500 12S5 5 12 5s10.500 7 10.500 7-3.500 7-10.500 7S1.500 12 1.500 12z"/><circle cx="12" cy="12" r="3"/>',
+    'camera': '<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
+    'chat': '<path d="M3 4h18v13H9l-5 4v-4H3zM8 9h8M8 13h5"/>',
+    'call': '<path d="M5 2h4l2 6-2.500 1.500a13 13 0 0 0 6 6L16 13l6 2v4a3 3 0 0 1-3 3C10 22 2 14 2 5a3 3 0 0 1 3-3z"/>',
+    'mail': '<rect x="2" y="4" width="20" height="16" rx="2.500"/><path d="m3 6 9 7 9-7"/>',
+    'pen': '<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4M3 22h18"/>',
+    'ruler': '<path d="M2 16 16 2l6 6L8 22zM7 11l2 2M10 8l3 3M13 5l2 2"/>',
+    'crane': '<path d="M6 22V4h14M6 4 3 8h3M6 8l4-4M17 4v6M15 10h4v4h-4zM3 22h7"/>',
+    'helmet': '<path d="M3 16a9 9 0 0 1 18 0zM2 16h20v3H2zM10 7V4h4v3"/>',
+    'handshake': '<path d="M2 8l5-3 5 2 5-2 5 3v8l-3 1-6 4-6-4-5-1zM12 7l-3 4c1 2 3 1 4-.5l5 4"/>',
+    'key': '<circle cx="7.500" cy="15.500" r="5"/><path d="M11 12 21 2M17 6l3 3M14 9l2 2"/>',
+    'lock': '<rect x="4" y="10" width="16" height="12" rx="2.500"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v3"/>',
+    'ban': '<circle cx="12" cy="12" r="9"/><path d="M5.500 5.500l13 13"/>',
+    'x': '<path d="M5 5l14 14M19 5 5 19"/>',
+    'plus': '<path d="M12 4v16M4 12h16"/>',
+    'minus': '<path d="M4 12h16"/>',
+    'info': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.1"/>',
+    'question': '<circle cx="12" cy="12" r="9"/><path d="M9 9.500c.5-4 6.500-3 6 .3-.3 2-3 2-3 4M12 17v.1"/>',
+    'list': '<path d="M9 6h12M9 12h12M9 18h12M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17"/>',
+    'layers': '<path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+    'cable': '<path d="M4 4v6a4 4 0 0 0 8 0V8a4 4 0 0 1 8 0v12M2 4h4M18 20h4"/>',
+    'earth': '<path d="M12 2v10M4 12h16M7 16h10M10 20h4"/>',
+    'lightning': '<path d="M6 13a4.500 4.500 0 0 1 0-9 6 6 0 0 1 11.500 1A4 4 0 0 1 18 13M13 9l-4 6h5l-3 7"/>',
+    'temp': '<path d="M10 14V5a2.500 2.500 0 0 1 5 0v9a5 5 0 1 1-5 0zM12.500 9v8"/>',
+    'wind': '<path d="M2 9h12a3 3 0 1 0-3-3M2 14h17a3 3 0 1 1-3 3M2 19h7"/>',
+    'dust': '<path d="M3 20h18M5 16h.1M9 14h.1M13 16h.1M17 14h.1M7 10h.1M11 9h.1M15 11h.1M19 9h.1M9 5h.1M14 6h.1"/>',
+    'shade': '<path d="M12 22V12M12 12C5 12 4 6 8 5c1-4 8-4 9 0 4 1 3 7-5 7zM4 22h16"/>',
+    'compass': '<circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5z"/>',
+    'angle': '<path d="M3 20h18M3 20 17 5M10 20a7 7 0 0 0-2-5"/>',
+    'wave': '<path d="M2 12c2.500-9 5-9 7.500 0s5 9 7.500 0c1-3.500 2.500-5 5-5"/>',
+    'square': '<path d="M2 17V7h6v10h6V7h6v10h2"/>',
+    'dc': '<path d="M3 9h18M3 15h4M10 15h4M17 15h4"/>',
+    'chip': '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    'atom': '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+    'recycle': '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',
+    'broom': '<path d="M14 2 10 11M6 11h8l2 4c-1 4-3 6-5 7H3c2-3 3-6 3-11zM8 22c1-2 1.500-4 1.500-6"/>',
+    'gauge': '<path d="M3 18a9 9 0 1 1 18 0M12 18l4-6M3 18h2M19 18h2"/>',
+    'land': '<path d="M2 20c4-4 7-4 10-2s6 1 10-3v7H2zM6 14V8M4 8c0-3 4-3 4 0s-4 3-4 0M15 13V9M13 9c0-3 4-3 4 0s-4 3-4 0"/>',
+    'roof': '<path d="M2 12 12 4l10 8M5 10v11h14V10M8 13l4-3 4 3"/>',
+    'flag': '<path d="M5 22V3M5 4h13l-3 4.500L18 13H5"/>',
+    'target': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    'arrow': '<path d="M3 12h17M14 6l6 6-6 6"/>',
+    'bulb': '<path d="M9 18h6M10 21h4M8.500 15C5 12 5 3 12 3s7 9 3.500 12z"/>',
+    'medical': '<path d="M3 12h4l2-6 4 12 3-9 1.500 3H21"/>',
+    'scale': '<path d="M12 3v18M6 21h12M4 7h16M4 7l-3 7h6zM20 7l-3 7h6z"/>',
+    'book': '<path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zM12 6v14"/>',
+    'box': '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
+    'swap': '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',
+    'fuse': '<path d="M2 12h4M18 12h4M6 8h12v8H6zM8 12c1.500-3 2.500-3 4 0s2.500 3 4 0"/>',
+    'screw': '<path d="M8 2h8v4H8zM10 6v12l2 4 2-4V6M10 10l4-1.500M10 14l4-1.500M10 18l4-1.500"/>',
+    'school': '<path d="M12 3 3 9v12h18V9zM12 3v-1M10 21v-6h4v6M7 12h1M16 12h1"/>',
+    'spark': '<path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/>',
+})
+
+
+def main():
+    out = ['<svg xmlns="http://www.w3.org/2000/svg">']
+    for k in sorted(I):
+        out.append('<symbol id="%s" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">%s</g></symbol>' % (k, I[k]))
+    out.append('</svg>')
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images', 'ig-icons.svg')
+    open(p, 'w').write('\n'.join(out))
+    print(len(I), 'icons', os.path.getsize(p) // 1024, 'KB')
+
+
+if __name__ == '__main__':
+    main()
