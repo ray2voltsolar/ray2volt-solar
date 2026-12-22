@@ -34,9 +34,9 @@
   "pin: 3 branches": "sign"
  },
  "home-3kw": {
-  "pin: 3 kW system": "panels",
+  "pin: 3 kW system": "beside",
   "pin: ₹78,000 grant": "front",
   "pin: 240 to 300 sq ft": "terrace",
-  "pin: 3 kW": "panels"
+  "pin: 3 kW": "beside"
  }
 }

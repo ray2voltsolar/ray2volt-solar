@@ -279,6 +279,7 @@ def sc_home_3kw():
     anchor('headroom', 7.4, 6.9, 8.4)
     anchor('terrace', 1.4, 2.6, 6.85)
     anchor('front', 3.6, 1.5, 6.1)
+    anchor('beside', 7.6, 2.0, 6.85)               # the open terrace next to the array
     world(elev=36, azim=236)
     frame((1.7, -.2, 5.9), (8.3, 4.6, 10.3), az=30, pitch=27, lens=50, fill=.97)
 

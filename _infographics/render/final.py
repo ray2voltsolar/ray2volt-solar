@@ -74,7 +74,7 @@ def labels(src):
                 keys += [('num', k) for k in re.findall(r'<li><b>(.*?)</b>', ol[1], re.S)]
             pts, ok = [], True
             for kind, k in keys:
-                k = k.replace('’', "'").replace('&amp;', '&')
+                k = k.replace('’', "'").replace('&amp;', '&').replace('&nbsp;', ' ').replace('\xa0', ' ')
                 a = names.get(scene, {}).get(('pin: ' if kind == 'pin' else '') + k) or names.get(scene, {}).get(k)
                 if a not in where[scene]:
                     missing.append((os.path.relpath(p, ROOT), scene, k, a))
