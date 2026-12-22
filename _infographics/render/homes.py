@@ -84,7 +84,7 @@ def hybrid_kit(f, k):
 
 
 # ── a home ────────────────────────────────────────────────────────────────────
-def house_model(battery=False, lit=False, panels=(7, 2)):
+def house_model(battery=False, lit=False, panels=(7, 2), px=.45):
     """Two storeys, a car porch, a balcony and a terrace with a raised array."""
     W, Dp, F = 9.6, 10.4, 3.15
     a, b, c = plaster('#ECE7DD', .28), plaster('#8C8579', .3), plaster('#D9D1C2', .3)
@@ -170,7 +170,7 @@ def house_model(battery=False, lit=False, panels=(7, 2)):
     # the array faces the camera, clear of the headroom
     z = T + .08
     cols, rows = panels
-    c0 = raised_array(.45, .75, z, cols, rows, 13, 1.9)
+    c0 = raised_array(px, .75, z, cols, rows, 13, 1.9)
     anchor('panels', *c0)
     anchor('panels-left', 1.8, 2.2, c0[2] - .1)
     pvc = plain('#D5D5D2', .5)
@@ -270,16 +270,16 @@ def sc_home(battery=False, lit=False):
 def sc_home_3kw():
     """The same house with six modules, 3 kW: for the pictures that say 3 kW or 240 to 300 sq ft."""
     home_site()
-    house_model(panels=(3, 2))
+    house_model(panels=(3, 2), px=3.1)
     e = lane_line((-3.4, 30), 15.2)
     lane_line((-3.4, -36), 15.2)
     sagline(e[0], (9.3, 10.42, 6.4), .3, .014)
     anchor('grid', -3.4, 15.2, 7.8)
     anchor('headroom', 7.4, 6.9, 8.4)
-    anchor('terrace', 7.4, .9, 6.85)
+    anchor('terrace', 1.4, 2.6, 6.85)
     anchor('front', 3.6, 1.5, 6.1)
     world(elev=36, azim=236)
-    frame((.2, -.3, 5.4), (9.2, 7.0, 10.2), az=28, pitch=30, lens=50, fill=.96, up=-.02)
+    frame((1.2, -.3, 4.6), (9.4, 4.6, 9.3), az=34, pitch=30, lens=50, fill=.97)
 
 
 def sc_home_hybrid():
