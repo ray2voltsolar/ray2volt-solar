@@ -186,39 +186,39 @@
     const PICTURES = {
         home: {
             states: ['noon', 'cloudy', 'evening', 'night'],
-            battery: [67, 33, 12, 17],
-            inverter: [73.2, 104.8],
-            cut: [95.2, 18.6],
+            battery: [64, 30, 18, 24],
+            inverter: [73.5, 27.3],
+            cut: [95.5, 9.3],
             flows: {
-                pv: [[18.6, 27.1], [53.4, 37.5], [61.0, 24.1], [63.6, 23.0], [72.8, 27.6], [73.7, 30.3]],
-                load: [[74.8, 35.1], [77.1, 37.6], [82.6, 39.1], [82.7, 41.8], [64.5, 75.1], [60.4, 88.7], [54.2, 96.3]],
-                grid: [[75.7, 33.4], [80.3, 34.5], [81.1, 28.8], [84.7, 26.7], [90.4, 19.8], [107.9, 15.7], [122.5, 11.9]],
-                batt: [[73.4, 34.3], [72.5, 43.0]]
+                pv: [[21.3, 29.3], [49.1, 38.4], [59.8, 19.5], [60.7, 17.0], [72.4, 23.1], [73.5, 26.5]],
+                load: [[75.0, 32.7], [77.9, 35.8], [85.0, 37.9], [85.2, 41.5], [82.2, 47.5], [84.9, 60.6], [85.7, 68.0], [79.8, 79.2]],
+                grid: [[76.1, 30.5], [82.2, 31.9], [83.2, 24.6], [88.0, 21.9], [89.1, 10.4], [111.0, 5.6], [128.6, 1.3]],
+                batt: [[73.2, 31.6], [72.0, 42.7]]
             },
             tags: {
-                solar: [[14, 10], [24, 17]],
-                load: [[34, 74], [46, 90]],
-                grid: [[81.5, 9], [91, 19.5]],
-                battery: [[58, 52], [70, 44]]
+                solar: [[13, 10], [27, 17]],
+                load: [[57, 84], [78.5, 81]],
+                grid: [[71, 8.5], [89.2, 10.4]],
+                battery: [[57, 53], [71, 46]]
             }
         },
         business: {
             states: ['noon', 'cloudy', 'evening'],
-            battery: [62, 74, 32, 26],
-            inverter: [69.5, 63],
-            cut: [95, 24],
+            battery: [55, 70, 45, 30],
+            inverter: [69.6, 62.9],
+            cut: [95, 23.5],
             flows: {
                 pv: [[25.1, 19.7], [63.2, 29.2], [56.7, 40.6], [56.4, 42.6], [56.1, 58.9], [62.7, 61.3]],
                 load: [[64.0, 62.8], [61.7, 72.2], [53.8, 69.1], [53.9, 58.7], [50.9, 62.8], [27.1, 54.0]],
                 grid: [[76.9, 66.9], [80.9, 74.0], [82.2, 55.2], [83.4, 43.3], [87.9, 39.1], [89.9, 22.2], [94.3, 22.9], [101.2, 22.3], [107.9, 21.3]],
                 batt: [[74.8, 66.6], [72.8, 75.8], [70.2, 81.2]],
-                dg: [[56.7, 83.8], [59.1, 90.4], [67.8, 73.2], [69.5, 64.7]]
+                dg: [[56.7, 86.5], [59.1, 90.4], [67.8, 73.2], [69.5, 64.7]]
             },
             tags: {
-                solar: [[56, 10], [50, 24]],
+                solar: [[56, 10], [50, 18.5]],
                 load: [[13, 68], [28, 57]],
                 grid: [[82, 10], [92, 23]],
-                battery: [[88, 73], [78, 84]],
+                battery: [[87.5, 84], [74, 86]],
                 diesel: [[27, 87], [42, 84]]
             }
         }
@@ -442,10 +442,11 @@
         };
         this.chips.addEventListener('scroll', this.edge, { passive: true });
         window.addEventListener('resize', this.edge);
-        // A chip reached with Tab can sit half under the fade; bring it to the middle
+        // A chip reached with Tab can sit half under the fade; bring it to the
+        // middle. Not on a press: the row would slide away before the click lands.
         this.chips.addEventListener('focusin', event => {
             const chip = event.target.closest('.ef-chip');
-            if (chip) this.centre(chip, false);
+            if (chip && chip.matches(':focus-visible')) this.centre(chip, false);
         });
         if (reduceMotion) this.playBtn.hidden = true;
     };

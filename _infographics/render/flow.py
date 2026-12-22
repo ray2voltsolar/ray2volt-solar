@@ -5,10 +5,10 @@ or a cable moves, render every state of that building again and copy the new anc
 (`flow.py assets` cuts the pictures and prints them).
 """
 import homes
-from homes import far_houses, hills, home_site, house_model, treeline
+from homes import hills, home_site, house_model
 from lib import *
 
-COLS = 5
+AX, AY, COLS = 3.75, .55, 3      # the home's array: 6 modules, about 3.5 kW, to match the 3 kW in the text
 CX, CY, HX = 6.4, 6.9, 9.4      # house_model's stair headroom: its front wall carries the equipment
 
 
@@ -70,7 +70,7 @@ def light(state, azim):
         EXPOSURE['v'] = .85
     else:
         flat_sky('#33456B', '#22355C', .8)
-        lamp(48, 300, .6, '#9DB8E8', 2)
+        lamp(48, 230, .6, '#9DB8E8', 4)      # clear of its own reflection in the glass
         EXPOSURE['v'] = .3
 
 
@@ -90,15 +90,15 @@ def home_gear(T, battery, line):
         f.box(1.28, .95, .82, .022, .391, .004, plain('#2E8B57', .4), 0)
         f.box(1.66, 1.08, .06, .12, .1, .06, pipe, 0)
     # the array's cable reaches the wall on a tray, then drops to the inverter
-    o = (1.05, .7, T + 1.75)
+    o = (AX, AY, T + 1.8)
     W, S = COLS * (PW + .022), 2 * (PL + .022)
     corner = slope_at(o, 14, W + .06, S - .1, -.05)
     path = [corner, f.at(.1, 2.36, .08), f.at(1.69, 2.36, .08)]
     tube(path, .035, GALV(), 8), tube([path[2], f.at(1.69, 2.1, .14)], .03, pipe, 8)
-    route('pv', slope_at(o, 14, .55, PL + .01), slope_at(o, 14, W + .03, PL + .01), slope_at(o, 14, W + .03, S - .1), f.at(.1, 2.36, .1), f.at(1.69, 2.36, .72), f.at(1.69, 1.9, .26))
+    route('pv', slope_at(o, 14, .5, PL + .01), slope_at(o, 14, W + .03, PL + .01), slope_at(o, 14, W + .03, S - .1), f.at(.1, 2.36, .1), f.at(1.69, 2.36, .72), f.at(1.69, 1.9, .26))
     c = T + 1.02
     tube([f.at(2.08, 1.1, .04), f.at(2.97, 1.1, .04)], .025, pipe, 8)
-    route('load', f.at(1.9, 1.4, .26), f.at(2.2, 1.12, .1), f.at(2.98, 1.12, .1), (9.53, CY - .5, c), (9.53, .07, c), (9.3, -.32, T - .1), (8.6, -.3, T - 1.2))
+    route('load', f.at(1.9, 1.4, .26), f.at(2.2, 1.12, .1), f.at(2.98, 1.12, .1), (9.53, CY - .5, c), (9.53, 5.35, c), (9.93, 5.35, T - .02), (10.1, 5.35, T - .65), (9.62, 5.35, T - 1.95))
     route('grid', f.at(2.0, 1.62, .26), f.at(2.65, 1.62, .22), f.at(2.65, 2.2, .1), (HX + .02, CY + .3, T + 2.35), *line)
     anchor('inverter', *f.at(1.69, 1.83, .26))
     route('batt', f.at(1.69, 1.45, .26), f.at(1.69, .5, .4))
@@ -107,20 +107,21 @@ def home_gear(T, battery, line):
 
 def flow_home(state, battery=False):
     lit = state in ('evening', 'night')
-    real, pipe = homes.raised_array, homes.tube
+    real = homes.raised_array, homes.tube, homes.water_tank
     top = []
 
     def array(x, y, z, c, r, tilt, front):
         top.append(z)
-        return real(1.05, .7, z, COLS, 2, 14, 1.75)
-    homes.raised_array, homes.tube = array, lambda *a, **k: None
+        return real[0](AX, AY, z, COLS, 2, 14, 1.8)
+    home_site(lit)
+    # this file runs its own cables, and a tank would stand behind the grid label
+    homes.raised_array, homes.tube, homes.water_tank = array, lambda *a, **k: None, lambda *a, **k: None
     try:
-        home_site(lit)
         house_model(False, lit)
     finally:
-        homes.raised_array, homes.tube = real, pipe
+        homes.raised_array, homes.tube, homes.water_tank = real
     T = top[0]
-    e = power_pole(11.0, 6.2, 10.4, -.35)
+    e = power_pole(10.25, 6.7, 10.3, -.35)
     a, b, c = e[0]
     home_gear(T, battery, [(a, b, c), (a + 1.7, b + 3, c - .22), (a + 3.4, b + 6, c - .4)])
     for p in e:
@@ -129,7 +130,7 @@ def flow_home(state, battery=False):
     if lit:
         point(CX + 1.7, CY - .55, T + 2.2, 22, '#FFDDB0', .06)      # the lamp under the canopy
     light(state, 200)
-    frame((1.0, .5, T - 1.0), (11.35, 6.2, T + 3), az=28, pitch=29, lens=50, fill=.975, up=-.055)
+    frame((4.2, 1.0, T - .6), (10.05, 6.4, T + 2.9), az=28, pitch=31, lens=50, fill=.98, up=-.068)
 
 
 def business(state, battery=False):
@@ -139,10 +140,10 @@ def business(state, battery=False):
     plane(-30, -13, 66, 34, .01, concrete('#B7B3AA', '#918C83'))
     road(-25, -16)
     X = 38
-    f, L = shed(0, 0, X, 25, 5.4, 10, doors=((25.2, 4.4, 4.0),), lit=lit)
+    f, _ = shed(0, 0, X, 25, 5.4, 10, doors=((25.2, 4.4, 4.0),), lit=lit)
     shed_array(f, 10, 1.4, .55, 32, 5)
     o = f(1.4, .55, .12)
-    W, S = 32 * (PW + .02), 5 * (PL + .02)
+    W = 32 * (PW + .02)
     # inverter station: a plinth, a frame and a small roof, facing the yard
     ix, iy = X + 1.6, 2.6
     st, white = GALV(), plain('#EEF0F0', .3, 0, coat=.5)
@@ -211,7 +212,7 @@ def business_scene(state, battery=False):
 # Each state is rendered without a battery. The -batt scenes add the cabinet and are only used for a
 # small patch round it, which the page lays over the picture on a hybrid system.
 STATES = {'home': ('noon', 'cloudy', 'evening', 'night'), 'business': ('noon', 'cloudy', 'evening')}
-PATCH = {'home': (64, 31, 18, 22), 'business': (55, 70, 45, 30)}      # left, top, width, height in %
+PATCH = {'home': (64, 30, 18, 24), 'business': (55, 70, 45, 30)}      # left, top, width, height in %
 for _b, _f in (('home', flow_home), ('business', business_scene)):
     for _s in STATES[_b]:
         globals()['sc_flow_%s_%s' % (_b, _s)] = lambda f=_f, s=_s: f(s)
