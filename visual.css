@@ -559,6 +559,11 @@ p.ig-note {
 :root[data-theme="dark"] .ig-pin { background: #16223B; }
 .ig-pin b { display: block; font-family: var(--font-heading); font-size: 0.9375rem; color: var(--ig-ink); }
 
+/* Labels that name places, not parts of the picture: always listed under it */
+.ig-scene.is-list { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; background: none; }
+.ig-scene.is-list img { flex: none; margin-bottom: 0.25rem; }
+.ig-scene.is-list .ig-pin { position: static; box-shadow: none; border: 1px solid var(--ig-line); transform: none; white-space: normal; flex: 1 1 8rem; }
+
 @container (max-width: 440px) {
     .ig-scene:has(.ig-pin) { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
     .ig-scene:has(.ig-pin) img { flex: none; }

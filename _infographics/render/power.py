@@ -594,7 +594,7 @@ def sc_investor():
     T = block(0, 0, W, Dp, 2, 3.6, ribbon=True, bay=3.7, win=(2.6, 1.7), chajja=False, m=plaster('#E8E5DD', .25))
     rack_rows(1.6, 1.7, T, 21, 4, 6.5, 13, 2, .45)
     k = plain('#C2C5C4', .7, .2)
-    for a in ((1.4, 6.75, 25.6, .7), (1.4, 13.25, 25.6, .7), (1.4, 19.75, 25.6, .7), (26.6, 1.2, .8, 24.5)):
+    for a in ((1.4, 6.75, 25.15, .7), (1.4, 13.25, 25.15, .7), (1.4, 19.75, 25.15, .7), (26.6, 1.2, .8, 24.5)):
         x, y, w, d = a
         box(x, y, T + .08, w, d, .035, k, 0)
         n = int(max(w, d) / 1.2)
@@ -667,7 +667,7 @@ def sc_money():
     f.box(.14, 1.33, .54, .29, .272, .004, plain('#1A1D20', .25, coat=.6), .0)
     f.box(.17, 1.355, .48, .24, .277, .002, glow('#B9D7DA', 1.5), 0)
     d = plain('#10202A', .5)
-    text('4.86', .135, d, f.at(.36, 1.505, .2805), depth=.0004), text('kW', .055, d, f.at(.585, 1.49, .2805), depth=.0004)
+    text('kW', .1, d, f.at(.42, 1.505, .2805), depth=.0004)          # no figures: a reading would look like a claim
     for i, q in enumerate((.12, .22, .36, .5, .66, .8, .92, 1, .96, .84, .7, .52, .34)):
         f.box(.2 + i * .033, 1.37, .023, .062 * q, .2805, .0006, d, 0)
     for i in range(3):
@@ -677,7 +677,7 @@ def sc_money():
     m = plain('#D9DBD9', .4, coat=.3)
     f.box(.98, 1.02, .4, .6, .03, .15, m, .03), f.box(1.02, 1.3, .32, .25, .182, .004, plain('#23282B', .25, coat=.6), 0)
     f.box(1.045, 1.36, .27, .13, .187, .002, glow('#B7CFB4', 1.3), 0)
-    text('04827.6', .058, d, f.at(1.18, 1.44, .1895), depth=.0004), text('kWh', .028, d, f.at(1.27, 1.382, .1895), depth=.0004)
+    text('kWh', .07, d, f.at(1.19, 1.42, .1895), depth=.0004)
     f.box(1.1, 1.17, .16, .05, .182, .004, WHITE(), 0)
     for u in (.2, .33, .46, .59):
         tube([f.at(u, .93, .15), f.at(u, .72, .14), f.at(u, .06 - h, .05)], .012, BLACK(), 8, bez=True)
@@ -928,7 +928,7 @@ def sc_raycare():
     k = plaster('#DDD7CB', .3)
     box(3.6, 2.5, Z, 2.6, 6.2, 2.5, k, 0), box(3.4, 2.2, Z + 2.5, 2.98, 6.7, .14, ch)
     f = Face((3.6, 2.5, Z), (1, 0), 2.6, 2.5)
-    inverter(f, .2, .95, .66, .8, True), panel_board(f, 1.1, 1.05, .42, .6, .17)
+    inverter(f, .2, .95, .66, .8, True), panel_board(f, 1.02, 1.05, .38, .6, .17)
     tube([f.at(.53, .68, .05), f.at(.53, .1, .05), f.at(-.15, .1, .05), f.at(-.15, .1, 1.2)], .02, plain('#C9CCCB', .5), 10)
     clipboard(1.9, -.55, Z + .008, .4)
     # bonding lead between frames and the earth strip
@@ -937,13 +937,13 @@ def sc_raycare():
         tube([P(u - .14, -.004, .012), P(u, -.03, -.03), P(u + .14, -.004, .012)], .006, g, 6, bez=True)
     box(3.42, -4.4, Z + .008, .035, 5.6, .006, GALV(), 0)
     anchor('dust', *P(-2.6, 2.4)), anchor('clean', *P(2.2, 3.4)), anchor('clean-front', *P(2.6, .5)), anchor('brush', *hd), anchor('pole', *e)
-    anchor('inverter', *f.at(.53, 1.45, .3)), anchor('switch-box', *f.at(1.3, 1.4, .2)), anchor('conduit', *f.at(.53, .4, .06))
-    anchor('water', 2.8, -1.2, hz + .1), anchor('bucket', bx, by, Z + .25), anchor('walkway', -1.9, -.9, Z), anchor('droppings', *P(-1.42, 1.33, .04))
+    anchor('inverter', *f.at(.53, 1.45, .3)), anchor('switch-box', *f.at(1.2, 1.4, .2)), anchor('conduit', *f.at(.53, .4, .06))
+    anchor('water', 2.8, -1.2, hz + .1), anchor('bucket', bx, by, Z + .25), anchor('walkway', -.9, -.45, Z), anchor('droppings', *P(-1.42, 1.33, .04))
     anchor('clipboard', 1.9, -.55, Z + .03), anchor('air-gap', *P(1.6, .1, -.25)), anchor('bond', *P(.97, -.02)), anchor('earth-strip', 3.44, -.4, Z), anchor('wash-line', *P(-.35, 1.2))
     town(22, -70, 60, 4), town(-6, -70, -22, 2, 9)
     ridges(1000, 90)
     world(elev=36, azim=236)
-    camera((.95, 1.55, Z + .9), 8.5, 22, 23, 35)
+    camera((1.35, 1.6, Z + .9), 8.7, 22, 23, 35)
 
 
 if __name__ == '__main__':
