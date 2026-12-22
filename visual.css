@@ -1494,3 +1494,9 @@ body :is(.simple-quote-section, .thank-you-section, .ci-thank-you-section, .clai
 body:has(.floating-whatsapp) .scroll-to-top { bottom: 6.25rem; }
 .split .form-control { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
 .split .form-group { min-width: 0; }
+
+/* Three numbers sit in one row in the article column */
+@media (min-width: 521px) {
+    .post-body .ig-stats.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .post-body .ig-stats.n3 .ig-stat > .ig-i { width: 72px; height: 72px; right: -10px; bottom: -12px; opacity: 0.16; }
+}
