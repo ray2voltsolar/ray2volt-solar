@@ -186,10 +186,10 @@ def house_model(battery=False, lit=False, panels=(7, 2)):
         r2.box(3.02, 1.83, .48, .02, .221, .004, plain('#F0A202', .4), 0)
         r2.box(3.75, 1.85, .34, .42, .03, .13, plain('#C6C9CB', .5), .01)
         r2.box(4.2, 1.85, .3, .42, .03, .13, plain('#C6C9CB', .5), .01)
-        r2.box(6.5, 1.45, .36, .5, .03, .16, plain('#5C6469', .5), .01)
-        r2.box(6.57, 1.62, .22, .22, .191, .004, glass_window('#C9D2D2'), 0)
+        r2.box(6.5, 1.35, .6, .75, .03, .28, plain('#D9DAD6', .5), .012)
+        r2.box(6.62, 1.65, .36, .32, .311, .004, plain('#22282C', .3), 0)
         anchor('inverter', W + .2, 3.26, 2.06)
-        anchor('meter', W + .2, 6.68, 1.7)
+        anchor('meter', W + .3, 6.8, 1.8)
     ac_unit(r, 6.3, F + .55), ac_unit(r, 3.35, F + .55)
     anchor('home', 6.5, 0, 2.0)
     anchor('roof', 5, 4, T)
@@ -270,7 +270,7 @@ def sc_home(battery=False, lit=False):
 def sc_home_hybrid():
     """The same house from its right-hand side, where the battery and inverter hang."""
     home_site(open_right=True)
-    house_model(True)
+    house_model(True, panels=(7, 3))
     e = lane_line((1.0, -34), 15.2)
     lane_line((1.0, 34), 15.2)
     sagline(e[0], (9.3, 10.42, 6.4), .3, .014)
@@ -280,7 +280,7 @@ def sc_home_hybrid():
     car(1.65, 1.4, -math.pi / 2, '#C9CDD0')
     world(elev=38, azim=164)
     EXPOSURE['v'] = -.45
-    frame((1.2, .0, 1.1), (10.2, 4.4, 9.7), az=57, pitch=21, lens=45, fill=.99)
+    frame((1.0, .0, .9), (10, 6.2, 10.5), az=50, pitch=25, lens=42, fill=.97)
 
 
 # ── an apartment block ────────────────────────────────────────────────────────
@@ -409,7 +409,8 @@ def school(w=34):
         box(i * (w - .35) / 10, -2.25, .3, .35, .35, 6.9, m, 0)
     box(0, -2.2, 3.95, w, .12, .85, m, 0), box(-.1, -2.4, 0, w + .2, 2.4, .4, ch, 0)
     box(-.1, -2.3, 7.3, w + .2, .14, .75, m, 0)
-    text('GOVERNMENT  SCHOOL', .62, plain('#59616A', .6), (w / 2, -2.31, 7.68), depth=.01)
+    box(w / 2 - 4, -2.3, 8.05, 8, .14, .45, m, 0)
+    text('SCHOOL', .8, plain('#4C545C', .6), (w / 2, -2.32, 7.88), depth=.02)
     raised_array(.5, .4, T, 28, 3, 12, 1.5, 3.4)
 
 

@@ -81,7 +81,7 @@ def gravel():
         k = Nodes('gravel')
         m = k.n('ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY')
         m.inputs[0].default_value = .7
-        k.link(k.ramp(k.noise(.35, 8, .7), [(.3, '#A2937D'), (.7, '#C2B59F')]), m.inputs[6])
+        k.link(k.ramp(k.noise(.5, 9, .75), [(.32, '#877963'), (.66, '#B9AC96')]), m.inputs[6])
         k.link(k.ramp(k.noise(26, 4, .8), [(.3, .55), (.6, 1.0)]), m.inputs[7])
         k.link(m.outputs[2], k.p.inputs['Base Color'])
         k.set(Roughness=1)
@@ -558,7 +558,7 @@ def sc_solarfarm():
     ridges(1300, 118)
     anchor('panels', -8, 8, 1.6)
     world(elev=24, azim=236)
-    camera((0, 20, 1), 60, 20, 14, 35)
+    camera((-4.5, 19.5, 1), 60, 24, 14, 35)
 
 
 def sc_openaccess():
@@ -713,22 +713,23 @@ def house_walls(W, Dp, H, chajja=True):
 
 def sc_install():
     plane(-900, -400, 900, 900, -.03, grass_ground())
-    W, Dp, T = 15.5, 12.5, 6.6
+    W, Dp, T = 13.4, 14.6, 4.1
     house_walls(W, Dp, T - .2), worksite(W, Dp, T)
-    cols, rows, tilt, fr = 11, 2, 13, 1.05
-    o = Vector((.9, 4.9, T + fr))
+    cols, rows, tilt, fr = 10, 3, 13, .95
+    o = Vector((.7, 3.7, T + fr))
     t = math.radians(tilt)
     ux, uy = Vector((1, 0, 0)), Vector((0, math.cos(t), math.sin(t)))
     uz = ux.cross(uy)
     PWt, PLt = cols * (PW + .022) - .022, rows * (PL + .022) - .022
-    scaffold(o, ux, uy, uz, PWt, PLt, T, rows, 2.5)
-    modules(tuple(o), 6, 1, tilt), modules(tuple(o + uy * (PL + .022)), 5, 1, tilt)
+    scaffold(o, ux, uy, uz, PWt, PLt, T, rows, 2.5, 3)
+    for i, n in enumerate((6, 6, 5)):
+        modules(tuple(o + uy * (i * (PL + .022))), n, 1, tilt)
     P = lambda u, v, h=0: tuple(o + ux * u + uy * v + uz * h)
     # loose DC leads hanging from the edge modules, clamps waiting on the rails
-    for u, v in ((6.7, 1.0), (5.55, 3.4)):
+    for u, v in ((6.95, 1.0), (6.95, 3.4), (5.8, 5.6)):
         tube([P(u + .1, v, -.03), P(u + .35, v + .1, -.3), P(u + .55, v + .3, -.05)], .008, BLACK(), 6, bez=True)
     # headroom with the inverter
-    hx, hy = 10.9, 9.9
+    hx, hy = 9.0, 11.9
     c = plaster('#DAD4C7', .3)
     box(hx + 1.3, hy - .1, T, 2.8, 2.3, 2.6, c, 0), box(hx + 1.1, hy - .4, T + 2.6, 3.2, 2.7, .15, concrete('#D3CFC6', '#B3AEA3'))
     f = Face((hx + 1.3, hy - .1, T), (1, 0), 2.8, 2.6)
@@ -736,34 +737,34 @@ def sc_install():
     inverter(f, 1.55, 1.1, .6, .7), panel_board(f, 2.27, 1.15, .36, .5, .16)
     anchor('inverter', *f.at(1.85, 1.5, .3))
     # materials and tools in the foreground
-    top = pallet(11.9, 2.7, T + .006, 7, .12)
-    clipboard(12.55, 2.45, top + .002, .5), glove(11.5, 2.95, top + .002, .7), glove(11.68, 2.82, top + .002, 1.3)
+    top = pallet(10.4, 2.0, T + .006, 7, .12)
+    clipboard(11.05, 1.75, top + .002, .5), glove(9.75, 2.2, top + .002, .7), glove(9.95, 2.08, top + .002, 1.3), drill(10.45, 1.95, top + .002, .5)
     z = T + .008
-    reel(8.6, 2.6, z, .5)
-    tube([(8.35, 2.3, z + .02), (7.9, 2.0, z + .012), (7.5, 2.5, z + .012), (7.1, 2.1, z + .012), (6.7, 2.4, z + .012)], .011, BLACK(), 8, bez=True)
+    reel(6.9, 2.0, z, .5)
+    tube([(6.65, 1.75, z + .02), (6.2, 1.5, z + .012), (5.8, 1.95, z + .012), (5.4, 1.6, z + .012), (5.0, 1.9, z + .012)], .011, BLACK(), 8, bez=True)
     for i, q in enumerate((0, .09, .18)):
-        bar((1.6, 2.1 + q, z + .03), (5.6, 2.2 + q, z + .03), .05, GALV())
-    bar((1.9, 2.18, z + .083), (5.4, 2.28, z + .083), .05, GALV())
-    tool_case(6.1, 1.35, z, .25)
-    tool_case(9.75, 1.5, z, -.25, .62, .4, .3)
-    helmet(9.72, 1.5, z + .335, -1.0)
-    drill(10.35, 1.25, z, .5), spanner(10.25, 1.62, z, .4), spanner(10.42, 1.66, z, .9, .2)
+        bar((.9, 2.3 + q, z + .03), (4.7, 2.4 + q, z + .03), .05, GALV())
+    bar((1.2, 2.38, z + .083), (4.5, 2.48, z + .083), .05, GALV())
+    tool_case(4.3, 1.3, z, .25)
+    tool_case(8.1, 1.35, z, -.2, .7, .44, .34)
+    helmet(8.08, 1.35, z + .35, -1.0)
+    spanner(8.6, 1.3, z, .4), spanner(8.75, 1.45, z, .9, .2)
     b = plain('#B59E7C', .9)
-    box(7.3, 1.1, z, .42, .3, .2, b, .006)
+    box(5.6, .95, z, .42, .3, .2, b, .006)
     for i in range(7):
-        box(7.35 + (i % 4) * .085, 1.14 + (i // 4) * .1, z + .19, .05, .05, .035, ALU(), .004)
-    ladder((W + .3, 6.6, .0), (W + .05, 6.6, T + 1.7), .45, (0, 1, 0))
+        box(5.65 + (i % 4) * .085, .99 + (i // 4) * .1, z + .19, .05, .05, .035, ALU(), .004)
+    ladder((W + .95, 3.0, .02), (W - .02, 3.0, T + 1.7), .45, (0, 1, 0))
     # below
     yard(-6, -7, W + 7.5, Dp + 6)
     compound_wall([(-6, Dp + 6), (-6, -7), (3, -7)], 1.4), compound_wall([(8, -7), (W + 7.5, -7), (W + 7.5, Dp + 6)], 1.4), compound_wall([(W + 7.5, Dp + 6), (-6, Dp + 6)], 1.4)
-    van(W + 4.3, 6.6, math.pi / 2 + .02)
+    van(W + 2.75, 8.6, -math.pi / 2 + .04)
     road(-17, -9)
-    anchor('modules', *P(2.2, 2.3)), anchor('modules-front', *P(4.4, 1.1)), anchor('frame', *P(9.4, 3.6)), anchor('legs', *P(12.2, .3, -.5))
-    anchor('reel', 8.6, 2.6, z + .5), anchor('clipboard', 12.55, 2.45, top), anchor('van', W + 4.3, 6.6, 1.9), anchor('yard', W + 2.2, 3.0, 0), anchor('case', 9.72, 1.5, z + .4)
-    town(26, -55, 60, 4), town(-4, -60, -14, 2, 9), town(-3, 30, 62, 2, 3)
+    anchor('modules', *P(2.3, 4.6)), anchor('modules-front', *P(4.6, 1.1)), anchor('frame', *P(9.0, 4.8)), anchor('legs', *P(8.4, .6, -.5))
+    anchor('reel', 6.9, 2.0, z + .5), anchor('clipboard', 11.05, 1.75, top), anchor('van', W + 2.75, 8.4, 1.9), anchor('yard', W + 2.0, 5.0, 0), anchor('case', 8.1, 1.35, z + .4)
+    town(27, -55, 60, 4), town(-4, -60, -14, 2, 9), town(-3, 46, 70, 2, 3)
     ridges(1100, 95)
     world(elev=36, azim=236)
-    frame((.4, 1.0, T), (W + 1.5, 9.4, T + 1.8), az=26, pitch=28, lens=50, fill=1.0, up=-.01)
+    frame((1.0, 1.9, T), (W + 3.5, 10.0, T + 1.5), az=25, pitch=30, lens=50, fill=1.07, up=.0)
 
 
 def sc_team():
@@ -772,24 +773,24 @@ def sc_team():
     house_walls(W, Dp, T - .2), worksite(W, Dp, T)
     c = raised_array(.8, 4.2, T, 9, 3, 14, 1.0, 2.4)
     z = T + .008
-    tool_case(7.0, 1.75, z, .12, .74, .46, .36), tool_case(7.95, 1.55, z, -.2, .56, .36, .26, '#565D61')
-    helmet(6.84, 1.76, z + .368, .5), helmet(7.18, 1.74, z + .368, -.9), helmet(7.95, 1.55, z + .3, .2)
-    glove(8.5, 1.3, z, .6), glove(8.62, 1.45, z, 1.5), drill(6.3, 1.4, z, .4)
-    coil(5.2, 1.7, z, .27, .011, 6, BLACK(), 2)
-    clipboard(8.75, 1.95, z, .4)
+    tool_case(8.8, 1.75, z, .12, .8, .5, .4), tool_case(9.8, 1.5, z, -.2, .6, .4, .3, '#565D61')
+    helmet(8.62, 1.76, z + .408, .5), helmet(8.98, 1.74, z + .408, -.9), helmet(9.8, 1.5, z + .31, .2)
+    glove(10.35, 1.25, z, .6), glove(10.5, 1.42, z, 1.5), drill(8.1, 1.35, z, .4)
+    coil(7.1, 1.8, z, .3, .013, 7, BLACK(), 2)
+    clipboard(10.6, 1.95, z, .4)
     ladder((W + .85, 3.1, .02), (W - .02, 3.1, T + 1.7), .45, (0, 1, 0))
     f = Face((W, 0, 0), (0, 1), Dp, T)
     inverter(f, 7.35, 1.5, .62, .72), panel_board(f, 8.15, 1.55, .42, .6)
     yard(-6, -7, W + 9, Dp + 6)
     compound_wall([(-6, Dp + 6), (-6, -7), (2, -7)], 1.4), compound_wall([(7, -7), (W + 9, -7), (W + 9, Dp + 6)], 1.4), compound_wall([(W + 9, Dp + 6), (-6, Dp + 6)], 1.4)
-    van(W + 4.0, 7.2, -math.pi / 2 + .06)
+    van(W + 3.5, 6.8, -math.pi / 2 + .06)
     tool_case(W + 2.35, 4.7, .012, .3, .74, .46, .36)
     road(-17, -9)
-    anchor('panels', *c), anchor('van', W + 4, 7.2, 1.9), anchor('helmets', 7.0, 1.75, z + .5)
-    town(26, -55, 60, 4), town(-4, -60, -14, 2, 9), town(-3, 32, 64, 2, 3)
+    anchor('panels', *c), anchor('van', W + 4, 7.2, 1.9), anchor('helmets', 8.8, 1.75, z + .5)
+    town(26, -55, 60, 4), town(-4, -60, -14, 2, 9), town(-3, 48, 72, 2, 3)
     ridges(1100, 95)
     world(elev=36, azim=236)
-    frame((.6, .8, T), (W + 4.6, 9.8, T + 1.9), az=33, pitch=26, lens=50, fill=1.0, up=.0)
+    frame((1.0, 1.0, T - .4), (W + 3.4, 9.6, T + 2.0), az=33, pitch=27, lens=50, fill=1.06, up=.0)
 
 
 def washed_pv(x0, slant=.12):
@@ -815,7 +816,7 @@ def washed_pv(x0, slant=.12):
     r.inputs['To Min'].default_value, r.inputs['To Max'].default_value = 1, 0
     k.link(b.outputs[0], r.inputs['Value'])
     dust = r.outputs[0]
-    amt = k.ramp(k.noise(2.4, 9, .68), [(.28, .42), (.72, .8)])
+    amt = k.ramp(k.noise(2.4, 9, .68), [(.28, .2), (.72, .56)])
     fac = k.n('ShaderNodeMath', operation='MULTIPLY')
     k.link(dust, fac.inputs[0]), k.link(amt, fac.inputs[1])
     mx = k.n('ShaderNodeMix', data_type='RGBA')
@@ -878,14 +879,14 @@ def sc_raycare():
     Z = 7.0
     plane(-900, -400, 900, 900, -.03, grass_ground())
     a, ch = plaster('#E8E3D9', .3), concrete('#D3CFC6', '#B3AEA3')
-    W0, W1, D0, D1 = -13, 7.6, -3.4, 11
+    W0, W1, D0, D1 = -13, 6.4, -4.6, 12
     box(W0, D0, 0, W1 - W0, D1 - D0, Z, a, 0)
-    plane(W0, D0, W1, D1, Z + .006, wet_roof(2.2, -.3, 3.4, 1.3))
+    plane(W0, D0, W1, D1, Z + .006, wet_roof(1.4, -.2, 3.0, 1.2))
     parapet(W0, D0, W1 - W0, D1 - D0, Z, .85, a, ch, .16)
-    cols, tilt, fr = 13, 16, .62
+    cols, tilt, fr = 11, 16, .62
     x0 = -9.4
     me = module_mesh().copy()
-    me.materials[0] = washed_pv(.75)
+    me.materials[0] = washed_pv(-.1)
     MESHES['module'], keep = me, MESHES['module']
     c = raised_array(x0, .2, Z, cols, 2, tilt, fr, 2.5)
     MESHES['module'] = keep
@@ -895,7 +896,7 @@ def sc_raycare():
     uz = ux.cross(uy)
     P = lambda u, v, h=0: tuple(o + ux * u + uy * v + uz * h)
     # the brush and its telescopic pole, lying on the glass at the edge of the washed part
-    hd, e = Vector(P(.55, 2.75, .115)), Vector(P(1.75, -.75, .075))
+    hd, e = Vector(P(-.3, 2.75, .115)), Vector(P(.8, -.75, .075))
     d = (hd - e).normalized()
     s = d.cross(uz).normalized()
     R = Matrix((s, d, uz)).transposed().to_4x4()
@@ -908,10 +909,10 @@ def sc_raycare():
     # hose from the pole to a coil, and a bucket
     hz = Z + .012
     hose = plain('#5B6B62', .45)
-    coil(3.9, -1.5, hz, .36, .017, 5, hose, 3)
-    tube([tuple(e), tuple(e - d * .25 + Vector((0, 0, -.12))), (2.2, -1.0, hz + .02), (2.7, -1.75, hz + .017), (3.3, -1.8, hz + .017), (3.85, -1.87, hz + .05)], .015, hose, 10, bez=True)
-    tube([(4.28, -1.5, hz + .02), (4.8, -1.2, hz + .017), (5.6, -1.7, hz + .017), (6.6, -1.3, hz + .017), (7.35, -1.4, hz + .02)], .017, hose, 10, bez=True)
-    bx, by = 1.1, -1.55
+    coil(2.8, -1.2, hz, .36, .017, 5, hose, 3)
+    tube([tuple(e), tuple(e - d * .25 + Vector((0, 0, -.12))), (1.1, -.95, hz + .02), (1.5, -1.45, hz + .017), (2.1, -1.55, hz + .017), (2.75, -1.57, hz + .05)], .015, hose, 10, bez=True)
+    tube([(3.18, -1.2, hz + .02), (3.7, -.9, hz + .017), (4.5, -1.3, hz + .017), (5.4, -.9, hz + .017), (6.15, -1.0, hz + .02)], .017, hose, 10, bez=True)
+    bx, by = -.1, -1.15
     lathe([(.115, 0), (.12, .01), (.15, .27), (.158, .275), (.158, .287), (.146, .287), (.118, .03), (.02, .025)], plain('#C9CDCB', .4), 36, (bx, by, Z + .008))
     lathe([(.138, 0), (.138, .003)], plain('#8FA4A6', .04), 32, (bx, by, Z + .225))
     tube([(bx - .155, by, Z + .27), (bx - .13, by - .12, Z + .2), (bx, by - .18, Z + .17), (bx + .13, by - .12, Z + .2), (bx + .155, by, Z + .27)], .005, ALU(), 8, bez=True)
@@ -925,24 +926,24 @@ def sc_raycare():
         obj(mesh('splat', [P(u + rr[a] * math.cos(6.283 * a / n), v + rr[a] * 1.5 * math.sin(6.283 * a / n), .0335) for a in range(n)], [tuple(range(n))], wh))
     # the inverter wall
     k = plaster('#DDD7CB', .3)
-    box(6.15, 2.4, Z, 1.28, 6.2, 2.6, k, 0), box(5.9, 2.1, Z + 2.6, 1.68, 6.7, .14, ch)
-    f = Face((6.15, 2.4, Z), (1, 0), 1.28, 2.6)
-    inverter(f, .16, 1.05, .6, .72, True), panel_board(f, .86, 1.15, .32, .5, .15)
-    tube([f.at(.46, .78, .05), f.at(.46, .12, .05), (5.6, 2.35, Z + .08), (5.55, 1.9, Z + .4)], .02, plain('#C9CCCB', .5), 10)
-    clipboard(3.2, -.95, Z + .008, .5)
+    box(3.6, 2.5, Z, 2.6, 6.2, 2.5, k, 0), box(3.4, 2.2, Z + 2.5, 2.98, 6.7, .14, ch)
+    f = Face((3.6, 2.5, Z), (1, 0), 2.6, 2.5)
+    inverter(f, .2, .95, .66, .8, True), panel_board(f, 1.1, 1.05, .42, .6, .17)
+    tube([f.at(.53, .68, .05), f.at(.53, .1, .05), f.at(-.15, .1, .05), f.at(-.15, .1, 1.2)], .02, plain('#C9CCCB', .5), 10)
+    clipboard(1.9, -.55, Z + .008, .4)
     # bonding lead between frames and the earth strip
     g = plain('#5E7D55', .5)
-    for u in (1.73, 2.885, 4.04):
+    for u in (-.18, .97, 2.125):
         tube([P(u - .14, -.004, .012), P(u, -.03, -.03), P(u + .14, -.004, .012)], .006, g, 6, bez=True)
-    box(5.42, -.2, Z + .008, .03, 2.2, .006, GALV(), 0), box(5.42, -3.2, Z + .008, .03, 3.0, .006, GALV(), 0)
-    anchor('dust', *P(-3.2, 1.6)), anchor('clean', *P(3.6, 3.0)), anchor('clean-front', *P(3.0, 1.0)), anchor('brush', *hd), anchor('pole', *e)
-    anchor('inverter', *f.at(.46, 1.45, .3)), anchor('switch-box', *f.at(1.02, 1.4, .2)), anchor('conduit', *f.at(.46, .4, .06))
-    anchor('water', 3.9, -1.5, hz + .1), anchor('bucket', bx, by, Z + .25), anchor('walkway', -1.2, -1.2, Z), anchor('droppings', *P(-1.42, 1.33, .04))
-    anchor('clipboard', 3.2, -.95, Z + .03), anchor('air-gap', *P(4.9, .1, -.25)), anchor('bond', *P(2.885, -.02)), anchor('earth-strip', 5.43, -1.6, Z), anchor('wash-line', *P(.5, 1.4))
+    box(3.42, -4.4, Z + .008, .035, 5.6, .006, GALV(), 0)
+    anchor('dust', *P(-2.6, 2.4)), anchor('clean', *P(2.2, 3.4)), anchor('clean-front', *P(2.6, .5)), anchor('brush', *hd), anchor('pole', *e)
+    anchor('inverter', *f.at(.53, 1.45, .3)), anchor('switch-box', *f.at(1.3, 1.4, .2)), anchor('conduit', *f.at(.53, .4, .06))
+    anchor('water', 2.8, -1.2, hz + .1), anchor('bucket', bx, by, Z + .25), anchor('walkway', -1.9, -.9, Z), anchor('droppings', *P(-1.42, 1.33, .04))
+    anchor('clipboard', 1.9, -.55, Z + .03), anchor('air-gap', *P(1.6, .1, -.25)), anchor('bond', *P(.97, -.02)), anchor('earth-strip', 3.44, -.4, Z), anchor('wash-line', *P(-.35, 1.2))
     town(22, -70, 60, 4), town(-6, -70, -22, 2, 9)
     ridges(1000, 90)
     world(elev=36, azim=236)
-    camera((1.05, 1.0, Z + .75), 8.2, 24, 25, 35)
+    camera((.95, 1.55, Z + .9), 8.5, 22, 23, 35)
 
 
 if __name__ == '__main__':

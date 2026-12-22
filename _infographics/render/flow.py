@@ -1,7 +1,8 @@
-"""The home and the business behind energy-flow.js. `./r3d.sh flow.py flow-home-noon`
+"""The home and the business behind energy-flow.js. `./r3d.sh flow.py home-noon,home-night`
 
-One fixed camera each. If the camera, a building or a piece of equipment moves, render every state
-of that building again and run `flow_assets.py`-style export at the foot of this file (see README line below).
+One fixed camera each, with every corner of the flow lines exported as an anchor. If a camera, a building
+or a cable moves, render every state of that building again and copy the new anchors into energy-flow.js
+(`flow.py assets` cuts the pictures and prints them).
 """
 import homes
 from homes import far_houses, hills, home_site, house_model, treeline
@@ -55,21 +56,25 @@ def light(state, azim):
     """noon, cloudy, evening or night. The sun stands to the right so the wall with the equipment is lit."""
     if state == 'noon':
         world(elev=40, azim=azim)
+        EXPOSURE['v'] = -.5
     elif state == 'cloudy':
         flat_sky('#C9CED2', '#E4E8EB', .85)
         lamp(55, azim, .5, '#FFFFFF', 40)
-        EXPOSURE['v'] = -.45
+        EXPOSURE['v'] = .5
     elif state == 'evening':
-        flat_sky('#C9A08C', '#7387AD', .3)
-        lamp(9, 250, 1.1, '#FFB27A', 3)
-        EXPOSURE['v'] = .1
+        flat_sky('#CDB4A4', '#8C9DBC', .62)
+        lamp(10, 238, 1.5, '#FFC596', 3)
+        EXPOSURE['v'] = .95
+    elif state == 'dusk':
+        flat_sky('#B7A29C', '#7288B2', .46)
+        EXPOSURE['v'] = .85
     else:
-        flat_sky('#2C3A58', '#1B2A4A', .16)
-        lamp(48, 300, .16, '#9DB8E8', 2)
-        EXPOSURE['v'] = .35
+        flat_sky('#33456B', '#22355C', .8)
+        lamp(48, 300, .6, '#9DB8E8', 2)
+        EXPOSURE['v'] = .3
 
 
-def home_gear(T, battery):
+def home_gear(T, battery, line):
     """Inverter, meter and battery on the headroom wall, under a small canopy, with their pipes."""
     f = Face((CX, CY, T), (1, 0), HX - CX, 2.6)
     white, pipe = plain('#EEF0F0', .3, 0, coat=.5), plain('#D5D5D2', .5)
@@ -94,7 +99,8 @@ def home_gear(T, battery):
     c = T + 1.02
     tube([f.at(2.08, 1.1, .04), f.at(2.97, 1.1, .04)], .025, pipe, 8)
     route('load', f.at(1.9, 1.4, .26), f.at(2.2, 1.12, .1), f.at(2.98, 1.12, .1), (9.53, CY - .5, c), (9.53, .07, c), (9.3, -.32, T - .1), (8.6, -.3, T - 1.2))
-    route('grid', f.at(2.0, 1.62, .26), f.at(2.65, 1.62, .22), f.at(2.65, 2.2, .1), (HX + .02, CY + .3, T + 2.35))
+    route('grid', f.at(2.0, 1.62, .26), f.at(2.65, 1.62, .22), f.at(2.65, 2.2, .1), (HX + .02, CY + .3, T + 2.35), *line)
+    anchor('inverter', *f.at(1.69, 1.83, .26))
     route('batt', f.at(1.69, 1.45, .26), f.at(1.69, .5, .4))
     return f
 
@@ -114,13 +120,14 @@ def flow_home(state, battery=False):
     finally:
         homes.raised_array, homes.tube = real, pipe
     T = top[0]
-    home_gear(T, battery)
-    P = (11.0, 6.2)
-    e = power_pole(*P, 10.4, -.35)
+    e = power_pole(11.0, 6.2, 10.4, -.35)
+    a, b, c = e[0]
+    home_gear(T, battery, [(a, b, c), (a + 1.7, b + 3, c - .22), (a + 3.4, b + 6, c - .4)])
     for p in e:
         sagline(p, (p[0] + 34, p[1] + 60, p[2]), 1.2)
     sagline(e[0], (HX + .02, CY + .3, T + 2.35), .12, .016)
-    route('wire', e[0], (e[0][0] + 1.7, e[0][1] + 3, e[0][2] - .22), (e[0][0] + 3.4, e[0][1] + 6, e[0][2] - .4))
+    if lit:
+        point(CX + 1.7, CY - .55, T + 2.2, 22, '#FFDDB0', .06)      # the lamp under the canopy
     light(state, 200)
     frame((1.0, .5, T - 1.0), (11.35, 6.2, T + 3), az=28, pitch=29, lens=50, fill=.975, up=-.055)
 
@@ -133,8 +140,7 @@ def business(state, battery=False):
     road(-25, -16)
     X = 38
     f, L = shed(0, 0, X, 25, 5.4, 10, doors=((25.2, 4.4, 4.0),), lit=lit)
-    c = shed_array(f, 10, 1.4, .55, 32, 5)
-    del c
+    shed_array(f, 10, 1.4, .55, 32, 5)
     o = f(1.4, .55, .12)
     W, S = 32 * (PW + .02), 5 * (PL + .02)
     # inverter station: a plinth, a frame and a small roof, facing the yard
@@ -152,10 +158,10 @@ def business(state, battery=False):
         q.box(u, .95, 1.15, 1.45, .06, .36, white, .05)
         q.box(u + .32, 1.8, .5, .26, .421, .005, plain('#15191C', .15), 0)
         q.box(u + .05, 1.16, 1.05, .035, .421, .005, plain('#F0A202', .4), 0)
-    g0, u2 = .06, ix + 2.5
-    tube([(X + .1, 6.5, 6.3), (X + .1, 6.5, .1)], .06, st, 8)
-    route('pv', slope_at(o, 10, W - 13.2, 2 * (PL + .02) + PL + .01), slope_at(o, 10, W + .05, 2 * (PL + .02) + PL + .01), (X + .1, 6.9, 6.3), (X + .1, 6.9, g0), (u2 + .3, 6.9, g0), (u2 + .3, iy + 1.3, 3.1), (u2 + .1, iy + .45, 2.0))
-    route('load', (ix + .9, iy + .45, 1.6), (ix + .9, iy - .9, g0), (X + .2, iy - .9, g0), (X + .1, iy - .9, 2.6), (X + .06, -.12, 2.6), (30.6, -.12, 2.6))
+    g0 = .06
+    v, iz = 2 * (PL + .02) + PL + .01, iy + .45
+    route('pv', slope_at(o, 10, W - 13.2, v), slope_at(o, 10, W + .05, v), slope_at(o, 10, W + .05, 2.4), (X + .1, iz, 5.6), (X + .1, iz, 1.75), (ix + .5, iz, 1.75))
+    route('load', (ix + .9, iz, 1.5), (ix + .9, iy - 1.0, g0), (X + .1, iy - 1.0, g0), (X + .1, iy - 1.0, 2.6), (X + .06, -.12, 2.6), (30.6, -.12, 2.6))
     # generator in its acoustic canopy
     gx, gy = X - 1.2, -4.6
     g = plain('#B9B49F', .5)
@@ -167,8 +173,8 @@ def business(state, battery=False):
     for u in (1.7, 3.1):
         k.box(u, .2, 1.25, 1.6, .002, .02, plain('#A9A48F', .5), .01)
     tube([(gx + 4.0, gy + .85, 2.2), (gx + 4.0, gy + .85, 3.2), (gx + 4.25, gy + .85, 3.4)], .09, plain('#6E7174', .5, .6), 10)
-    route('dg', (gx + 2.6, gy + .9, 2.35), (gx + 2.6, gy + 2.6, g0), (ix + 1.9, gy + 2.6, g0), (ix + 1.9, iy + .45, 1.5))
-    anchor('generator', gx + 1.0, gy, 1.0)
+    anchor('inverter', ix + 2.48, iz, 1.93)
+    route('dg', (gx + 4.62, gy + .85, .7), (ix + 2.48, gy + .85, g0), (ix + 2.48, iy - .6, g0), (ix + 2.48, iz, 1.5))
     if battery:
         bx, by = X + 5.0, -4.5
         box(bx - .25, by - .25, 0, 3.9, 2.7, .25, concrete())
@@ -178,14 +184,13 @@ def business(state, battery=False):
             b.box(.14 + i * 1.05, .15, 1.0, 2.0, .002, .03, plain('#E3E6E6', .4), .012)
             b.box(1.0 + i * 1.05, .95, .05, .4, .034, .04, plain('#55606A', .4), .005)
         b.box(.03, 2.24, 3.34, .06, .034, .005, plain('#2E8B57', .4), 0)
-        route('batt', (ix + 3.9, iy + .45, 1.6), (ix + 3.9, iy - 1.1, g0), (bx + 1.9, by + 3.2, g0), (bx + 1.9, by + 1.1, 2.75))
+        route('batt', (ix + 3.98, iz, 1.5), (ix + 3.98, iy - .8, g0), (bx + 1.5, by + 1.1, 2.75))
     transformer(X + 5.6, 11.0)
     tx = X + 6.8
-    route('grid', (ix + 4.2, iy + .45, 1.9), (ix + 4.2, iy + 2.6, g0), (tx - 1.2, 10.8, g0), (tx - 1.2, 10.8, 3.2), (tx, 10.8, 4.5), (tx, 11.0, 8.4))
+    route('grid', (ix + 4.55, iz, 1.6), (ix + 5.7, iz + .3, g0), (tx - 1.2, 10.8, g0), (tx - 1.2, 10.8, 3.2), (tx, 10.8, 4.5), (tx, 11.0, 8.4), (X + 8.0, 11, 8.45), (X + 9.6, 12.95, 8.2), (X + 11.2, 14.9, 8.05))
     for q in (-.85, -.3, .3, .85):
         sagline((X + 8.0 + q, 11, 8.45), (X + 40 + q, 50, 9.5), 1.2)
         sagline((X + 5.6 + q, 11, 8.45), (X + 8.0 + q, 11, 8.45), .06)
-    route('wire', (X + 8.0, 11, 8.45), (X + 9.6, 12.95, 8.2), (X + 11.2, 14.9, 8.05))
     compound_wall([(-30, 31), (66, 31)], 1.8, plaster('#D9D4CA', .4))
     for i in range(16):
         obj(tree_mesh('bush', i % 3), (14 + i * 3.1, 29.6 + .3 * math.sin(i * 2), .02), (0, 0, i), 1.2 + .25 * math.sin(i * 5))
@@ -196,20 +201,82 @@ def business(state, battery=False):
 
 def business_scene(state, battery=False):
     business(state, battery)
-    light(state, 220)
-    frame((22.5, 0, 1.5), (46.5, 8.5, 8), az=27, pitch=29, lens=50, fill=.945, up=.02)
+    if state == 'evening':
+        for x, y, z, w in ((27.4, -1.2, 4.8, 160), (35, -1.2, 4.6, 110), (42.1, 2.2, 2.75, 90), (45.5, 10, 7, 160)):
+            point(x, y, z, w, '#FFDDB0', .1)
+    light('dusk' if state == 'evening' else state, 220)
+    frame((22.5, 0, 1.5), (47.4, 8.5, 8), az=27, pitch=29, lens=50, fill=.95, up=.034)
 
 
 # Each state is rendered without a battery. The -batt scenes add the cabinet and are only used for a
 # small patch round it, which the page lays over the picture on a hybrid system.
-for _s in ('noon', 'cloudy', 'evening', 'night'):
-    globals()['sc_flow_home_' + _s] = lambda s=_s: flow_home(s)
-    globals()['sc_flow_home_%s_batt' % _s] = lambda s=_s: flow_home(s, True)
-for _s in ('noon', 'cloudy', 'evening'):
-    globals()['sc_flow_business_' + _s] = lambda s=_s: business_scene(s)
-    globals()['sc_flow_business_%s_batt' % _s] = lambda s=_s: business_scene(s, True)
+STATES = {'home': ('noon', 'cloudy', 'evening', 'night'), 'business': ('noon', 'cloudy', 'evening')}
+PATCH = {'home': (64, 31, 18, 22), 'business': (55, 70, 45, 30)}      # left, top, width, height in %
+for _b, _f in (('home', flow_home), ('business', business_scene)):
+    for _s in STATES[_b]:
+        globals()['sc_flow_%s_%s' % (_b, _s)] = lambda f=_f, s=_s: f(s)
+        globals()['sc_flow_%s_%s_batt' % (_b, _s)] = lambda b=_b, f=_f, s=_s: (f(s, True), patch_only(b))
+
+
+def assets(out='../../images/r3d/flow', tag=''):
+    """Cut the finished renders into the webp files the page uses, and print the flow lines for energy-flow.js."""
+    import json
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    os.makedirs(out, exist_ok=True)
+    for b, states in STATES.items():
+        x, y, w, h = PATCH[b]
+        cuts = []
+        for s in states:
+            im = Image.open('%s/flow-%s-%s%s.png' % (TMP, b, s, tag)).convert('RGB')
+            W, H = im.size
+            im.save('%s/%s-%s.webp' % (out, b, s), quality=78, method=6)
+            im.resize((720, 540), Image.LANCZOS).save('%s/%s-%s-720.webp' % (out, b, s), quality=76, method=6)
+            box = tuple(round(v) for v in (W * x / 100, H * y / 100, W * (x + w) / 100, H * (y + h) / 100))
+            c = Image.open('%s/flow-%s-%s-batt%s.png' % (TMP, b, s, tag)).convert('RGB').crop(box)
+            # keep only what the cabinet changes, with a soft edge that never reaches a cut side
+            d = ImageChops.difference(c, im.crop(box)).convert('L').filter(ImageFilter.GaussianBlur(3)).point(lambda v: 255 if v > 9 else 0)
+            m = d.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(4))
+            e = Image.new('L', m.size, 0)
+            n = round(W / 60)
+            ImageDraw.Draw(e).rectangle((n, n, m.width if x + w == 100 else m.width - n, m.height if y + h == 100 else m.height - n), fill=255)
+            m = ImageChops.multiply(m, e.filter(ImageFilter.GaussianBlur(n / 3)))
+            c.putalpha(m)
+            cuts.append(c)
+        strip = Image.new('RGBA', (cuts[0].width, cuts[0].height * len(cuts)))
+        for i, c in enumerate(cuts):
+            strip.paste(c, (0, i * c.height))
+        strip.save('%s/%s-battery.webp' % (out, b), quality=80, method=6)
+        flows = {}
+        for k, v in json.load(open('%s/flow-%s-noon-batt%s.json' % (TMP, b, tag))).items():
+            if k == 'inverter':
+                print(b, 'inverter:', v)
+            elif '.' in k:
+                flows.setdefault(k.split('.')[0], []).append([round(q, 1) for q in v])
+        print(b, 'battery:', list(PATCH[b]))
+        for k in flows:
+            print('                %s: %s,' % (k, flows[k]))
+
+
+def patch_only(b):
+    """Render just the part of the frame that the battery cut-out uses."""
+    x, y, w, h = PATCH[b]
+    r = bpy.context.scene.render
+    r.use_border, r.border_min_x, r.border_max_x = True, x / 100 - .005, min(1, (x + w) / 100 + .005)
+    r.border_min_y, r.border_max_y = max(0, 1 - (y + h) / 100 - .005), 1 - y / 100 + .005
+
+
+def several(names, extra):
+    """Render a few scenes one after another in one turn of the lock."""
+    import sys
+    from runner import run
+    for n in names.split(','):
+        sys.argv = ['flow.py', 'flow-' + n, *extra]
+        run(globals())
 
 
 if __name__ == '__main__':
-    from runner import run
-    run(globals())
+    import sys
+    if sys.argv[1:2] == ['assets']:
+        assets(*sys.argv[2:])
+    else:
+        several(sys.argv[1].replace('flow-', ''), sys.argv[2:])

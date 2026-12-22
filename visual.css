@@ -2176,3 +2176,19 @@ body.blog .callout[class] { border: 1px solid var(--ig-line); border-radius: 14p
 /* On dark cards the round markers turn light, so they stay easy to find */
 :root[data-theme="dark"] :is(.ig-vs, .ig-num, .ig-arm > em),
 :root[data-theme="dark"] .ig .ig-callouts > ol > li::before { background: #DCE6F3; color: #14273F; }
+
+/* The homepage model: its two buttons sit on the picture, the info cards under the slider */
+.home-hero__visual:has(.turn-set) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem 1rem; align-content: center; }
+.home-hero__visual .turn-set { position: relative; grid-column: 1 / -1; min-width: 0; }
+.home-hero__visual .turn-set:not(.is-on) { padding-top: 0; }
+.home-hero__visual .turn__tabs { position: absolute; z-index: 2; top: 0.75rem; left: 50%; margin: 0; background: rgba(255, 255, 255, 0.86); transform: translateX(-50%); }
+:root[data-theme="dark"] .home-hero__visual .turn__tabs { background: rgba(13, 22, 41, 0.86); }
+.home-hero__visual:has(.turn-set) .home-float { position: static; max-width: none; margin: 0; animation: none; box-shadow: none; border: 1px solid var(--ig-line); }
+
+@media (max-width: 860px) {
+    .home-hero__visual:has(.turn-set) { display: block; }
+    .home-hero__visual:has(.turn-set) .home-float { display: none; }
+    .home-hero__visual .turn__tabs { top: 0.375rem; left: 0.375rem; background: rgba(255, 255, 255, 0.92); transform: none; }
+    .home-hero__visual .turn__tab { padding: 0 1rem; font-size: 0.9375rem; }
+    .home-hero__visual .turn__view, .home-hero__visual .turn img { aspect-ratio: 16 / 11; border-radius: 18px; }
+}

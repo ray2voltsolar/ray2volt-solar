@@ -53,6 +53,7 @@
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="solar-visuals.css">
     <link rel="stylesheet" href="visual.css">
+    <link rel="stylesheet" href="solar-360.css">
     <meta property="og:site_name" content="Ray2Volt Solar">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ray2Volt Solar | Rooftop Solar for Homes, Businesses &amp; Industry in Andhra Pradesh">
@@ -269,7 +270,10 @@
                 </div>
 
                 <div class="home-hero__visual">
-                    <img class="hero-art" src="images/r3d/town.webp" srcset="images/r3d/town-640.webp 640w, images/r3d/town.webp 1200w" sizes="(max-width: 860px) 92vw, 560px" alt="A small town seen from the air, with solar panels on its roofs" width="1200" height="900" fetchpriority="high">
+                    <div class="turn-set" aria-label="Choose a building">
+                        <div class="turn" data-name="Home" data-model="home" data-frames="25" data-start="6"><img src="images/r3d/turn/home/06.webp" alt="A house with a raised rooftop solar array" width="720" height="540" fetchpriority="high"></div>
+                        <div class="turn" data-name="Factory" data-model="factory" data-frames="25" data-start="6"><img src="images/r3d/turn/factory/06.webp" alt="A factory with solar panels across both sides of its roof" width="720" height="540" loading="lazy" decoding="async"></div>
+                    </div>
                     <div class="home-float home-float--top">
                         <span class="home-float__icon home-float__icon--gold"><svg class="home-icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
                         <span><strong>Tier-1 panels</strong> with local after-sales support</span>
@@ -868,6 +872,7 @@
     </button>
 
     <script src="script.js" defer></script>
+    <script src="solar-360.js" defer></script>
     <script src="energy-flow.js" defer></script>
     <script src="bill-story.js" defer></script>
 </body>

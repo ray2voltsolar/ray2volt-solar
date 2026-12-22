@@ -86,6 +86,7 @@ def tex_bill():
 def tex_quote(i):
     """One of two quotations: same lines, different finish, ticks where a line was checked."""
     s = Sheet(seed=20 + i)
+    ink = (60, 66, 74)
     c = (SLATE, (112, 104, 92))[i]
     if i:
         s.rect(70, 60, 200, 150, c), s.line(240, 80, 760, 34, c), s.line(240, 130, 600, 14, PALE)
@@ -99,8 +100,8 @@ def tex_quote(i):
         y = 440 + k * 82
         if k % 2:
             s.rect(70, y - 14, 1170, y + 60, (237, 238, 236))
-        s.line(95, y, s.r.uniform(360, 560), 19), s.line(95, y + 32, s.r.uniform(380, 620), 11, PALE)
-        s.line(700, y + 8, 780, 16), s.line(870, y + 8, 985, 16)
+        s.line(95, y, s.r.uniform(360, 560), 24, ink), s.line(95, y + 32, s.r.uniform(380, 620), 11, PALE)
+        s.line(700, y + 8, 790, 22, ink), s.line(870, y + 8, 1000, 22, ink)
         if k not in ((7,), (2, 5, 8))[i]:
             s.tick(1070, y + 2, 50)
         else:
@@ -246,7 +247,7 @@ def stone(color='#BDB7AB', dark='#8F897D'):
     return mat('stone' + color, go)
 
 
-def wood(a='#6A4E38', b='#94745A'):
+def wood(a='#5E4C3E', b='#8B7664'):
     """Oiled teak boards; the grain runs along the object's x."""
     def go():
         k = Nodes('wood')
@@ -363,7 +364,7 @@ def tape_measure():
     lathe([(.024, 0), (.024, .0012)], plain('#B9A77E', .5), 36, (0, 0, .0341))
     lathe([(.01, 0), (.01, .0022)], STEEL(), 28, (0, 0, .0341))
     y = plain('#C9AC4E', .4)
-    box(-.225, -.03, .006, .19, .0012, .02, y, 0)
+    box(-.225, -.03, .003, .19, .0012, .023, y, 0)
     for i in range(18):
         box(-.222 + i * .01, -.0304, .006, .0008, .0003, .009 if i % 5 else .015, BLACK(), 0)
     box(-.2265, -.0335, .004, .0014, .007, .023, STEEL(), 0)
@@ -401,7 +402,7 @@ def magnifier(r=.044):
 
 def padlock(w=.05, h=.042, t=.019):
     """Standing up, face towards -y."""
-    b = plain('#A98F57', .3, .95)
+    b = plain('#9A8A66', .36, .8)
     box(-w / 2, -t / 2, 0, w, t, h, b, .004)
     for z in (.007, h - .007):
         box(-w / 2 - .0002, -t / 2 - .0002, z, w + .0004, t + .0004, .0009, plain('#6E5C36', .45, .8), 0)
@@ -477,7 +478,8 @@ def put(u, v, turn=0, z=0.0, tip=0, roll=0):
 
 def eye(h=.46, pitch=25, lens=33, focus=.75, fstop=14, u=0):
     """The camera stands at u, v = 0 and h above the table."""
-    p = math.radians(pitch)
+    p, r = math.radians(pitch), bpy.context.scene.render
+    r.resolution_x, r.resolution_y = 1600, 1200   # labels are projected before the render sets its size
     x, y = spot(u, focus * math.cos(p))
     camera((x, y, TOP + h - focus * math.sin(p)), focus, AZ, pitch, lens, fstop=fstop)
 
@@ -539,11 +541,10 @@ def sc_bill():
     table(stone(), .8)
     with put(-.2, .62, 13):
         paper(tex_text('back', 12), (.225, .318), z=.0004, lift=.004, seed=2)
-    with put(-.04, .595, 5) as M:
+    with put(-.04, .612, 5) as M:
         f = paper(tex_bill(), (.255, .361), .016, z=.004, seed=1)
-    for n, u, v in (('document', .3, .95), ('tariff', .62, .83), ('deadline', .85, .83), ('units', .5, .62), ('charges', .4, .36)):
+    for n, u, v in (('document', .1, .95), ('deadline', .88, .95), ('tariff', .55, .83), ('load', .92, .83), ('units', .42, .64), ('charges', .5, .36)):
         on(M, f, n, u, v)
-    on(M, f, 'load', .14, .83)
     anchor('papers', *spot(-.28, .58), TOP)
     with put(.23, .66, -12):
         meter_box()
@@ -573,7 +574,7 @@ def sc_quote():
     with put(.03, .56, 62, 0.0075):
         pen()
     sun()
-    eye()
+    eye(.43, 25.5, 33, .72)
 
 
 def sc_fraud():
@@ -597,7 +598,7 @@ def sc_fraud():
 
 def sc_partner():
     town()
-    solar_roof(7, 3, -9.6, 2.0, stair=(-.4, 10.6))
+    solar_roof(7, 3, -9.6, 2.0, stair=(-1.75, 11.2))
     table(wood('#75604B', '#A48B71'), .98, boards=10)
     with put(-.25, .79, 28):
         helmet()
@@ -640,7 +641,7 @@ def sc_audit():
     c = raised_array(-7.4, 2.1, F, 4, 3, 14, .55)
     anchor('panels', *c)
     x, y = marked_out(-2.2, 2.5, F + .004, 3, 3)
-    anchor('terrace', x, y + 1.2, F), anchor('area', x - .3, y - 1.4, F)
+    anchor('terrace', x, y + 1.2, F), anchor('area', x - .5, y - .9, F)
     f = headroom(-1.9, 10.4, F)
     f.box(2.0, 1.0, .5, .65, .02, .18, plain('#8A9196', .45, .3), .012), f.box(2.12, 1.28, .26, .24, .201, .006, glass_window('#C9D2D2'), 0)
     tube([f.at(2.25, 1.0, .1), f.at(2.25, .05, .1)], .02, plain('#D5D5D2', .5))
@@ -648,7 +649,7 @@ def sc_audit():
     with at(0, 0, 1.2):
         transformer(-6.7, 19.3)
     anchor('transformer', -5.5, 19, 4.9)
-    tree(-14.6, 9.5, 'neem', 1.0, 1), anchor('tree', -14, 9.5, 6.2), anchor('shade', -9.5, 12, F)
+    tree(-13.7, 13, 'neem', 1.0, 1), anchor('tree', -13.4, 13, 5.6), anchor('shade', -2.7, 7.2, F)
     table(stone(), .82)
     with put(-.115, .635, 5) as M:
         g = paper(tex_plan(), (.42, .297), .02, seed=2)

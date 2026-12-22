@@ -42,7 +42,7 @@ def cell_mat():
         k.link(sep.outputs[1], s.inputs[0])
         w = k.n('ShaderNodeMath', operation='SINE')
         k.link(s.outputs[0], w.inputs[0])
-        k.link(k.ramp(w.outputs[0], [(.0, '#101E48'), (.9, '#101E48'), (1, '#24386C')]), k.p.inputs['Base Color'])
+        k.link(k.ramp(w.outputs[0], [(.0, '#12235A'), (.9, '#12235A'), (1, '#24386C')]), k.p.inputs['Base Color'])
         k.set(Roughness=.28)
         k.p.inputs['Coat Weight'].default_value = .5
         k.p.inputs['Coat Roughness'].default_value = .12
@@ -149,10 +149,10 @@ def sc_panel():
     for a, b, c, d in ((-x, -y, 2 * x, e), (-x, y - e, 2 * x, e), (-x, -y + e, e, 2 * y - 2 * e), (x - e, -y + e, e, 2 * y - 2 * e)):
         put(card(1), box(a, b, -.005, c, d, .010, edge, 0))
     anchor('glass', *at(1, .30, .30))
-    eva = [film('#F3F5F6', .62, .3, .1, 'eva'), film('#FFFFFF', .12, .3, .1, 'evarim')]
-    sheet(card(2), eva, .004, .05, .012)
+    eva = [film('#F1F4F6', .62, .3, .1, 'eva'), film('#9DB0BE', .1, .3, .1, 'evarim')]
+    sheet(card(2), eva, .004, .0, .012)
     anchor('front-film', *at(2, .30, -.02))
-    sheet(card(4), eva, .004, .05, -.012)
+    sheet(card(4), eva, .004, .0, -.012)
     anchor('rear-film', *at(4, .32, .12))
 
     # 3 cells, ribbons and cross connectors
@@ -185,7 +185,7 @@ def sc_panel():
     anchor('backsheet', *at(5, .36, -.12))
 
     # 6 junction box with its lid lifted off, two cables and MC4 plugs
-    J = card(6.5) @ Matrix.Translation((.16, .26, 0)) @ Matrix.Rotation(math.radians(-8), 4, 'Y')
+    J = card(6.5) @ Matrix.Translation((.27, .24, 0)) @ Matrix.Rotation(math.radians(-8), 4, 'Y')
     k = plain('#1B1C1E', .45)
     q = 2.0
     jw, jh, jd = .15 * q, .115 * q, .026 * q
@@ -226,11 +226,11 @@ def sc_panel():
     bpy.context.scene.world = w
     w.use_nodes = True
     w.node_tree.nodes['Background'].inputs[0].default_value = hexlin('#E9EDF2')
-    w.node_tree.nodes['Background'].inputs[1].default_value = .35
+    w.node_tree.nodes['Background'].inputs[1].default_value = .6
     area((-3.6, -3.4, 4.2), (.9, .5, .8), 2.6, 260, '#FFF6EA')
     area((4.6, -1.6, 3.0), (1.0, .8, .8), 2.0, 90, '#E8F0FF')
     area((1.0, 4.2, 4.6), (1.0, 1.0, .6), 3.0, 170)
-    EXPOSURE['v'] = .75
+    EXPOSURE['v'] = .5
     frame((-.42, -.4, .0), (2.60, 2.0, 1.80), 0, 15, 72, .97)
 
 
@@ -505,7 +505,7 @@ def sc_components():
         droop(f, 1.81 + i * .055 + (.02 if i > 2 else 0), 1.07, .225, 1.76 + i * .05, tr + .13, .06, .009, dc if i % 2 else plain('#6E2A25', .5), .12)
     for i in range(3):
         conduit(f, [(.72 + i * .15, 1.02), (.72 + i * .15, tr + .12)], .024, clips=False)
-    anchor('string-inputs', *f.at(1.95, .96, .23))
+    anchor('string-inputs', *f.at(1.86, .84, .16))
     droop(f, 2.72, 1.07, .225, 2.78, tr + .13, .06, .018, dc, .12)
     droop(f, 2.84, 1.07, .225, 2.90, tr + .13, .06, .009, EARTH(), .12)
     # AC side
@@ -653,7 +653,7 @@ def sc_hybridkit():
     anchor('battery-cable', *f.at(3.02, tr + .07, .1))
     anchor('service-space', 4.0, -1.35, .02)
     canopy(f, 1.30, 3.35, 2.62)
-    anchor('shade', *f.at(3.9, 2.54, .6))
+    anchor('shade', *f.at(1.95, 2.54, .6))
     cabinet(f, 4.92, 1.0, .92, 1.0, .22, 'ACDB', 7)
     anchor('ac-box', *f.at(5.38, 1.32, .26))
     net_meter(f, 6.28, 1.04, .66, .90)

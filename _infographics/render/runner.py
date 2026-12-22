@@ -20,7 +20,11 @@ def run(g):
     if o.name == 'list':
         return print(*scenes)
     reset()
+    size = bpy.context.scene.render             # labels are projected with the shape of the final picture
+    size.resolution_x, size.resolution_y = o.w, o.h
     scenes[o.name]()
+    size.resolution_x, size.resolution_y = o.w, o.h
+    bpy.context.view_layer.update()
     x = EXPOSURE.get('v', -.3)
     p = os.path.join(o.out, o.name + o.tag)
     if o.orbit:

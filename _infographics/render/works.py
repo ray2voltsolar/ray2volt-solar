@@ -90,8 +90,9 @@ def hedgerow(a, b, n, spread=2.5, kinds=('neem', 'mango', 'neem', 'neem', 'palm'
         tree(a[0] + (b[0] - a[0]) * t + random.gauss(0, spread), a[1] + (b[1] - a[1]) * t + random.gauss(0, spread * .6), random.choice(kinds), random.uniform(*s))
 
 
-def estate(cx, back, spots=(), fields=True, w=150):
+def estate(cx, back, spots=(), fields=True, w=150, seed=7):
     """Quiet country behind the plot: fields, bunds, a lane, a few plain neighbours. `back` is the plot's rear edge."""
+    random.seed(seed)
     ground()
     fs = [field('#7F7A52', '#5E6B3B'), field('#94805C', '#B09A72'), field('#66733F', '#4C5E30'), field('#8A8158', '#A39668')]
     if fields:
@@ -100,7 +101,7 @@ def estate(cx, back, spots=(), fields=True, w=150):
             u = cx - w - r * 30 + (r % 2) * 17
             while u < cx + w + r * 40:
                 ww = random.uniform(38, 74)
-                plane(u, back + a, u + ww - 1.6, back + b, -.02 + .002 * (k % 3), fs[(k * 3 + r) % 4])
+                plane(u, back + a, u + ww - 1.6, back + b, -.02 + .002 * (k % 3), fs[(k * 3 + r + seed) % 4])
                 u += ww
                 k += 1
             if r:
@@ -110,6 +111,16 @@ def estate(cx, back, spots=(), fields=True, w=150):
     for s in spots:
         plain_shed(*s)
     hills()
+
+
+def verge(x0, y0, x1, y1, trees=(), z=.03):
+    """A kerbed strip of rough grass inside the plot, with a few trees."""
+    plane(x0, y0, x1, y1, z, grass_ground())
+    k = concrete('#C4C0B6', '#A09B90')
+    for a, b, c, d in ((x0 - .15, y0 - .15, x1 - x0 + .3, .15), (x0 - .15, y1, x1 - x0 + .3, .15), (x0 - .15, y0, .15, y1 - y0), (x1, y0, .15, y1 - y0)):
+        box(a, b, 0, c, d, .16, k, 0)
+    for x, y, kind, q in trees:
+        tree(x, y, kind, q, z=z)
 
 
 def plain_shed(x, y, w, d, eave=6.5, tone='#C4C8C9'):
@@ -275,7 +286,7 @@ def sc_factory():
     compound_wall([(-9, 66), (-9, -13), (6, -13)], 1.8)
     compound_wall([(16, -13), (56, -13), (56, 66), (-9, 66)], 1.8)
     truck(24, -9.5, 0)
-    substation(47.6, -2, ht_line([(53.6, -10), (53.6, 30), (59, 78)]))
+    substation(47.6, -2, ht_line([(53.8, -5.5), (53.8, 32), (59, 78)]))
     water_tank(47.5, 11, .3, .9, 1.7), water_tank(49.8, 11, .3, .9, 1.7)
     box(46.2, 9.8, 0, 5, 2.4, .3, concrete())
     hedgerow((-14, -8), (-14, 62), 9, .8), hedgerow((66, 14), (66, 70), 7, 1)
@@ -284,7 +295,7 @@ def sc_factory():
     anchor('roof', *r.at(43.3, 12))
     anchor('machines', 33, 0, 2.6)
     anchor('yard', 22, -7, 0)
-    anchor('grid', 53.6, -10, 8.8)
+    anchor('grid', 53.8, -5.5, 8.8)
     world(elev=36, azim=236)
     frame((0, -5, 4), (51, 30, 10.5), az=26, pitch=31, lens=50, fill=1.03)
 
@@ -310,7 +321,8 @@ def ev_bay(x, y):
 
 
 def sc_warehouse():
-    estate(30, 78, ((-62, 40, 40, 26), (92, 30, 40, 26, 7), (100, 72, 36, 24), (10, 98, 46, 22, 7)))
+    estate(30, 78, ((92, 52, 40, 26, 7), (-20, 98, 46, 22, 7), (44, 104, 44, 24, 7)), seed=44)
+    verge(72, 14, 80.5, 76, ((76, 19, 'neem', 1.0), (76.5, 28, 'mango', .9), (76, 37, 'neem', 1.1), (76.5, 47, 'neem', 1.0), (76, 57, 'mango', 1.0), (76, 67, 'palm', 1.0)))
     X0, W, Dp, E = -26, 86, 52, 10
     yard(-70, -24, 82, 78, 8)
     road(-40, -29, -140, 160)
@@ -344,7 +356,7 @@ def sc_warehouse():
     for n, u, v in (('panels', 50, 14), ('panels-right', 72, 16), ('panels-front', 60, 5)):
         anchor(n, *r.at(u, v, .15))
     anchor('roof', *r.at(W - .9, 20))
-    anchor('docks', X0 + 3.5 + 8.5 * 5.05, -.6, 3)
+    anchor('docks', X0 + 3.5 + 11 * 5.05, -.6, 3)
     anchor('truck', X0 + 3.5 + 10 * 5.05, B, 3.3)
     world(elev=36, azim=236)
     frame((15, -10, 4), (75, 40, 13), az=28, pitch=30, lens=50, fill=1.05)
@@ -377,15 +389,17 @@ def vessel(x, y, L=4.2, r=.5, z=1.2):
 
 
 def sc_coldstore():
-    estate(24, 60, ((-50, 26, 32, 22), (88, 34, 34, 24, 7), (20, 80, 40, 22, 6)))
+    estate(24, 60, ((-56, 40, 34, 22), (30, 78, 44, 22, 6)), seed=12)
+    far_houses([(92, 82, 11, 9, 2), (108, 70, 10, 9, 1), (-34, 96, 11, 9, 2), (88, 112, 12, 9, 2)])
+    verge(54, 30, 72.5, 58, ((57.5, 35, 'mango', 1.0), (64, 33.5, 'neem', 1.1), (70, 37, 'palm', 1.0), (59, 46, 'neem', 1.2), (67, 50, 'mango', 1.1)))
     yard(-12, -17, 74, 60)
     road(-32, -21)
     W, Dp, E = 48, 36, 9.5
     white = PANEL()
     shed(0, 0, W, Dp, E, 5, wall_m=white, roof_m=metal_sheet('#DDE0E0', .4, .33, 'x', .03, .2), base_h=.5, win=False, vents=False)
     r = Roof(0, 0, W, Dp, E, 5)
-    r.array((9, 9, 9, 9), (3, 3), 1.6, gap=1.5)
-    r.array((9, 9, 9, 9), (3, 3), 1.2, back=True, gap=1.5)
+    r.array((9, 9, 9, 9), (3, 4), .55, gap=1.5)
+    r.array((9, 9, 9, 9), (3, 4), .9, back=True, gap=1.5)
     anchor('water', *r.water(8))
     # panel joints, with a heavier line where the chambers part
     f, s = Face((0, -.04), (1, 0), W, E), Face((W + .04, 0), (0, 1), Dp, E)
@@ -425,7 +439,7 @@ def sc_coldstore():
     anchor('compressors', ox + 6, 8, 3.2)
     anchor('plant-room', ox + 6.5, 14.5, 3)
     genset(ox + 1.5, 0)
-    substation(ox + 7, -9)
+    substation(ox + 9.2, -4.5)
     inverters(Face((W + .04, 0), (0, 1), Dp, E), 1.2, 1.7, 3, E)
     compound_wall([(-12, 60), (-12, -17), (74, -17), (74, 60), (-12, 60)], 1.8)
     ht_line([(78, -18), (78, 28), (78, 74)])
@@ -435,13 +449,13 @@ def sc_coldstore():
     anchor('chambers', 18, -.1, 7.2)
     anchor('docks', 28, -.5, 3)
     world(elev=36, azim=236)
-    frame((1, -3, 4), (63, 33, 11.2), az=27, pitch=31, lens=50, fill=1.03)
+    frame((0, -5, 4), (63, 33, 11.2), az=27, pitch=31, lens=50, fill=1.06)
 
 
 def sc_textile():
     N, W, Dp, E, G = 4, 62, 17, 7.5, 1.2
     B = N * (Dp + G)
-    estate(28, B + 14, ((-60, 40, 36, 24), (104, 60, 34, 24, 7), (20, B + 36, 46, 20, 6)))
+    estate(28, B + 14, ((-66, 56, 38, 24), (-30, B + 34, 44, 20, 6), (62, B + 40, 40, 22, 7)), seed=31)
     yard(-14, -17, 92, B + 14)
     road(-32, -21)
     for i in range(N):
@@ -488,7 +502,7 @@ def sc_textile():
     anchor('grid', 96, -18, 9)
     hedgerow((-19, -12), (-19, B + 10), 10, .8), hedgerow((102, 14), (102, B), 7, 1)
     world(elev=36, azim=236)
-    frame((1, -2, 4), (W + 6, B - 8, 9), az=26, pitch=32, lens=50, fill=1.06)
+    frame((-2, -2, 4), (W + 6, B - 8, 9), az=26, pitch=32, lens=50, fill=1.05)
 
 
 def silo(x, y, r=3.4, h=9.5):
@@ -530,9 +544,11 @@ def elevator(x, y, h, tops):
 
 
 def sc_ricemill():
-    estate(24, 62, ((-58, 30, 36, 22), (96, 44, 34, 24, 7), (16, 84, 40, 20, 6)))
-    yard(-12, -20, 78, 62)
-    road(-36, -25)
+    estate(24, 62, ((-64, 52, 36, 22), (84, 96, 40, 22, 7)), seed=23)
+    far_houses([(-30, 88, 11, 9, 1), (-12, 92, 10, 9, 2), (4, 86, 11, 8, 1), (22, 94, 10, 9, 2), (44, 90, 11, 9, 1), (-44, 116, 11, 9, 2), (58, 118, 11, 9, 1)])
+    verge(49, 34, 76.5, 60, ((52.5, 38, 'neem', 1.1), (60, 37, 'mango', 1.0), (68, 40, 'neem', 1.2), (74, 37, 'palm', 1.0), (55, 50, 'mango', 1.2), (65, 53, 'palm', 1.1)))
+    yard(-12, -17, 78, 62)
+    road(-33, -22)
     W, Dp, E = 46, 28, 8
     shed(0, 0, W, Dp, E, 7, doors=((5, 4.5, 4.6), (22, 4.5, 4.6)))
     r = Roof(0, 0, W, Dp, E, 7)
@@ -552,7 +568,7 @@ def sc_ricemill():
     heap = field('#A8926A', '#BBA680', 4)
     plane(56, -12.5, 71, -5.5, .035, heap)
     for i in range(24):                              # raked lines in the drying paddy
-        bar((56.3 + i * .62, -12.3, .04), (56.3 + i * .62, -5.7, .04), .3, heap, .07)
+        bar((56.3 + i * .62, -12.3, .035), (56.3 + i * .62, -5.7, .035), .2, heap, .035)
     for x, y, q in ((57.6, -1.6, 1.0), (62.4, -1.2, .85), (66.6, -1.4, .95)):
         lathe([(2.5 * q, 0), (2.1 * q, .3 * q), (1.3 * q, .85 * q), (.6 * q, 1.27 * q), (.05, 1.45 * q)], heap, 40, (x, y, .03))
     jute = plaster('#A99676', .5)
@@ -561,17 +577,17 @@ def sc_ricemill():
     anchor('sacks', 51.5, .8, 2.6)
     anchor('paddy', 62.4, -1.2, 1)
     truck(28.5, -8.4, math.pi, body='#E4E2DA')
-    genset(57, 7.5)
-    substation(66, 11)
+    genset(55.6, 7.8)
+    substation(62, 8.5)
     inverters(Face((0, -.04), (1, 0), W, E), 38, 1.7, 4, E)
-    compound_wall([(-12, 62), (-12, -20), (78, -20), (78, 62), (-12, 62)], 1.8)
+    compound_wall([(-12, 62), (-12, -17), (78, -17), (78, 62), (-12, 62)], 1.8)
     ht_line([(82, -21), (82, 24), (82, 70)])
     hedgerow((-16.5, -14), (-16.5, 58), 8, .8), hedgerow((88, 14), (88, 60), 6, 1)
     anchor('panels', *r.at(23, 7, .15)), anchor('panels-left', *r.at(8, 7, .15)), anchor('panels-right', *r.at(40, 7, .15))
     anchor('roof', *r.at(W - 1, 12))
     anchor('mill', 14, 0, 4)
     world(elev=36, azim=236)
-    frame((0, -4, 4), (62, 28, 11), az=26, pitch=31, lens=50, fill=1.05)
+    frame((0, -4, 3.5), (64, 28, 11), az=26, pitch=31, lens=50, fill=1.08)
 
 
 if __name__ == '__main__':

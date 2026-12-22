@@ -275,8 +275,6 @@ def sc_hotel():
         sunbed(5.6 + i * 2.25, -4.6, .02)
     for x in (7.05, 11.55, 16.05):
         parasol(x, -3.7, .02, 1.2)
-    for i in range(3):
-        sunbed(22.6 + 1.3 * i, -9.4, .02)
     shrubs(-.2, 24, -.95, 18, .95, .02)
     tree(-7, -3, 'palm', 1.1, 0), tree(2.6, -8, 'palm', .8, 1), tree(29, -5, 'palm', .95, 2), tree(-7.5, 8, 'mango', 1.2, 0), tree(30, 6, 'neem', 1.2, 1), tree(31, 15, 'palm', 1.1, 0), tree(-5, 17, 'neem', 1.2, 2)
     world(elev=36, azim=236)
@@ -393,7 +391,7 @@ def sc_office():
         car(-5.6 + (i + .5) * 2.7, -8.1, -math.pi / 2, CARS[s], q)
     tree(-7, -3, 'neem', .9, 1), tree(-6, 9, 'mango', 1.2, 0), tree(32, 0, 'neem', .95, 2), tree(34, 12, 'palm', 1.2, 1), tree(31, 20, 'mango', 1.2, 0), tree(-7, 19, 'palm', 1.1, 2)
     world(elev=36, azim=236)
-    frame((.4, -10.4, 1.6), (26.6, 14, 13.2), az=26, pitch=32, lens=50, fill=1.0, up=.0)
+    frame((.4, -10.4, 2.0), (26.6, 13, 15.2), az=26, pitch=32, lens=50, fill=1.0, up=.0)
 
 
 # ── retail ────────────────────────────────────────────────────────────────────
@@ -504,7 +502,7 @@ def sc_petrol():
     anchor('panels', *c), anchor('canopy', 4.5, 2.5, zc + 1.25)
     for x in (2.5, 7.0, 11.5, 16.0):
         for y in (3.4, 10.4):
-            box(x, y - .3, zc - .015, 1.6, .5, .014, lamp(5), 0)
+            box(x, y - .3, zc - .015, 1.6, .5, .014, plain('#F7F6F2', .3), 0)
     # islands, columns and dispensers
     for y in (3.4, 10.4):
         for x in (3.6, 13.0):
