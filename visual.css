@@ -1477,3 +1477,17 @@ body :is(.simple-quote-section, .thank-you-section, .ci-thank-you-section, .clai
     :not(.ig) > .ig-steps > li > :not(.ig-dot):not(em) { grid-column: 2; }
     :not(.ig) > .ig-steps > li:not(:last-child)::before { left: 28px; right: auto; top: 58px; bottom: 0; height: auto; border-top: 0; border-left: 3px dashed var(--ig-grey); }
 }
+
+/* RayCare plans: the picture takes the second column, so the copy stacks */
+.rc-plans-hero .has-art .rc-section-heading { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+
+.post-body .ig-stats.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ig > :is(.ig-picto, .ig-flow, .ig-map, .ig-donut, .ig-gauge) + :not(.ig-note, .ig-legend) { margin-top: 1.125rem; }
+
+@container (max-width: 480px) {
+    .ig-map .ig-place { font-size: 17px; }
+    .ig-map .ig-place.is-hot { font-size: 19px; }
+}
+
+/* The back-to-top button sits above the WhatsApp button, not under it */
+body:has(.floating-whatsapp) .scroll-to-top { bottom: 6.25rem; }

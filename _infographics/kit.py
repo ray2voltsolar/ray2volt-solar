@@ -343,7 +343,7 @@ class Kit:
             o += '<circle class="ig-town %s%s" cx="%s" cy="%s" r="%d"><title>%s</title></circle>' % (k, ' is-hot' if hot else '', n1(x), n1(y), 9 if v[2] or hot else 5, n)
             lf = n in left
             mid = n == 'Renigunta'
-            o += '<text class="ig-place%s" x="%s" y="%s" text-anchor="%s">%s</text>' % (' is-hot' if v[2] or hot else '', n1(x + (0 if mid else (-24 if hot else -14) if lf else 24 if hot else 14)), n1(y + 5 + up.get(n, 0)), 'middle' if mid else 'end' if lf else 'start', n)
+            o += '<text class="ig-place%s" x="%s" y="%s" text-anchor="%s">%s</text>' % (' is-hot' if v[2] or hot else '', n1(x + (0 if mid else (-18 if hot else -14) if lf else 24 if hot else 14)), n1(y + 5 + up.get(n, 0)), 'middle' if mid else 'end' if lf else 'start', n)
         sy = n1(H * .42)
         o += '<text class="ig-seaname" x="%s" y="%s" text-anchor="middle" transform="rotate(-90 %s %s)">Bay of Bengal</text>' % (n1(W - 12), sy, n1(W - 12), sy)
         leg = '<div class="ig-legend"><span class="c-red"><i></i>Registered office</span><span class="c-sun"><i></i>Branch</span><span class="c-sky"><i></i>%s</span></div>' % ('This page' if focus and not any(T[q][2] for q in focus if q in T) else 'Towns we work in')
