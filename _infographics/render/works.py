@@ -119,15 +119,16 @@ def plain_shed(x, y, w, d, eave=6.5, tone='#C4C8C9'):
 
 def ht_line(pts, h=9.5, ang=0):
     """An 11 kV line on concrete poles; wires run pole to pole."""
-    last = None
+    last = first = None
     for x, y in pts:
         e = power_pole(x, y, h, ang, lt=False)
         e = [e[0], e[2], e[3]]
         if last:
             for p, q in zip(last, e):
-                sagline(p, q, .7, .014)
+                sagline(p, q, .7, .02)
         last = e
-    return last
+        first = first or e
+    return first
 
 
 def fence(x0, y0, x1, y1, h=1.9):
@@ -147,11 +148,15 @@ def fence(x0, y0, x1, y1, h=1.9):
             bar((*p, .15), (*p, h), .012, m)
 
 
-def substation(x, y):
-    """A pole-mounted transformer in a gravel pen."""
-    plane(x - 1.5, y - 2, x + 4, y + 2, .022, field('#8C8880', '#A8A49B', 3))
+def substation(x, y, to=None):
+    """A pole-mounted transformer in a gravel pen, with jumpers to the wires at `to`."""
+    plane(x - 1.5, y - 2, x + 4, y + 2, .022, field('#77736B', '#96928A', 3))
     transformer(x, y)
     fence(x - 1.5, y - 2, x + 4, y + 2)
+    for q, e in zip((-.85, .3, .85), to or ()):
+        sagline((x + 2.4 + q, y, 8.4), e, .25, .02)
+        sagline((x + q, y, 8.4), (x + 2.4 + q, y, 8.4), .1, .02)
+        sagline((x + 1.2 + q * .35, y, 4.45), (x + q, y, 8.4), .05, .02)
     anchor('transformer', x + 1.2, y - .4, 3.8)
 
 
@@ -252,7 +257,7 @@ def sc_factory():
     estate(20, 66, ((-52, 34, 34, 22), (84, 40, 36, 26, 7), (30, 84, 40, 20, 6), (-34, 92, 38, 24, 7)))
     yard(-9, -13, 56, 66)
     road(-26, -17)
-    plane(-90, -17, 110, -13, .0, soil())
+    plane(-90, -17, 110, -13.1, .0, field('#8C8069', '#A59A83', .6))
     W, Dp, E = 44, 32, 8
     shed(0, 0, W, Dp, E, 6, doors=((4, 4.5, 4.6), (31, 4.5, 4.6)))
     r = Roof(0, 0, W, Dp, E, 6)
@@ -270,11 +275,10 @@ def sc_factory():
     compound_wall([(-9, 66), (-9, -13), (6, -13)], 1.8)
     compound_wall([(16, -13), (56, -13), (56, 66), (-9, 66)], 1.8)
     truck(24, -9.5, 0)
-    substation(47.6, -2)
-    ht_line([(53.6, -10), (53.6, 30), (59, 78)])
+    substation(47.6, -2, ht_line([(53.6, -10), (53.6, 30), (59, 78)]))
     water_tank(47.5, 11, .3, .9, 1.7), water_tank(49.8, 11, .3, .9, 1.7)
     box(46.2, 9.8, 0, 5, 2.4, .3, concrete())
-    hedgerow((-14, -8), (-14, 62), 9, .8), hedgerow((66, -6), (66, 70), 9, 1)
+    hedgerow((-14, -8), (-14, 62), 9, .8), hedgerow((66, 14), (66, 70), 7, 1)
     for n, u, v in (('panels', 22, 8), ('panels-left', 8, 9), ('panels-right', 37, 9), ('module', 30, 4)):
         anchor(n, *r.at(u, v, .15))
     anchor('roof', *r.at(43.3, 12))
@@ -323,20 +327,27 @@ def sc_warehouse():
     B = -7.2 / 2 - .75
     for i, s in ((7, None), (10, '#5D6B78'), (12, None), (13, '#8A9298')):
         truck(X0 + 3.5 + i * 5.05, B, -math.pi / 2, stripe=s)
-    truck(20, -15.5, 0, stripe='#5D6B78', L=8.6)
-    ev_bay(62.5, -11)
-    genset(65, 1.5)
-    substation(73.5, 4)
+    truck(33, -16, 0, stripe='#5D6B78', L=8.6)
+    ev_bay(61.5, -9.5)
+    g = Face((X0 + W + .04, 0), (0, 1), Dp, E)           # high louvres and wall lights on the gable
+    for i in range(6):
+        g.box(4.2 + i * 8, 6.4, 3.4, 1.3, 0, .05, plain('#7D868B', .6), 0)
+        for k in range(6):
+            g.box(4.3 + i * 8, 6.5 + k * .2, 3.2, .1, .05, .05, plain('#B9BFC2', .5), 0)
+    g.box(2.2, 0, 1.1, 2.3, 0, .06, plain('#6F7A81', .5))
+    g.box(0, 7.95, Dp, .02, 0, .02, band, 0)
+    genset(63.8, .6)
+    substation(72, 1.5)
     compound_wall([(82, 78), (82, -24), (-70, -24)], 1.8)
     ht_line([(86.5, -30), (86.5, 20), (86.5, 70)])
-    hedgerow((90, -20), (90, 74), 10, 1)
+    hedgerow((92, 14), (92, 74), 6, 1)
     for n, u, v in (('panels', 50, 14), ('panels-right', 72, 16), ('panels-front', 60, 5)):
         anchor(n, *r.at(u, v, .15))
     anchor('roof', *r.at(W - .9, 20))
     anchor('docks', X0 + 3.5 + 8.5 * 5.05, -.6, 3)
     anchor('truck', X0 + 3.5 + 10 * 5.05, B, 3.3)
     world(elev=36, azim=236)
-    frame((14, -8, 5), (72, 40, 13), az=28, pitch=30, lens=50, fill=1.05)
+    frame((15, -10, 4), (75, 40, 13), az=28, pitch=30, lens=50, fill=1.05)
 
 
 def condenser(x, y, w=3.2, d=2.3, h=2.6):
@@ -418,7 +429,7 @@ def sc_coldstore():
     inverters(Face((W + .04, 0), (0, 1), Dp, E), 1.2, 1.7, 3, E)
     compound_wall([(-12, 60), (-12, -17), (74, -17), (74, 60), (-12, 60)], 1.8)
     ht_line([(78, -18), (78, 28), (78, 74)])
-    hedgerow((-16.5, -12), (-16.5, 56), 8, .8), hedgerow((82, -10), (82, 60), 9, 1)
+    hedgerow((-16.5, -12), (-16.5, 56), 8, .8), hedgerow((84, 14), (84, 60), 6, 1)
     anchor('panels', *r.at(24, 8, .15)), anchor('panels-right', *r.at(42, 9, .15))
     anchor('roof', *r.at(12, 8, .15))
     anchor('chambers', 18, -.1, 7.2)
@@ -475,7 +486,7 @@ def sc_textile():
     compound_wall([(-14, B + 14), (-14, -17), (92, -17), (92, B + 14), (-14, B + 14)], 1.8)
     ht_line([(96, -18), (96, 30), (96, 80)])
     anchor('grid', 96, -18, 9)
-    hedgerow((-19, -12), (-19, B + 10), 10, .8), hedgerow((100, -10), (100, B), 10, 1)
+    hedgerow((-19, -12), (-19, B + 10), 10, .8), hedgerow((102, 14), (102, B), 7, 1)
     world(elev=36, azim=236)
     frame((1, -2, 4), (W + 6, B - 8, 9), az=26, pitch=32, lens=50, fill=1.06)
 
@@ -555,7 +566,7 @@ def sc_ricemill():
     inverters(Face((0, -.04), (1, 0), W, E), 38, 1.7, 4, E)
     compound_wall([(-12, 62), (-12, -20), (78, -20), (78, 62), (-12, 62)], 1.8)
     ht_line([(82, -21), (82, 24), (82, 70)])
-    hedgerow((-16.5, -14), (-16.5, 58), 8, .8), hedgerow((87, -10), (87, 60), 9, 1)
+    hedgerow((-16.5, -14), (-16.5, 58), 8, .8), hedgerow((88, 14), (88, 60), 6, 1)
     anchor('panels', *r.at(23, 7, .15)), anchor('panels-left', *r.at(8, 7, .15)), anchor('panels-right', *r.at(40, 7, .15))
     anchor('roof', *r.at(W - 1, 12))
     anchor('mill', 14, 0, 4)

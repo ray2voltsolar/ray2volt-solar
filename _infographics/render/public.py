@@ -151,9 +151,11 @@ def sc_hospital():
     pipes([(2.5, .55, za + .3), (18.6, .55, za + .3)], 1)
     chiller(35.3, 3.0, zb, 2.0, 3.0, 1.7, 1)
     ac_cube(35.6, 7.4, zb), ac_cube(35.6, 9.0, zb)
-    # a small cross on the parapet
-    r = plain('#B03A35', .45)
-    box(10.2, -.05, za + .13, 1.0, .06, .3, r, .005), box(10.55, -.056, za - .22, .3, .06, 1.0, r, .005)
+    # a plain H plate on the parapet
+    v = za - .12
+    box(10.05, -.08, v, 1.3, .08, 1.05, plain('#3F6288', .45), .01)
+    for q in ((10.4, v + .2, .15, .65), (10.85, v + .2, .15, .65), (10.55, v + .45, .3, .15)):
+        box(q[0], -.105, q[1], q[2], .03, q[3], WHITE(), 0)
     # ambulance bay
     f = Face((0, 0, .3), (1, 0), 21.5, 3.3)
     f.box(3.6, 0, 11.2, 2.75, .01, .05, glass_window(), 0)

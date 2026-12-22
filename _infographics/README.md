@@ -5,9 +5,8 @@ folder is published (Jekyll skips folders that start with an underscore).
 
 | File | What it makes |
 |---|---|
-| `iso.py`, `scenes.py` | `python3 _infographics/scenes.py [name…]` writes `images/iso/*.svg` |
+| `render/` | The 3D pictures in `images/r3d`: Blender scenes in Python (see below) |
 | `icons.py` | `images/ig-icons.svg`, used as `<use href="images/ig-icons.svg#name">` |
-| `cta.py` | `images/cta-art.svg`, the art in the navy call-to-action panel |
 | `kit.py` | Python functions that return the HTML for a page |
 | `examples.py` | `scratchpads/examples.html`, one of everything |
 
@@ -38,12 +37,26 @@ working call of each body:
 - **Pictures** `scene(name, alt, pins)`; `callouts(name, alt, [(x%, y%, title, text)])`; `map(focus, only)`
 - **Layout** `<div class="ig-grid">` (add `is-3`, `is-wide-left`, `is-wide-right`); `more(summary, html)` folds the long text away
 
-Icon names are the keys in `icons.py`. Scene names are the files in `images/iso`.
+Icon names are the keys in `icons.py`. Scene names are the files in `images/r3d`.
+
+## 3D pictures
+
+`render/` builds each scene with Blender's Python module (`pip install bpy`) and renders it with Cycles. `lib.py`
+holds the panels, buildings, trees and light; the other files hold the scenes, one `sc_<name>` function each.
+
+```
+python works.py factory --w 1200 --h 900 --s 48 --out out/     # out/factory.png and factory.json (label positions)
+python final.py pictures out/                                   # images/r3d/factory.webp and factory-640.webp
+python final.py labels out/                                     # moves the numbered dots on the pages to match
+python turn.py home factory && python turn.py home factory --pack   # frames for the model visitors can turn
+```
+
+The panels are the subject: keep buildings pale and plain, and the array large, sharp and in the sun.
 
 ## Rules
 
 1. **Never invent a number.** Every figure must already be on the page or in `blog/_SPEC.md`. A curve or split that only shows a shape says "Illustrative" in its subtitle.
-2. Colours have one meaning: `sun` solar, `sky` grid and information, `green` savings and batteries, `coral` diesel and warnings, `navy` your load, `violet` money and finance, `red` danger, `grey` the rest.
+2. Colours have one meaning: `sun` is solar and nothing else, `navy` your load, `sky` grid and information, `green` savings and batteries, `coral` diesel and losses, `red` danger, `grey` the rest. No coloured bands on cards.
 3. No inline `style=`. Positions and widths use the `x0–x100`, `y0–y100`, `w0–w100` classes the kit writes.
 4. Keep legal caveats, sources, forms, ids, `data-` attributes and links. Fold long text with `k.more`; do not delete facts.
 5. One axis per chart, short labels (they must fit a phone), plain words, sentence case.

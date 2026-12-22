@@ -66,7 +66,7 @@ def hybrid_kit(f, k):
         f.box(.45, .95 + i * .46, 1.2, .452, .08, .55, shell, .03)
     f.box(.45, 2.79, 1.2, .16, .08, .55, dark, .03)
     f.box(.9, 2.86, .3, .025, .631, .003, plain('#3FA06B', .4), 0)
-    anchor('battery', *f.at(1.05, 1.9, .64))
+    anchor('battery', *f.at(1.05, 1.9, .64)), anchor('battery-top', *f.at(1.05, 2.6, .64)), anchor('battery-low', *f.at(1.05, 1.2, .64))
     # hybrid inverter
     f.box(k - .02, 1.75, 1.05, 1.2, .07, .32, shell, .06)
     f.box(k + .22, 2.45, .57, .28, .391, .004, dark, 0)
@@ -259,6 +259,7 @@ def sc_home(battery=False, lit=False):
     anchor('street', 3, 18.5, 0)
     anchor('headroom', 7.4, 6.9, 8.4)
     anchor('terrace', 2.6, .5, 6.85)
+    anchor('front', 3.6, 1.5, 6.1)
     anchor('panels-right', 7.3, 2.2, 9.1)
     anchor('panels-back', 5.0, 4.6, 9.65)
     car(1.65, 1.4, -math.pi / 2, '#C9CDD0')
@@ -413,12 +414,13 @@ def school(w=34):
 
 
 def hospital(w=27, d=15):
-    """Four storeys with ribbon windows, a porch and a small cross."""
+    """Four storeys with ribbon windows, a porch and an H plate."""
     m, g = plaster('#EEEDE8', .2), plain('#5E7F86', .5)
     T = block(0, 0, w, d, 4, 3.4, m, bay=3.4, z=.5, ribbon=True, chajja=False, panes=3, win=(2, 1.5))
     f = Face((0, 0, .5), (1, 0), w, 13.6)
     f.box(w / 2 - 2.6, 0, 5.2, 14.9, 0, .5, m, .01)
-    f.box(w / 2 - .9, 11.7, 1.8, .6, .5, .08, g, 0), f.box(w / 2 - .3, 11.1, .6, 1.8, .5, .085, g, 0)
+    f.box(w / 2 - 1.05, 11.05, 2.1, 2.1, .5, .08, plain('#35587A', .5), .01)
+    text('H', 1.75, WHITE(), (w / 2, -.6, .5 + 12.1), depth=.02)
     text('HOSPITAL', .95, g, (w / 2, -.55, 10.6), depth=.03)
     f.box(w / 2 - 4, 3.0, 8, .35, 0, 5, concrete('#D3CFC6', '#B3AEA3'))
     for x in (w / 2 - 3.7, w / 2 + 3.4):

@@ -63,26 +63,22 @@ class Kit:
         return '<div class="ig-legend">%s</div>' % ''.join('<span class="c-%s"><i></i>%s</span>' % (c, esc(t)) for t, c in items)
 
     # ── pictures ───────────────────────────────────────────────────────────
+    def pic(self, name, alt, eager=False, sizes='(max-width: 768px) 92vw, 640px'):
+        """A 3D render from images/r3d, in two widths."""
+        a = '%simages/r3d/%s' % (self.root, name)
+        return '<img src="%s.webp" srcset="%s-640.webp 640w, %s.webp 1200w" sizes="%s" alt="%s" width="1200" height="900" %s>' % (
+            a, a, a, sizes, plain(alt), 'fetchpriority="high"' if eager else 'loading="lazy"')
+
     def scene(self, name, alt, pins=(), eager=False, cls=''):
-        """An isometric scene from images/iso. pins: (x%, y%, title, text[, colour])."""
-        w, h = self.size(name)
+        """A 3D render. pins: (x%, y%, title, text[, colour])."""
         p = ''.join('<span class="ig-pin x%d y%d c-%s"><b>%s</b>%s</span>' % (pc(q[0]), pc(q[1]), q[4] if len(q) > 4 else 'sky', esc(q[2]), esc(q[3])) for q in pins)
-        return '<div class="ig-scene %s"><img src="%simages/iso/%s.svg" alt="%s" width="%d" height="%d" %s>%s</div>' % (
-            cls, self.root, name, plain(alt), w, h, 'fetchpriority="high"' if eager else 'loading="lazy"', p)
+        return '<div class="ig-scene %s">%s%s</div>' % (cls, self.pic(name, alt, eager), p)
 
     def callouts(self, name, alt, items, cls=''):
-        """A scene with numbered dots, keyed to a list. items: (x%, y%, title, text)."""
-        w, h = self.size(name)
+        """A render with numbered dots, keyed to a list. items: (x%, y%, title, text)."""
         d = ''.join('<span class="ig-num x%d y%d">%d</span>' % (pc(q[0]), pc(q[1]), i + 1) for i, q in enumerate(items))
         li = ''.join('<li><b>%s</b><span>%s</span></li>' % (esc(q[2]), esc(q[3])) for q in items)
-        return '<div class="ig-callouts %s"><div class="ig-scene"><img src="%simages/iso/%s.svg" alt="%s" width="%d" height="%d" loading="lazy">%s</div><ol>%s</ol></div>' % (cls, self.root, name, plain(alt), w, h, d, li)
-
-    @staticmethod
-    def size(name):
-        import os
-        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images', 'iso', name + '.svg')
-        m = re.search(r'width="(\d+)" height="(\d+)"', open(p).read(600))
-        return int(m[1]), int(m[2])
+        return '<div class="ig-callouts %s"><div class="ig-scene">%s%s</div><ol>%s</ol></div>' % (cls, self.pic(name, alt), d, li)
 
     # ── tiles, lists, steps ────────────────────────────────────────────────
     def stats(self, items, cls=''):

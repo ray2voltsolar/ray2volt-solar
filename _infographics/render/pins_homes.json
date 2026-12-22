@@ -1,0 +1,36 @@
+{
+ "home": {
+  "pin: Midday": "panels",
+  "pin: Night": "grid",
+  "pin: Two-way meter": "meter",
+  "pin: 3 kW system": "panels",
+  "pin: ₹78,000 grant": "front",
+  "pin: 240 to 300 sq ft": "terrace",
+  "Net investment": "panels-left",
+  "Expected output": "panels-right",
+  "Value of each unit": "meter",
+  "Costs over time": "panels-back",
+  "pin: 3 kW": "panels",
+  "pin: Net meter": "meter"
+ },
+ "home-hybrid": {
+  "pin: 2.6 kWh": "battery-low",
+  "pin: 3.2 kWh": "battery-top",
+  "pin: 1. Loads first": "home",
+  "pin: 2. Battery next": "battery",
+  "pin: 3. Then the grid": "grid",
+  "Solar panels": "panels",
+  "Hybrid inverter": "inverter",
+  "Lithium battery": "battery",
+  "Grid": "grid"
+ },
+ "apartment": {},
+ "town": {},
+ "branch": {
+  "pin: Srikalahasti": "sign",
+  "pin: Tirupati": "panels",
+  "pin: Puttur": "shopfront",
+  "pin: Nagari": "van",
+  "pin: 3 branches": "sign"
+ }
+}

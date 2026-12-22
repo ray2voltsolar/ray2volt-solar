@@ -268,7 +268,7 @@ def main():
             took = time.time() - a
             print('  %02d az %+d  %.0f s' % (i, t.az(i), took), flush=True)
     if not o.check:
-        print('Final frames:  for i in 1 2 3 4 5; do ./r3d.sh turn.py %s; done\nThen:          ./r3d.sh turn.py %s --pack' % ((' '.join(o.names),) * 2))
+        print('Final frames:  for i in 1 2 3 4 5 6; do ./r3d.sh turn.py %s; done\nThen:          ./r3d.sh turn.py %s --pack' % ((' '.join(o.names),) * 2))
 
 
 if __name__ == '__main__':
