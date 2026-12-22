@@ -14,8 +14,8 @@
   "pin: Net meter": "meter"
  },
  "home-hybrid": {
-  "pin: 2.6 kWh": "battery-low",
-  "pin: 3.2 kWh": "battery-top",
+  "pin: 2.6 kWh": "home",
+  "pin: 3.2 kWh": "battery",
   "pin: 1. Loads first": "home",
   "pin: 2. Battery next": "battery",
   "pin: 3. Then the grid": "grid",
