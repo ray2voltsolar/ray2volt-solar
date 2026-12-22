@@ -142,15 +142,21 @@
         parts.forEach(function (part, index) {
             let seenIntro = false;
             let leadsOn = false;
+            let afterEquation = false;
             const extra = [];
             part.items.forEach(function (el) {
                 const count = wordsIn(el);
                 total += count;
                 const isIntro = !seenIntro && el.matches('p:not(.callout)');
                 if (isIntro) seenIntro = true;
-                // "The optimal load is:" needs the line that follows it
-                const keep = isIntro || leadsOn || el.matches(KEEP);
-                leadsOn = keep && el.matches('p, .equation') && /:\s*$/.test(el.textContent);
+                // "The optimal load is:" or "the voltage gain is" needs the line that
+                // follows it, and "where D is the duty cycle" belongs to its equation
+                const follows = afterEquation && el.matches('p') && /^\s*[a-z]/.test(el.textContent);
+                const keep = isIntro || leadsOn || follows || el.matches(KEEP);
+                const isEquation = el.matches('.equation');
+                afterEquation = keep && isEquation;
+                leadsOn = keep && (isEquation ? /:\s*$/.test(el.textContent)
+                    : el.matches('p') && !/[.!?)"'\u201d\u2019]\s*$/.test(el.textContent));
                 if (keep) kept += count;
                 else extra.push(el);
             });
