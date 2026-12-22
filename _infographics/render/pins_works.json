@@ -1,0 +1,22 @@
+{
+  "factory": {
+    "pin: You gain": "panels", "pin: You take on": "inverters", "pin: Same roof": "roof", "pin: Same load data": "panel-board",
+    "pin: Roof": "panels-right", "pin: Machines": "machines", "pin: Grid": "grid", "pin: Exact model": "module",
+    "pin: Grid route": "transformer", "pin: Water outlets": "water", "pin: Robotic brushes": "robot",
+    "pin: Thermal camera": "panels-left", "pin: 100 kW to several MW": "panels-back", "pin: No extra land": "yard"
+  },
+  "warehouse": {
+    "Metal roof": "roof", "Loading docks": "docks", "EV charging": "ev-charger", "Grid supply": "transformer",
+    "pin: MW-scale": "panels", "pin: EV fleets": "ev-van"
+  },
+  "coldstore": {
+    "Insulated roof": "roof", "Four chambers": "chambers", "Compressor plant": "plant-room", "Grid and generator": "generator",
+    "pin: Hot day": "panels", "pin: Compressors": "compressors"
+  },
+  "textile": {
+    "pin: 500 kWp": "panels", "pin: 1,200 to 1,600 kW": "machines", "pin: 100% used": "mill"
+  },
+  "ricemill": {
+    "pin: 22,000 sq ft": "panels", "pin: 60 tonnes a day": "silos", "pin: 250 kVA": "transformer"
+  }
+}

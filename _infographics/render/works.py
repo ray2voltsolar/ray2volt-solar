@@ -57,7 +57,7 @@ class Roof:
         for i in range(n):
             u = u0 + (u1 - u0) * (i + .5) / n
             tube([self.at(u, v, .16), self.at(u, v, .5), self.at(u, v - .2, .5), self.at(u, v - .2, .38)], .035, m)
-        tube([self.at(u1, v, .16), self.at(u1, .1, .16)], .045, m)
+        tube([self.at(u1, v, .16), self.at(self.w - .35, v, .16), self.at(self.w - .35, .1, .16)], .045, m)
         return self.at(u0 + (u1 - u0) * .5, v, .4)
 
 
@@ -75,7 +75,7 @@ def field(a, b, c=.35):
 
 def yard(x0, y0, x1, y1, step=6, m=None):
     """A concrete apron with slab joints and tyre-darkened lanes."""
-    plane(x0, y0, x1, y1, .01, m or concrete('#B3AFA6', '#8D8981'))
+    plane(x0, y0, x1, y1, .01, m or concrete('#A9A59B', '#8B877E'))
     j = plain('#7D7970', .95)
     for i in range(1, int((x1 - x0) / step) + 1):
         plane(x0 + i * step - .03, y0, x0 + i * step + .03, y1, .016, j)
@@ -256,31 +256,33 @@ def sc_factory():
     W, Dp, E = 44, 32, 8
     shed(0, 0, W, Dp, E, 6, doors=((4, 4.5, 4.6), (31, 4.5, 4.6)))
     r = Roof(0, 0, W, Dp, E, 6)
-    ed = r.array((12, 12, 12), (3, 3), .8)
+    ed = r.array((11, 11, 11), (3, 3), .8)
     robot(r, ed[0][0] + .6, r.v0, r.v0 + 3 * 2.3)
-    r.array((12, 12, 12), (6,), 1.0, back=True)
+    r.array((11, 11, 11), (6,), 1.0, back=True)
     anchor('water', *r.water(6))
     shed(4, 40, 36, 20, 7, 6, doors=((14, 4.5, 4.6),))
     q = Roof(4, 40, 36, 20, 7, 6)
     q.array((9, 9, 9), (4,), .5)
+    anchor('panels-back', *q.at(18, 5, .15))
     f = Face((0, -.04), (1, 0), W, E)
     inverters(f, 37.2, 1.7, 3, E)
     truck(9, -7.5, math.pi, stripe='#5D6B78')
     compound_wall([(-9, 66), (-9, -13), (6, -13)], 1.8)
     compound_wall([(16, -13), (56, -13), (56, 66), (-9, 66)], 1.8)
-    substation(49.6, 6)
-    ht_line([(61, -14), (61, 32), (61, 78)])
-    water_tank(47.5, 20, .3, .9, 1.7), water_tank(49.8, 20, .3, .9, 1.7)
-    box(46.2, 18.8, 0, 5, 2.4, .3, concrete())
+    truck(24, -9.5, 0)
+    substation(47.6, -2)
+    ht_line([(53.6, -10), (53.6, 30), (59, 78)])
+    water_tank(47.5, 11, .3, .9, 1.7), water_tank(49.8, 11, .3, .9, 1.7)
+    box(46.2, 9.8, 0, 5, 2.4, .3, concrete())
     hedgerow((-14, -8), (-14, 62), 9, .8), hedgerow((66, -6), (66, 70), 9, 1)
     for n, u, v in (('panels', 22, 8), ('panels-left', 8, 9), ('panels-right', 37, 9), ('module', 30, 4)):
         anchor(n, *r.at(u, v, .15))
     anchor('roof', *r.at(43.3, 12))
     anchor('machines', 33, 0, 2.6)
     anchor('yard', 22, -7, 0)
-    anchor('grid', 61, -14, 9)
+    anchor('grid', 53.6, -10, 8.8)
     world(elev=36, azim=236)
-    frame((0, -2, 5), (W, 30, 10.5), az=26, pitch=31, lens=50, fill=.98, up=-.01)
+    frame((0, -5, 4), (51, 30, 10.5), az=26, pitch=31, lens=50, fill=1.03)
 
 
 def ev_bay(x, y):
@@ -300,6 +302,7 @@ def ev_bay(x, y):
     anchor('ev-charger', x + 3.3, y + 6.2, 1.6)
     car(x + 1.65, y + 2.9, math.pi / 2, '#D5D8DA')
     truck(x + 8.1, y + 2.6, math.pi / 2, L=5.2)
+    anchor('ev-van', x + 8.1, y + 2.6, 2.8)
 
 
 def sc_warehouse():
@@ -321,9 +324,9 @@ def sc_warehouse():
     for i, s in ((7, None), (10, '#5D6B78'), (12, None), (13, '#8A9298')):
         truck(X0 + 3.5 + i * 5.05, B, -math.pi / 2, stripe=s)
     truck(20, -15.5, 0, stripe='#5D6B78', L=8.6)
-    ev_bay(64, -2)
-    genset(66, 13, rot=False)
-    substation(66.5, 20)
+    ev_bay(62.5, -11)
+    genset(65, 1.5)
+    substation(73.5, 4)
     compound_wall([(82, 78), (82, -24), (-70, -24)], 1.8)
     ht_line([(86.5, -30), (86.5, 20), (86.5, 70)])
     hedgerow((90, -20), (90, 74), 10, 1)
@@ -333,7 +336,7 @@ def sc_warehouse():
     anchor('docks', X0 + 3.5 + 8.5 * 5.05, -.6, 3)
     anchor('truck', X0 + 3.5 + 10 * 5.05, B, 3.3)
     world(elev=36, azim=236)
-    frame((10, -6, 5), (72, 46, 13), az=28, pitch=30, lens=50, fill=1.0)
+    frame((14, -8, 5), (72, 40, 13), az=28, pitch=30, lens=50, fill=1.05)
 
 
 def condenser(x, y, w=3.2, d=2.3, h=2.6):
@@ -411,7 +414,7 @@ def sc_coldstore():
     anchor('compressors', ox + 6, 8, 3.2)
     anchor('plant-room', ox + 6.5, 14.5, 3)
     genset(ox + 1.5, 0)
-    substation(ox + 9.5, 1)
+    substation(ox + 7, -9)
     inverters(Face((W + .04, 0), (0, 1), Dp, E), 1.2, 1.7, 3, E)
     compound_wall([(-12, 60), (-12, -17), (74, -17), (74, 60), (-12, 60)], 1.8)
     ht_line([(78, -18), (78, 28), (78, 74)])
@@ -421,7 +424,7 @@ def sc_coldstore():
     anchor('chambers', 18, -.1, 7.2)
     anchor('docks', 28, -.5, 3)
     world(elev=36, azim=236)
-    frame((1, -3, 4), (60, 33, 11.2), az=27, pitch=31, lens=50, fill=1.0)
+    frame((1, -3, 4), (63, 33, 11.2), az=27, pitch=31, lens=50, fill=1.03)
 
 
 def sc_textile():
@@ -460,11 +463,12 @@ def sc_textile():
     anchor('machines', W + 3.5, 24, 5)
     anchor('mill', 30, 0, 4)
     bale = plain('#DCD7C9', .9)
-    stack(66, 8.5, 6, 3, 4, (1.5, 1.05, .75), bale, taper=False)
-    stack(66, 13.5, 6, 3, 3, (1.5, 1.05, .75), bale, taper=False)
-    anchor('bales', 70, 10, 3)
-    truck(70.5, 2.5, math.pi, stripe='#5D6B78')
+    stack(64.5, 9, 5, 3, 4, (1.5, 1.05, .75), bale, taper=False)
+    stack(64.5, 14, 5, 3, 3, (1.5, 1.05, .75), bale, taper=False)
+    anchor('bales', 68, 10, 3)
+    truck(66.6, 3.2, -math.pi / 2, stripe='#5D6B78')
     truck(13, -8, math.pi)
+    truck(27, -11, 0, L=8.6)
     inverters(Face((0, -.04), (1, 0), W, E), 54.8, 1.7, 4, E)
     substation(82, 12)
     genset(81, 20, rot=True)
@@ -473,7 +477,7 @@ def sc_textile():
     anchor('grid', 96, -18, 9)
     hedgerow((-19, -12), (-19, B + 10), 10, .8), hedgerow((100, -10), (100, B), 10, 1)
     world(elev=36, azim=236)
-    frame((1, -2, 4), (W, B - 8, 9), az=26, pitch=32, lens=50, fill=1.0)
+    frame((1, -2, 4), (W + 6, B - 8, 9), az=26, pitch=32, lens=50, fill=1.06)
 
 
 def silo(x, y, r=3.4, h=9.5):
@@ -527,26 +531,27 @@ def sc_ricemill():
     shed(2, 33, 40, 20, 7, 7, doors=((14, 4.5, 4.6),), vents=False)
     q = Roof(2, 33, 40, 20, 7, 7)
     q.array((10, 10, 10), (4,), .4)
-    for i, (x, y) in enumerate(((53, 24), (61, 24), (69, 24))):
+    for i, (x, y) in enumerate(((52, 22), (60, 22), (68, 25))):
         silo(x, y)
-    elevator(57, 18.6, 14, [(53, 24, 11.4), (61, 24, 11.4)])
-    anchor('silos', 61, 21, 7)
-    anchor('elevator', 57, 18.6, 13)
+    elevator(56, 16.4, 14, [(52, 22, 11.4), (60, 22, 11.4)])
+    anchor('silos', 59, 19, 7)
+    anchor('elevator', 56, 16.4, 13)
     # paddy drying floor, heaps and jute sacks
-    plane(50, -14, 74, 9, .024, concrete('#C1BCB0', '#A09A8D'))
-    heap = field('#B99A5E', '#CDB277', 4)
-    plane(60.5, -12.5, 73, -3.5, .035, heap)
-    lathe([(2.6, 0), (2.0, .35), (1.2, .85), (.5, 1.2), (.05, 1.32)], heap, 40, (70, 4.5, .03))
-    lathe([(2.1, 0), (1.6, .3), (.9, .75), (.05, 1.05)], heap, 40, (65.3, 5.6, .03))
-    jute = plaster('#B79E77', .5)
-    stack(50.5, 4.2, 6, 4, 7, (1.0, .62, .3), jute)
-    stack(50.5, -.6, 6, 4, 6, (1.0, .62, .3), jute)
-    stack(50.5, -5.4, 6, 4, 4, (1.0, .62, .3), jute)
-    anchor('sacks', 53.5, .6, 1.8)
-    anchor('paddy', 68, 4, 1)
-    truck(33, -9, math.pi, body='#E4E2DA')
-    genset(50.6, 12)
-    substation(70, 12)
+    plane(48, -14, 74, 3, .024, concrete('#C1BCB0', '#A09A8D'))
+    heap = field('#A8926A', '#BBA680', 4)
+    plane(56, -12.5, 71, -5.5, .035, heap)
+    for i in range(24):                              # raked lines in the drying paddy
+        bar((56.3 + i * .62, -12.3, .04), (56.3 + i * .62, -5.7, .04), .3, heap, .07)
+    for x, y, q in ((57.6, -1.6, 1.0), (62.4, -1.2, .85), (66.6, -1.4, .95)):
+        lathe([(2.5 * q, 0), (2.1 * q, .3 * q), (1.3 * q, .85 * q), (.6 * q, 1.27 * q), (.05, 1.45 * q)], heap, 40, (x, y, .03))
+    jute = plaster('#A99676', .5)
+    for x, y, n in ((48.6, 4.4, 8), (48.6, -1.2, 8), (48.6, -6.8, 6), (35.5, -9.2, 7)):
+        stack(x, y, 6, 6, n, (1.0, .62, .3), jute, taper=False)
+    anchor('sacks', 51.5, .8, 2.6)
+    anchor('paddy', 62.4, -1.2, 1)
+    truck(28.5, -8.4, math.pi, body='#E4E2DA')
+    genset(57, 7.5)
+    substation(66, 11)
     inverters(Face((0, -.04), (1, 0), W, E), 38, 1.7, 4, E)
     compound_wall([(-12, 62), (-12, -20), (78, -20), (78, 62), (-12, 62)], 1.8)
     ht_line([(82, -21), (82, 24), (82, 70)])
@@ -555,7 +560,7 @@ def sc_ricemill():
     anchor('roof', *r.at(W - 1, 12))
     anchor('mill', 14, 0, 4)
     world(elev=36, azim=236)
-    frame((0, -4, 4), (60, 28, 11), az=26, pitch=31, lens=50, fill=1.0)
+    frame((0, -4, 4), (62, 28, 11), az=26, pitch=31, lens=50, fill=1.05)
 
 
 if __name__ == '__main__':

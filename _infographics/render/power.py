@@ -69,7 +69,7 @@ def land(z=-.03):
         k.link(a, h.inputs[0])
         h.inputs[1].default_value = .62
         k.link(h.outputs[0], m.inputs[2])
-        hazed(k, k.ramp(m.outputs[0], [(.38, '#A38C6A'), (.47, '#93835F'), (.55, '#777650'), (.68, '#5B6339')]))
+        hazed(k, k.ramp(m.outputs[0], [(.36, '#8C7855'), (.44, '#7A704C'), (.52, '#5F6340'), (.64, '#48522E')]), 2200, '#93A2A4', .5)
         k.set(Roughness=1)
         k.bump(k.noise(7, 8, .8), .5, .05)
         return k.m
@@ -103,7 +103,13 @@ def ridges(y=1500, h=150, seed=4, x0=-3200, x1=3200):
         k.link(k.noise(.012, 9, .7), n.inputs[0])
         n.inputs[1].default_value = .5
         k.link(n.outputs[0], z.inputs[2])
-        hazed(k, k.ramp(z.outputs[0], [(.25, '#5F6B45'), (.6, '#6E7450'), (.8, '#8D7C62'), (.95, '#64704C')]), 4200, '#A9BCCB', .8)
+        rock = k.ramp(z.outputs[0], [(.3, '#46532F'), (.62, '#565B3A'), (.84, '#7D6A50'), (1.0, '#4C5835')])
+        scrub = k.n('ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY')
+        scrub.inputs[0].default_value = .85
+        k.link(rock, scrub.inputs[6])
+        k.link(k.ramp(k.noise(.045, 10, .78), [(.38, .35), (.62, 1.0)]), scrub.inputs[7])
+        hazed(k, scrub.outputs[2], 4400, '#8AA3B8', .9)
+        k.bump(k.noise(.03, 9, .75), 1, 14)
         k.set(Roughness=1)
         return k.m
     N, M = 260, 34
@@ -116,6 +122,7 @@ def ridges(y=1500, h=150, seed=4, x0=-3200, x1=3200):
             t = max(0, min(1, (d + spur) / 620))
             t = t * t * (3 - 2 * t)
             t = t * .72 + (.28 if t > .8 else .28 * max(0, (t - .62) / .18))
+            t *= min(1, d / 260)
             z = h * crest * t + 9 * t * mn.noise(Vector((x / 60, d / 60, seed)))
             V.append((x, y + d, max(z, -1) - 1))
     for j in range(M):
@@ -137,6 +144,14 @@ def scatter(n, x0, x1, y0, y1, kinds=('neem', 'mango', 'neem', 'bush'), s=(.8, 1
         pts.append((x, y))
         k = random.choice(kinds)
         tree(x, y, k, random.uniform(*s) * (1.6 if k == 'bush' else 1))
+
+
+def belt(y0, y1, x0, x1, n):
+    """Scrub and trees thinning out towards the hills."""
+    for _ in range(n):
+        y = y0 + (y1 - y0) * random.random() ** 1.5
+        k = random.choice(('neem', 'mango', 'neem', 'mango', 'bush', 'palm'))
+        tree(random.uniform(x0, x1), y, k, random.uniform(.9, 1.7) * (2.6 if k == 'bush' else 1))
 
 
 def table_mesh(cols=14, high=2, tilt=14, front=.7):
@@ -530,14 +545,15 @@ def sc_solarfarm():
     ys = [-20 + i * 7.6 for i in range(30)]
     road_y = ys[8]
     ys = [y for y in ys if y != road_y]
-    field(9, ys, 14, 14)
+    field(9, ys, 14, 14, lambda x, y: x > -10 and 8 < y < 20)
+    station(-3.5, 12.6)
     g = gravel()
     plane(10.2, -60, 14.6, 215, .0, g), plane(-240, road_y - .4, 10.2, road_y + 4.0, .0, g)
     for i in range(4):
         plane(9 - (i + 1) * 4 * 16.63 - 4.6 - i * 4.2, -60, 9 - (i + 1) * 4 * 16.63 - .6 - i * 4.2, 212, -.01, g)
     fence([(17, -45), (17, 218)])
     scatter(26, 21, 60, 5, 215, ('neem', 'bush', 'mango', 'bush'), (.7, 1.3))
-    scatter(150, -420, 200, 232, 420, ('neem', 'mango', 'neem', 'palm'), (.9, 1.6))
+    belt(232, 1150, -760, 420, 1300)
     tufts(6, -20, 24, 60, 2600, [(9.9, -90, 14.8, 90)], 1.5)
     ridges(1300, 118)
     anchor('panels', -8, 8, 1.6)
@@ -558,16 +574,16 @@ def sc_openaccess():
     for i in range(3):
         lathe([(3.4, 0), (3.4, 13), (.4, 15.5)], plain('#C6CBCD', .4, .5), 28, (-26 + i * 8.2, 280, 0))
     plane(-190, 244, 10, 304, .0, concrete('#B7B0A2', '#958D7F'))
-    a = [pylon(26, 100, .55), pylon(-28, 172, .55), pylon(-66, 243, .4, .95)]
+    a = [pylon(8, 101, .5), pylon(-32, 172, .5), pylon(-68, 243, .4, .95)]
     for p, q in zip(a, a[1:]):
         wires(p, q, 2.6, .05)
-    station(31, 91)
+    station(12, 91)
     for i in range(3):
-        sagline((36.5 + i * .5, 92, 2.6), a[0][i * 2 + 1], .8, .03)
+        sagline((17.25 + i * .5, 92, 2.6), a[0][i * 2 + 1], .8, .03)
     scatter(130, -330, 120, 104, 240, ('neem', 'bush', 'mango', 'bush', 'palm'), (.8, 1.4), [(-90, 98, 48, 172), (-190, 215, 12, 250)])
-    scatter(90, -480, 160, 318, 460, ('neem', 'mango', 'palm'), (1, 1.7))
+    belt(318, 1300, -900, 420, 1200)
     ridges(1500, 125, 6)
-    anchor('panels', 0, 10, 1.6), anchor('grid', -28, 172, 22), anchor('factory', -100, 262, 10)
+    anchor('panels', 0, 10, 1.6), anchor('grid', -32, 172, 22), anchor('factory', -100, 262, 10)
     world(elev=34, azim=236)
     camera((-2, 26, 3), 58, 24, 11, 35)
 

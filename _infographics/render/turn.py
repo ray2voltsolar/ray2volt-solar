@@ -24,10 +24,12 @@ ARC, FRAMES = 60, 25                      # degrees each side of the front, fram
 FILES = ('homes', 'works', 'public')      # looked through in this order for sc_<model>
 
 # Per model, where the defaults do not suit: pitch, lens, fill (share of the width the array may take at its widest),
+# only (x0, y0, x1, y1: swing round the modules in this rectangle, where a scene has several arrays),
 # up (where the array centre sits above the middle of the picture, as a share of the width), and
 # hide (circles x, y, radius on the ground whose contents are left out).
-LOOK = dict(pitch=27, lens=50, fill=.8, up=.06, hide=())
+LOOK = dict(pitch=27, lens=50, fill=.7, up=.075, only=(-1e4, -1e4, 1e4, 1e4), hide=())
 MODELS = {
+    'factory': dict(fill=.88, up=.03, only=(-5, -5, 47, 34)),   # the front shed
 }
 
 
@@ -58,7 +60,7 @@ class Swing:
         find(name)()
         self.scene = lib.bpy.context.scene
         lib.bpy.context.view_layer.update()
-        self.mods = [o for o in self.scene.objects if o.data and o.data.name == 'module']
+        self.mods = [o for o in self.scene.objects if o.data and o.data.name == 'module' and self.inside(o)]
         if not self.mods:
             sys.exit('%s has no modules to turn round' % name)
         half = [(x, y) for x in (-lib.PW / 2, lib.PW / 2) for y in (-lib.PL / 2, lib.PL / 2)]
@@ -68,6 +70,10 @@ class Swing:
         self.centre = (self.lo + self.hi) / 2
         self.dist = self.fit()
         self.gone = self.clear()
+
+    def inside(self, o):
+        x0, y0, x1, y1 = self.look['only']
+        return x0 < o.matrix_world.translation.x < x1 and y0 < o.matrix_world.translation.y < y1
 
     def az(self, i):
         return ARC - 2 * ARC * i / (FRAMES - 1)

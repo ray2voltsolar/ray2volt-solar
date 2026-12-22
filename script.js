@@ -408,12 +408,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // ──────────────────────────────────────────────────────────
     // 1c. Phone action bar: WhatsApp or ask for a quote with a thumb.
     //     It shows once the first screen has gone by, and steps aside for
-    //     forms and the footer. Pages with their own floating buttons skip it.
+    //     forms and the footer. It replaces a page's floating button on phones.
     // ──────────────────────────────────────────────────────────
     if ('IntersectionObserver' in window &&
         document.querySelector('.footer') &&
-        document.documentElement.lang === 'en' &&
-        !document.querySelector('.floating-whatsapp')) {
+        document.documentElement.lang === 'en') {
         const bar = document.createElement('nav');
         const here = location.pathname.split('/').pop();
         const inBlog = /\/blog\//.test(location.pathname);

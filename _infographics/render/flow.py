@@ -147,26 +147,28 @@ def business(state, battery=False):
     tube([(gx + 4.0, gy + .85, 2.2), (gx + 4.0, gy + .85, 3.2), (gx + 4.25, gy + .85, 3.4)], .09, plain('#6E7174', .5, .6), 10)
     anchor('generator', gx + 2.3, gy, 1.4)
     if battery:
-        bx, by = X + 5.6, -4.2
-        box(bx - .3, by - .3, 0, 6.7, 3.0, .25, concrete())
-        box(bx, by, .3, 6.1, 2.4, 2.6, white, .05)
-        b = Face((bx, by, .3), (1, 0), 6.1, 2.6)
-        for i in range(4):
-            b.box(.2 + i * 1.44, .15, 1.36, 2.25, .002, .03, plain('#E3E6E6', .4), .012)
-            b.box(1.4 + i * 1.44, 1.0, .05, .4, .034, .04, plain('#55606A', .4), .005)
-        b.box(0, 2.42, 6.1, .06, .034, .005, plain('#2E8B57', .4), 0)
-        anchor('battery', bx + 3, by, 1.6)
-    transformer(X + 6.6, 11.0)
-    anchor('transformer', X + 7.9, 11.0, 4.2)
-    truck(24.5, -6.2, math.pi, stripe='#5D6B78')
-    treeline(38, 110, -40, 110, 60)
+        bx, by = X + 5.0, -4.5
+        box(bx - .25, by - .25, 0, 3.9, 2.7, .25, concrete())
+        box(bx, by, .3, 3.4, 2.2, 2.4, white, .05)
+        b = Face((bx, by, .3), (1, 0), 3.4, 2.4)
+        for i in range(3):
+            b.box(.14 + i * 1.05, .15, 1.0, 2.0, .002, .03, plain('#E3E6E6', .4), .012)
+            b.box(1.0 + i * 1.05, .95, .05, .4, .034, .04, plain('#55606A', .4), .005)
+        b.box(.03, 2.24, 3.34, .06, .034, .005, plain('#2E8B57', .4), 0)
+        anchor('battery', bx + 1.7, by, 1.5)
+    transformer(X + 5.6, 11.0)
+    anchor('transformer', X + 6.9, 11.0, 4.2)
+    compound_wall([(-30, 31), (66, 31)], 1.8, plaster('#D9D4CA', .4))
+    for i in range(16):
+        obj(tree_mesh('bush', i % 3), (14 + i * 3.1, 29.6 + .3 * math.sin(i * 2), .02), (0, 0, i), 1.2 + .25 * math.sin(i * 5))
+    treeline(70, 120, -40, 110, 40)
     hills()
 
 
 def sc_flow_business_noon():
     business('noon', True)
     light('noon', 220)
-    frame((22.5, 0, 1.5), (46.5, 8.5, 8), az=27, pitch=29, lens=50, fill=.98)
+    frame((22.5, 0, 1.5), (46.5, 8.5, 8), az=27, pitch=29, lens=50, fill=.945, up=.012)
 
 
 if __name__ == '__main__':

@@ -567,11 +567,11 @@ def sc_branch():
     font = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
     if os.path.exists(font):
         os.environ.setdefault('R3D_FONT', font)
-    W, Dp, F, z0 = 12.4, 9.6, 3.4, .3
+    W, Dp, F, z0 = 12.4, 12.4, 3.3, .3
     ground()
     road(-17, -9.6)
     plane(-60, -9.45, 80, -7.8, .02, tiles_floor('#A9A49B', .3))
-    plane(-2.5, -7.8, 17.5, 13, .012, tiles_floor('#B9B3A8', .5))
+    plane(-2.5, -7.8, 17.5, 15.4, .012, tiles_floor('#B9B3A8', .5))
     m, c, ch = plaster('#EBE8E1', .22), plaster('#8F8D88', .25), concrete('#D3CFC6', '#B3AEA3')
     fr = plain('#33383C', .4, .4)
     box(-.15, -.15, 0, W + .3, Dp + .3, z0, concrete('#A9A49A', '#837E75'))
@@ -595,41 +595,41 @@ def sc_branch():
             ac_unit(s, 3.9, F + .6), ac_unit(s, 7.9, F + .6)
     # sign band over the shopfront
     f.box(-.02, 2.84, W + .04, .86, 0, .55, plain('#2B3A46', .45), .015)
-    text('Ray2Volt Solar', .56, WHITE(), (W / 2, -.565, z0 + 3.27), depth=.012)
+    text('Ray2Volt Solar', .72, WHITE(), (W / 2, -.565, z0 + 3.25), depth=.012)
     T = z0 + H
     box(-.25, -.45, T - .02, W + .5, Dp + .7, .18, ch, .015)
     plane(0, 0, W, Dp, T + .165, concrete('#C2BDB3', '#9A948A'))
     parapet(0, 0, W, Dp, T + .16, .7, m, ch, .16)
     T += .165
-    g = Face((8.6, 7.0, T), (1, 0), 3.2, 2.4)
+    g = Face((8.6, 9.8, T), (1, 0), 3.2, 2.4)
     wall(g, [(.4, .05, .95, 2.0)], c), g.box(.4, .05, .95, 2.0, -.1, .05, WOOD())
-    wall(Face((11.8, 7.0, T), (0, 1), 2.4, 2.4), [], c), wall(Face((8.6, 9.4, T), (0, -1), 2.4, 2.4), [], c), wall(Face((11.8, 9.4, T), (-1, 0), 3.2, 2.4), [], c)
-    box(8.4, 6.8, T + 2.4, 3.6, 2.8, .14, ch), water_tank(10.4, 8.2, T + 2.54, .55, 1.2)
-    p = raised_array(.5, .5, T, 10, 3, 13, 1.35)
-    van(6.2, -4.6, math.pi, '#ECEDEB')
-    scooter(12.2, -3.2, math.pi / 2 + .1), scooter(13.2, -3.2, math.pi / 2 - .05, '#8B8F92')
+    wall(Face((11.8, 9.8, T), (0, 1), 2.4, 2.4), [], c), wall(Face((8.6, 12.2, T), (0, -1), 2.4, 2.4), [], c), wall(Face((11.8, 12.2, T), (-1, 0), 3.2, 2.4), [], c)
+    box(8.4, 9.6, T + 2.4, 3.6, 2.8, .14, ch), water_tank(9.4, 11, T + 2.54, .62, 1.6), water_tank(11, 11, T + 2.54, .62, 1.6)
+    p = raised_array(.44, .4, T, 10, 4, 13, 1.35)
+    van(5.4, -3.5, math.pi, '#ECEDEB')
+    scooter(12.0, -2.9, math.pi / 2 + .1), scooter(13.0, -2.9, math.pi / 2 - .05, '#8B8F92')
     for x in (.3, 8.65, 11.7):
         pot(x, -.65, .012, 1.15)
-    anchor('panels', *p), anchor('sign', W / 2, -.6, z0 + 3.27), anchor('van', 6.2, -5.4, 1.4), anchor('shopfront', 4.5, 0, 1.6)
-    anchor('door', 10.1, 0, 1.7), anchor('headroom', 10.2, 7, T + 1.6), anchor('office', 6.2, 0, 5.4)
+    anchor('panels', *p), anchor('sign', W / 2, -.6, z0 + 3.27), anchor('van', 5.4, -4.3, 1.3), anchor('shopfront', 4.5, 0, 1.6)
+    anchor('door', 10.1, 0, 1.7), anchor('headroom', 10.2, 9.8, T + 3), anchor('office', 6.2, 0, 5.4)
     # neighbours along the same street
     w = plaster('#D6CFC1', .45)
     R = block(-17, .5, 12.5, 10, 2, 3.2, w, bay=3.2)
     water_tank(-7, 8, R)
     R = block(20.5, .5, 12, 10, 1, 3.4, plaster('#CEC8BC', .45), bay=3.2)
     water_tank(30, 8, R)
-    compound_wall([(-2.6, 13.2), (17.6, 13.2), (17.6, .5)], 1.7, w), compound_wall([(-2.6, .5), (-2.6, 13.2)], 1.7, w)
-    plane(-90, 16.5, 110, 21, .0, asphalt())
+    compound_wall([(-2.6, 15.4), (17.6, 15.4), (17.6, .5)], 1.7, w), compound_wall([(-2.6, .5), (-2.6, 15.4)], 1.7, w)
+    plane(-90, 17.5, 110, 22, .0, asphalt())
     far_houses([(-28, 24, 11, 9, 2), (-13, 24, 11, 9, 2), (1, 25, 11, 9, 1), (15, 24, 11, 9, 2), (30, 24, 11, 9, 2), (-36, 42, 11, 9, 2), (-20, 42, 11, 9, 1), (-4, 43, 12, 9, 2), (12, 43, 11, 9, 2), (28, 42, 11, 9, 1)])
-    for x, y, k, q in ((-4, 15, 'neem', .9), (7.5, 23, 'mango', .8), (18.8, 15, 'neem', .85), (13.4, 24, 'palm', 1), (-15, 38, 'mango', 1), (8.8, 38, 'neem', 1), (25.5, 38, 'palm', 1.1), (-1.5, 38, 'palm', 1.1)):
+    for x, y, k, q in ((-4.4, 14.5, 'neem', .9), (7.5, 23, 'mango', .8), (18.8, 15, 'neem', .85), (13.4, 24, 'palm', 1), (-15, 38, 'mango', 1), (8.8, 38, 'neem', 1), (25.5, 38, 'palm', 1.1), (-1.5, 38, 'palm', 1.1)):
         tree(x, y, k, q)
-    e = power_pole(-3.6, -8.4, 8, math.pi / 2)
-    for p, q in zip(e, power_pole(-38, -8.4, 8, math.pi / 2)):
+    e = power_pole(-19, -8.4, 8, math.pi / 2)
+    for p, q in zip(e, power_pole(-52, -8.4, 8, math.pi / 2)):
         sagline(p, q, .7)
     treeline(58, 130, -110, 120, 90)
     hills()
     world(elev=36, azim=236)
-    frame((-.4, -6, 0), (12.8, 9.6, 11), az=24, pitch=26, lens=50, fill=.98)
+    frame((-.2, -4.0, .4), (12.6, 9.4, 10.8), az=24, pitch=28, lens=55, fill=.97)
 
 
 if __name__ == '__main__':

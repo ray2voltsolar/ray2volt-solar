@@ -347,7 +347,7 @@ class Kit:
         sy = n1(H * .42)
         o += '<text class="ig-seaname" x="%s" y="%s" text-anchor="middle" transform="rotate(-90 %s %s)">Bay of Bengal</text>' % (n1(W - 12), sy, n1(W - 12), sy)
         leg = '<div class="ig-legend"><span class="c-red"><i></i>Registered office</span><span class="c-sun"><i></i>Branch</span><span class="c-sky"><i></i>%s</span></div>' % ('This page' if focus and not any(T[q][2] for q in focus if q in T) else 'Towns we work in')
-        return '<div class="ig-map" role="img" aria-label="%s"><svg viewBox="0 0 %d %d" aria-hidden="true">%s</svg></div>%s' % (plain(alt), W, H, o, leg)
+        return '<div class="ig-map" role="img" aria-label="%s"><svg viewBox="-24 0 %d %d" aria-hidden="true">%s</svg></div>%s' % (plain(alt), W + 24, H, o, leg)
 
 
 # ── editing pages ──────────────────────────────────────────────────────────
