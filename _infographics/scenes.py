@@ -655,7 +655,7 @@ def sc_branch(s):
     def sign():
         s.left(7.24, 3.2, 10.2, 5.75, 7.0, '#FFFFFF', stroke=GOLD, sw=1.6)
         a, b = s.p(6.7, 7.25, 6.1)
-        s.w('<text transform="matrix(1 .5 0 1 %s %s)" text-anchor="middle" font-family="Google Sans Flex,Arial,sans-serif" font-size="13" font-weight="800" fill="#0277BD">RAY2VOLT</text>' % (f(a), f(b)))
+        s.w('<text transform="matrix(1 .5 0 1 %s %s)" text-anchor="middle" font-family="Google Sans Flex,Arial,sans-serif" font-size="13" font-weight="700" fill="#0277BD">RAY2VOLT</text>' % (f(a), f(b)))
     s.add(3.2, 7.21, 10.2, 7.26, sign)
     s.truck(11.4, 9, GOLD); s.car(3, 9.4, BLUE); s.tree(13.6, 3, .9); s.tree(16.2, 6, .8); s.bush(12.6, 6.8, .45)
     s.person(7.6, 9.4, shirt=BLUE); s.person(8.7, 9.9, shirt=ORANGE); s.person(9.7, 9.3, shirt=GOLD, helmet=None)
