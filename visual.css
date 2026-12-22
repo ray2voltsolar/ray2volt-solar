@@ -1491,3 +1491,5 @@ body :is(.simple-quote-section, .thank-you-section, .ci-thank-you-section, .clai
 
 /* The back-to-top button sits above the WhatsApp button, not under it */
 body:has(.floating-whatsapp) .scroll-to-top { bottom: 6.25rem; }
+.split .form-control { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.split .form-group { min-width: 0; }
