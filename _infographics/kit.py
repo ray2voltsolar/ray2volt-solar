@@ -231,7 +231,7 @@ class Kit:
                     y -= h
                     r = min(5, h) if j == len(parts) - 1 else 0
                     if h > 0:
-                        o += '<path class="ig-col" fill="%s" d="M%s %sv%sq0 -%s %s -%sh%sq%s 0 %s %sv%sz"><title>%s</title></path>' % (HEX[v[1]], n1(x), n1(y + h), n1(-(h - r)), n1(r), n1(r), n1(r), n1(bw - 2 * r), n1(r), n1(r), n1(r), n1(h - r - (2 if j else 0)), plain('%s %s' % (q[0], v[2] or q[2])))
+                        o += '<path class="ig-col" fill="%s" d="M%s %sv%sq0 -%s %s -%sh%sq%s 0 %s %sv%sz"><title>%s</title></path>' % (HEX[v[1]], n1(x), n1(y + h - (2 if j else 0)), n1(-(h - r - (2 if j else 0))), n1(r), n1(r), n1(r), n1(bw - 2 * r), n1(r), n1(r), n1(r), n1(h - r - (2 if j else 0)), plain('%s %s' % (q[0], v[2] or q[2])))
                 o += '<text class="ig-val" x="%s" y="%s" text-anchor="middle">%s</text>' % (n1(x + bw / 2), n1(y - 8), esc(q[2]))
                 for li, part in enumerate(str(q[0]).split('|')):
                     o += '<text class="ig-lab" x="%s" y="%s" text-anchor="middle">%s</text>' % (n1(x + bw / 2), H - B + 18 + li * 15, esc(part))
@@ -296,16 +296,16 @@ class Kit:
             used = [min(a, b) for a, b in zip(sun, ld)]
             o = '<rect x="%s" y="%s" width="%s" height="%s" class="ig-night"/><rect x="%s" y="%s" width="%s" height="%s" class="ig-night"/>' % (L, T, n1(X(12) - L), H - T - B, n1(X(36)), T, n1(X(48) - X(36)), H - T - B)
             o += '<polygon points="%s %s" fill="var(--ig-sky)" opacity=".16"/>' % (pts(ld), base)
-            o += '<polygon points="%s %s" fill="var(--ig-sun)" opacity=".42"/>' % (pts(sun), base)
-            o += '<polygon points="%s %s" fill="var(--ig-green)" opacity=".75"/>' % (pts(used), base)
+            o += '<polygon points="%s %s" fill="var(--ig-sun)" opacity=".3"/>' % (pts(sun), base)
+            o += '<polygon points="%s %s" fill="var(--ig-sun)" opacity=".9"/>' % (pts(used), base)
             o += '<polyline class="ig-line" pathLength="100" points="%s" stroke="var(--ig-sun)"/><polyline class="ig-line" pathLength="100" points="%s" stroke="var(--ig-navy)"/>' % (pts(sun[12:37]) if False else ' '.join('%s,%s' % (n1(X(i)), n1(Y(sun[i]))) for i in range(12, 37)), pts(ld))
             o += '<path class="ig-base" d="M%s %sH%s"/>' % (L, H - B, W - R)
             for h, t in ((0, '12 am'), (6, '6 am'), (12, 'Noon'), (18, '6 pm'), (24, '12 am')):
                 o += '<text class="ig-lab" x="%s" y="%s" text-anchor="%s">%s</text>' % (n1(X(h * 2)), H - 12, 'start' if h == 0 else 'end' if h == 24 else 'middle', t)
             return o
-        leg = [(names[0], 'green'), (names[1], 'navy'), ('Bought from the grid', 'sky')]
+        leg = [(names[0], 'sun'), (names[1], 'navy'), ('Bought from the grid', 'sky')]
         if any(a > b + .02 for a, b in zip(sun, ld)):
-            leg.insert(1, (names[2], 'sun'))
+            leg.insert(1, (names[2], 'sun is-light'))
         return self._twice(draw, alt or 'A day of demand against solar output') + self.legend(leg)
 
     # ── the district map ───────────────────────────────────────────────────

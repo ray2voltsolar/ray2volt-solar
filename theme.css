@@ -1391,19 +1391,7 @@ select.form-control option {
 
 .card.form-card::before,
 .card:has(form)::before {
-    display: block;
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 2rem;
-    right: 2rem;
-    bottom: auto;
-    z-index: 0;
-    height: 2px;
-    border-radius: 2px;
-    opacity: 1;
-    background: var(--h-gold);
-    animation: none;
+    display: none;
 }
 
 .card.form-card:hover,

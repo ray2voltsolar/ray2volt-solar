@@ -406,6 +406,43 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // ──────────────────────────────────────────────────────────
+    // 1c. Phone action bar: WhatsApp or ask for a quote with a thumb.
+    //     It shows once the first screen has gone by, and steps aside for
+    //     forms and the footer. Pages with their own floating buttons skip it.
+    // ──────────────────────────────────────────────────────────
+    if ('IntersectionObserver' in window &&
+        document.querySelector('.footer') &&
+        document.documentElement.lang === 'en' &&
+        !document.querySelector('.floating-whatsapp')) {
+        const bar = document.createElement('nav');
+        const here = location.pathname.split('/').pop();
+        const inBlog = /\/blog\//.test(location.pathname);
+        const quote = document.querySelector('#business-proposal') ? '#business-proposal' : (inBlog ? '../' : '') + 'get-quote.html';
+        bar.className = 'phone-bar';
+        bar.setAttribute('aria-label', 'Contact');
+        bar.innerHTML =
+            '<a href="https://wa.me/919666068140" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-12.2 7.45L3 21l2.05-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>' +
+            '<a class="phone-bar__main" href="' + quote + '">Get a quote</a>';
+
+        if (here !== 'get-quote.html') {
+            document.body.append(bar);
+            const near = new Set();
+            const place = function () {
+                const show = window.scrollY > window.innerHeight * 0.7 && near.size === 0;
+                bar.classList.toggle('is-shown', show);
+                bar.inert = !show;
+            };
+            const watch = new IntersectionObserver(entries => {
+                entries.forEach(entry => near[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+                place();
+            });
+            document.querySelectorAll('.footer, main form, body > section form').forEach(el => watch.observe(el));
+            window.addEventListener('scroll', place, { passive: true });
+            place();
+        }
+    }
+
+    // ──────────────────────────────────────────────────────────
     // 2. Header reference (fixed bar, no scroll effects)
     // ──────────────────────────────────────────────────────────
     const header = document.querySelector('.header');
@@ -540,7 +577,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function passesSubmitGuards(form) {
         const honeypot = form.querySelector('input[name="botcheck"]');
         if (honeypot && honeypot.checked) {
-            setFormStatus(form, 'We could not submit this form. Please call or WhatsApp us on +91 96660 68140.', 'error');
+            setFormStatus(form, 'We could not submit this form. Please message us on WhatsApp, or email sales@ray2voltsolar.com.', 'error');
             return false;
         }
         if (Date.now() - pageStartedAt < FORM_MIN_MS) {
@@ -622,7 +659,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 setSubmitting(submitButton, false, originalButtonHtml);
                 setFormStatus(
                     form,
-                    'We could not submit this form right now. Please WhatsApp us at +91 96660 68140, or email sales@ray2voltsolar.com directly.',
+                    'We could not submit this form right now. Please message us on WhatsApp, or email sales@ray2voltsolar.com directly.',
                     'error'
                 );
             });
@@ -782,7 +819,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     setSubmitting(submitButton, false, originalButtonHtml);
                     setFormStatus(
                         form,
-                        'We could not send this form right now. Please WhatsApp us at +91 96660 68140, or email sales@ray2voltsolar.com.',
+                        'We could not send this form right now. Please message us on WhatsApp, or email sales@ray2voltsolar.com.',
                         'error'
                     );
                 });

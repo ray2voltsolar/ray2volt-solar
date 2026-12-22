@@ -1,0 +1,10 @@
+{
+  "bill": {"The document": "document", "The deadline": "deadline", "The papers": "papers", "The site": "panels",
+    "Units used": "units", "Tariff category": "tariff", "Contracted or sanctioned load": "load", "Charges": "charges"},
+  "quote": {"pin: Cell source": "panels", "pin: Flash test report": "report", "pin: Price": "price", "pin: Scope": "scope"},
+  "audit": {"pin: Usable terrace": "terrace", "pin: Nearby shade": "tree", "pin: Roof access": "access", "pin: Shade": "shade",
+    "pin: Meter location": "meter", "Billing history": "bills", "Transformer and switchgear": "transformer",
+    "Roof shade and area": "area", "The proposal": "plan"},
+  "fraud": {"pin: Pause": "pause", "pin: Ask": "ask"},
+  "partner": {}
+}

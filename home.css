@@ -418,17 +418,6 @@
     box-shadow: var(--h-form-shadow);
 }
 
-.home-form-card::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 1.75rem;
-    right: 1.75rem;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--h-gold);
-}
-
 .home-form-card__head {
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--h-line);
@@ -667,14 +656,9 @@
     flex-direction: column;
     padding: 1.25rem;
     border: 1px solid var(--h-line);
-    border-top: 3px solid var(--h-sky);
     border-radius: var(--h-radius);
     background: var(--h-surface);
     box-shadow: var(--h-card-shadow);
-}
-
-.home-pay__item--gold {
-    border-top-color: var(--h-gold);
 }
 
 .home .home-pay p.home-pay__for {
@@ -1404,10 +1388,6 @@
         border-radius: 20px;
     }
 
-    .home-form-card::before {
-        left: 1.25rem;
-        right: 1.25rem;
-    }
 
     /* Process: icon beside the text, one compact row per step */
     .home-process {
