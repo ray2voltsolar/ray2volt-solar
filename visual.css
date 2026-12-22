@@ -726,6 +726,7 @@ p.ig-note {
     .ig-stats.n3 > :last-child, .ig-stats.n5 > :last-child { grid-column: 1 / -1; }
     .ig-stat { padding: 1rem; }
     .ig-stat span { font-size: 0.8125rem; }
+    .ig-stat > .ig-i { width: 60px; height: 60px; right: -10px; bottom: -12px; opacity: 0.16; }
 }
 
 .ig-tiles { display: grid; gap: 0.875rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
