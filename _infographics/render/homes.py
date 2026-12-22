@@ -175,7 +175,8 @@ def house_model(battery=False, lit=False, panels=(7, 2), px=.45):
     anchor('panels-left', 1.8, 2.2, c0[2] - .1)
     pvc = plain('#D5D5D2', .5)
     k = 1.9 if battery else 3.26                  # where the conduit comes down the right wall
-    tube([(8.36, 1.3, z + 1.9), (8.36, 1.3, z + .06), (8.36, k, z + .06), (W - .17, k, z + .06), (W - .17, k, z + 1.02), (W + .09, k, z + 1.02), (W + .09, k, 2.8 if battery else 2.4)], .022, pvc, 8)
+    ex = px + cols * 1.13                         # the array's right-hand end
+    tube([(ex, 1.3, z + 1.9), (ex, 1.3, z + .06), (ex, k, z + .06), (W - .17, k, z + .06), (W - .17, k, z + 1.02), (W + .09, k, z + 1.02), (W + .09, k, 2.8 if battery else 2.4)], .022, pvc, 8)
     r2 = Face((W, 0, 0), (0, 1), Dp, 4)
     if battery:
         hybrid_kit(r2, k)
@@ -279,7 +280,7 @@ def sc_home_3kw():
     anchor('terrace', 1.4, 2.6, 6.85)
     anchor('front', 3.6, 1.5, 6.1)
     world(elev=36, azim=236)
-    frame((1.2, -.3, 4.6), (9.4, 4.6, 9.3), az=34, pitch=30, lens=50, fill=.97)
+    frame((1.7, -.2, 5.9), (8.3, 4.6, 10.3), az=30, pitch=27, lens=50, fill=.97)
 
 
 def sc_home_hybrid():

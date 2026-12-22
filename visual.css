@@ -257,6 +257,13 @@ body {
 /* Closing panel: the original light card, with the array at its edge */
 .cta { padding: 2.5rem 0 4.5rem; }
 
+.cta > .container::after,
+.home-cta::after {
+    content: "";
+    position: absolute;
+    background: url("images/r3d/cta.webp") center / cover no-repeat;
+}
+
 @media (min-width: 861px) {
     .cta > .container,
     .home-cta {
@@ -266,10 +273,12 @@ body {
         align-content: center;
         padding: 2.5rem 41% 2.5rem 3rem;
         overflow: hidden;
-        background:
-            url("images/r3d/cta.webp") right center / 38% 100% no-repeat,
-            var(--h-cta-bg);
+        position: relative;
+        background: var(--h-cta-bg);
     }
+
+    .cta > .container::after,
+    .home-cta::after { inset: 0 0 0 auto; width: 38%; }
 
     .cta > .container > :is(div, .hero-buttons, .flex-center) { grid-column: 1; grid-row: auto; justify-content: flex-start; }
 }
@@ -282,10 +291,12 @@ body {
         padding: calc(11.5rem + 1.5rem) 1.25rem 1.5rem;
         overflow: hidden;
         border-radius: 22px;
-        background:
-            url("images/r3d/cta.webp") center top / 100% 11.5rem no-repeat,
-            var(--h-cta-bg);
+        position: relative;
+        background: var(--h-cta-bg);
     }
+
+    .cta > .container::after,
+    .home-cta::after { inset: 0 0 auto; height: 11.5rem; }
 
     .cta > .container > :is(div, .hero-buttons, .flex-center) { grid-column: 1; grid-row: auto; }
 }
