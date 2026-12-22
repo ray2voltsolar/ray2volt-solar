@@ -1,0 +1,8 @@
+{
+ "hospital": {"Clinical block roof": "clinical", "Diagnostics annex": "annex", "Critical care": "critical", "Battery cabinet": "battery", "pin: Runs 24x7": "clinical-pin", "pin: Backup stays": "battery"},
+ "hotel": {"100 kWp above the terrace": "panels", "Cooling takes the biggest share": "cooling", "Laundry, kitchen and hot water": "laundry", "Guests keep the space": "terrace", "pin: Always open": "panels-pin", "pin: Pool and laundry": "pool"},
+ "school": {"pin: 120 kWp": "array-front", "pin: 1,74,000 units": "back-right", "pin: 82% used on campus": "corridor", "pin: 3.87 years": "court", "pin: Large flat roofs": "array-back", "pin: Class hours": "corridor"},
+ "office": {"pin: Daytime cooling": "plant", "pin: Lighting": "lighting", "pin: Daytime load": "daytime", "pin: Parking already there": "carport", "pin: IGBC and LEED": "facade", "pin: Rooftop plant": "panels"},
+ "retail": {"pin: Roof": "panels", "pin: Parking": "parking"},
+ "petrol": {"Canopy": "canopy", "Dispensers": "dispensers", "Sales building": "sales", "Highway traffic": "highway"}
+}

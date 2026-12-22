@@ -38,7 +38,7 @@ class Sheet:
         self.d.rectangle((x0, y0, x1, y1), fill=fill, outline=out, width=w)
 
     def tick(self, x, y, s=26, col=GREEN):
-        self.d.line([(x, y + s * .5), (x + s * .4, y + s), (x + s * 1.2, y - s * .25)], fill=col, width=9, joint='curve')
+        self.d.line([(x, y + s * .5), (x + s * .4, y + s), (x + s * 1.2, y - s * .25)], fill=col, width=max(9, s // 4), joint='curve')
 
     def save(self, name, blur=1.3):
         p = os.path.join(TMP, 'desk_%s.png' % name)
@@ -102,9 +102,9 @@ def tex_quote(i):
         s.line(95, y, s.r.uniform(360, 560), 19), s.line(95, y + 32, s.r.uniform(380, 620), 11, PALE)
         s.line(700, y + 8, 780, 16), s.line(870, y + 8, 985, 16)
         if k not in ((7,), (2, 5, 8))[i]:
-            s.tick(1085, y + 6, 32)
+            s.tick(1070, y + 2, 50)
         else:
-            s.d.ellipse((1075, y - 8, 1137, y + 50), outline=OCHRE, width=8)
+            s.d.ellipse((1066, y - 12, 1136, y + 58), outline=OCHRE, width=11)
     s.rect(650, 1285, 1170, 1405, (226, 231, 236)), s.line(680, 1312, 840, 18, INK), s.line(880, 1335, 1145, 40, c)
     s.para(70, 1290, 560, 4), s.para(70, 1490, 1160, 3, 32, 11, PALE)
     s.d.line([(800, 1680), (1160, 1680)], fill=PALE, width=3)
@@ -267,14 +267,14 @@ def lens_glass():
     def go():
         k = Nodes('lens')
         g, t, mx = k.n('ShaderNodeBsdfGlass'), k.n('ShaderNodeBsdfTransparent'), k.n('ShaderNodeMixShader')
-        g.inputs['IOR'].default_value, g.inputs['Roughness'].default_value = 1.5, 0
+        g.inputs['IOR'].default_value, g.inputs['Roughness'].default_value = 1.3, 0
         k.link(k.n('ShaderNodeLightPath').outputs['Is Shadow Ray'], mx.inputs[0])
         k.link(g.outputs[0], mx.inputs[1]), k.link(t.outputs[0], mx.inputs[2]), k.link(mx.outputs[0], k.out.inputs['Surface'])
         return k.m
     return mat('lens', go)
 
 
-STEEL = lambda: plain('#C4C8CB', .22, 1)
+STEEL = lambda: plain('#CBC7C0', .36, .75)
 PLASTIC = lambda: plain('#25282B', .42)
 
 
@@ -324,8 +324,7 @@ def paper(tex, size=A4, lift=.012, wave=.0012, z=.0008, seed=0, corner=(1, 1)):
 def clipboard(w, d, m=None, clip=.12):
     slab(w, d, .004, .012, m or plain('#4B3A2C', .6))
     s = STEEL()
-    slab_at = box(-clip / 2, d / 2 - .034, .004, clip, .03, .007, s, .003)
-    del slab_at
+    box(-clip / 2, d / 2 - .034, .004, clip, .03, .007, s, .003)
     tube([(-clip * .32, d / 2 - .012, .011), (-clip * .3, d / 2 + .012, .02), (clip * .3, d / 2 + .012, .02), (clip * .32, d / 2 - .012, .011)], .0022, s, 8)
     lathe([(.0065, -clip * .36), (.0065, clip * .36)], s, 20, (0, d / 2 - .016, .0125), (0, math.pi / 2, 0))
 
@@ -378,8 +377,7 @@ def laser_meter():
             b = slab(.0095, .0075, .002, .003, plain('#8C3A34' if (i, j) == (1, 2) else '#8E9499', .5), .026, .0006)
             b.location.x, b.location.y = -.0135 + i * .0135, -.046 + j * .0125
     for i in range(3):
-        o = box(-.015, .018 + i * .011, .0274, .03 - i * .007, .0035, .0002, plain('#B9C4BE', .5), 0)
-        del o
+        box(-.015, .018 + i * .011, .0274, .03 - i * .007, .0035, .0002, plain('#B9C4BE', .5), 0)
 
 
 def compass(r=.031):
@@ -394,7 +392,7 @@ def magnifier(r=.044):
     s = STEEL()
     n = 64
     tube([(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), .012) for i in range(n)], .0042, s, 12, cyclic=True)
-    e = [(r * i / 10, .0052 * (1 - (i / 10) ** 2)) for i in range(11)]
+    e = [(r * i / 10, .002 * (1 - (i / 10) ** 2) + .0002) for i in range(11)]
     lathe([(max(a, .0002), .012 - b) for a, b in e] + [(max(a, .0002), .012 + b) for a, b in reversed(e)], lens_glass(), 64)
     q = (math.pi / 2, 0, 0)
     lathe([(.0042, 0), (.0042, .018)], s, 20, (0, -r - .001, .012), q)
@@ -422,26 +420,25 @@ def cup(r=.041, coffee=True):
     tube([(r * .93, 0, .056), (r + .02, 0, .056), (r + .025, 0, .04), (r + .012, 0, .025), (r * .8, 0, .022)], .0042, w, 12, bez=True)
 
 
-def helmet(m=None, a=.142, b=.112, h=.135):
+def helmet(m=None, a=.142, b=.112, h=.122):
     """A white site helmet: a ribbed dome, a gutter and a peak towards -y."""
-    m = m or plain('#EDEDE9', .24, coat=.7)
+    m = m or plain('#DEDEDA', .3, coat=.5)
     N, K = 144, 44
     V, F = [], []
     for j in range(K + 1):
-        p = math.pi / 2 * (1 - j / K) if j <= K else 0
+        p = math.pi / 2 * (1 - j / K)
         for i in range(N):
             t = 2 * math.pi * i / N
-            c = max(.0004, math.cos(p)) ** .82
+            c = max(.0004, math.cos(p)) ** .62
             x, y = b * c * math.cos(t), -a * c * math.sin(t)
-            rib = sum(math.exp(-((x - q) / .0075) ** 4) for q in (-.034, 0, .034)) * min(1, max(0, (math.sin(p) - .38) * 5))
-            V.append((x, y, .012 + h * math.sin(p) ** .92 + .0055 * rib))
+            rib = sum(math.exp(-((x - q) / .0075) ** 4) for q in (-.03, 0, .03)) * min(1, max(0, (math.sin(p) - .72) * 7))
+            V.append((x, y, .012 + h * math.sin(p) + .0045 * rib))
     for k in range(1, 9):                         # the brim, deep at the front
         q = k / 8
         for i in range(N):
             t = 2 * math.pi * i / N
             out = .011 + .043 * max(0, math.sin(t)) ** 1.6
-            s = 1 + 0 * q
-            V.append((b * math.cos(t) * s + math.cos(t) * out * q, -(a * math.sin(t) * s + math.sin(t) * out * q), .012 - .009 * q - .006 * q * max(0, math.sin(t)) + .012 * q * abs(math.cos(t)) * 0))
+            V.append(((b + out * q) * math.cos(t), -(a + out * q) * math.sin(t), .012 - q * (.006 + .008 * max(0, math.sin(t)))))
     for j in range(K + 8):
         for i in range(N):
             k = (i + 1) % N
@@ -505,12 +502,25 @@ def town(z=0):
     hills()
 
 
-def solar_roof(cols=9, rows=3, x=-7.2, y=2.0, tilt=14, front=.55):
-    """The array that every one of these pictures is really about."""
-    block(-13, .9, 21, 13.5, 2)
+def solar_roof(cols=9, rows=3, x=-7.2, y=2.0, tilt=14, front=.55, stair=None):
+    """The array that every one of these pictures is really about. stair: where a headroom and tank stand."""
+    block(-15, .9, 24, 14.5, 2)
     c = raised_array(x, y, FLOOR, cols, rows, tilt, front, 2.6)
     anchor('panels', *c)
+    if stair:
+        headroom(*stair, FLOOR)
     return c
+
+
+def headroom(x, y, z):
+    """The stair room on a terrace, door to the front, water tank on top. Returns its front wall."""
+    m, w, d, h = plaster('#E9E5DC', .3), 3.6, 3, 2.5
+    f = Face((x, y, z), (1, 0), w, h)
+    wall(f, [(.5, .1, .95, 2.05)], m), f.box(.5, .1, .95, 2.05, -.1, .05, plain('#5D4A3B', .6))
+    wall(Face((x, y + d, z), (0, -1), d, h), [], m), wall(Face((x + w, y, z), (0, 1), d, h), [], m)
+    box(x - .2, y - .3, z + h, w + .4, d + .5, .15, concrete('#D3CFC6', '#B3AEA3'))
+    water_tank(x + 1.1, y + 1.4, z + h + .15)
+    return f
 
 
 def sun(**k):
@@ -548,7 +558,9 @@ def sc_bill():
 
 def sc_quote():
     town()
-    solar_roof()
+    block(-15, .9, 24, 17, 2)
+    rack_rows(-10.5, 1.9, FLOOR, 11, 3, 5.0, 15, 2, .5)
+    anchor('panels', *spot(-.6, 5.2), FLOOR + 1.1)
     table(wood(), .84, boards=9)
     with put(0, .6, 3) as M:
         clipboard(.475, .335, clip=.2)
@@ -558,7 +570,7 @@ def sc_quote():
             g = paper(tex_quote(1), lift=.012, seed=3, corner=(1, 0))
     on(M @ A, f, 'price', .74, .235), on(M @ A, f, 'line', .3, .6)
     on(M @ B, g, 'scope', .3, .6), on(M @ B, g, 'report', .86, .42)
-    with put(.03, .56, 62, .0095):
+    with put(.03, .56, 62, 0.0075):
         pen()
     sun()
     eye()
@@ -566,45 +578,45 @@ def sc_quote():
 
 def sc_fraud():
     town()
-    solar_roof()
+    solar_roof(9, 3, -5.6, 2.2)
     table(stone('#A8A49C', '#7F7B74'), .82)
-    with put(-.1, .61, 8) as M:
+    with put(-.115, .57, 8) as M:
         f = paper(tex_text('notice', 31, seal=True), (.23, .325), .012, seed=2)
     on(M, f, 'ask', .4, .6)
-    with put(.12, .59, -10) as M:
+    with put(.095, .55, -10) as M:
         phone('warn', .082, .172)
     anchor('pause', *(M @ Vector((0, .03, .01))))
-    with put(-.05, .57, 34, .0045):
+    with put(-.07, .54, 34, .0045):
         magnifier()
-    with put(.25, .66, -16):
+    with put(.215, .6, -16):
         padlock(.062, .052, .024)
-    anchor('padlock', *spot(.25, .66), TOP + .06)
+    anchor('padlock', *spot(.215, .6), TOP + .06)
     sun()
-    eye()
+    eye(.415, 25, 33, .7)
 
 
 def sc_partner():
     town()
-    solar_roof()
+    solar_roof(7, 3, -9.6, 2.0, stair=(-.4, 10.6))
     table(wood('#75604B', '#A48B71'), .98, boards=10)
-    with put(-.25, .77, 28):
+    with put(-.25, .79, 28):
         helmet()
-    with put(.25, .8, -30):
+    with put(.25, .82, -30):
         helmet()
-    with put(-.15, .56, 9):
+    with put(-.15, .6, 9):
         folder(plain('#5F6E7D', .6))
-    with put(.15, .57, -7):
+    with put(.15, .61, -7):
         folder(plain('#A79A84', .6))
-    with put(0, .55, 2, .0085) as M:
+    with put(0, .6, 2, .0085) as M:
         f = paper(tex_text('agree', 15, sign=True), lift=.008, seed=1)
     on(M, f, 'agreement', .5, .6)
-    with put(.05, .47, 24, .0105):
+    with put(.055, .525, 24, .0105):
         pen()
-    for u, v, t in ((-.32, .52, 140), (.33, .54, 20)):
+    for u, v, t in ((-.32, .575, 140), (.33, .59, 20)):
         with put(u, v, t):
             cup()
     sun()
-    eye(.52, 26, 31, .78)
+    eye(.54, 26.5, 31, .82)
 
 
 def marked_out(x, y, z, cols, rows):
@@ -624,41 +636,36 @@ def sc_audit():
     F = .3 + 3.3 + .165
     TOP = F + 2.5
     town()
-    m = plaster('#E9E5DC', .3)
     block(-12.5, .9, 17, 13.4, 1)
-    c = raised_array(-7.7, 2.1, F, 4, 3, 14, .55)
+    c = raised_array(-7.4, 2.1, F, 4, 3, 14, .55)
     anchor('panels', *c)
-    x, y = marked_out(-2.45, 2.5, F + .004, 3, 3)
+    x, y = marked_out(-2.2, 2.5, F + .004, 3, 3)
     anchor('terrace', x, y + 1.2, F), anchor('area', x - .3, y - 1.4, F)
-    hx, hy = -1.9, 10.4                           # the stair headroom, with a meter box beside its door
-    f = Face((hx, hy, F), (1, 0), 3.6, 2.5)
-    wall(f, [(.5, .1, .95, 2.05)], m), f.box(.5, .1, .95, 2.05, -.1, .05, plain('#5D4A3B', .6))
-    wall(Face((hx, hy + 3, F), (0, -1), 3, 2.5), [], m), wall(Face((hx + 3.6, hy, F), (0, 1), 3, 2.5), [], m)
-    box(hx - .2, hy - .3, F + 2.5, 4, 3.5, .15, concrete('#D3CFC6', '#B3AEA3'))
+    f = headroom(-1.9, 10.4, F)
     f.box(2.0, 1.0, .5, .65, .02, .18, plain('#8A9196', .45, .3), .012), f.box(2.12, 1.28, .26, .24, .201, .006, glass_window('#C9D2D2'), 0)
     tube([f.at(2.25, 1.0, .1), f.at(2.25, .05, .1)], .02, plain('#D5D5D2', .5))
     anchor('access', *f.at(.97, 1.2)), anchor('meter', *f.at(2.25, 1.35, .2))
     with at(0, 0, 1.2):
-        transformer(-9.5, 18)
-    anchor('transformer', -8.2, 17.6, 4.8)
+        transformer(-6.7, 19.3)
+    anchor('transformer', -5.5, 19, 4.9)
     tree(-14.6, 9.5, 'neem', 1.0, 1), anchor('tree', -14, 9.5, 6.2), anchor('shade', -9.5, 12, F)
     table(stone(), .82)
-    with put(-.12, .6, 5) as M:
+    with put(-.115, .635, 5) as M:
         g = paper(tex_plan(), (.42, .297), .02, seed=2)
     on(M, g, 'plan', .3, .5)
-    with put(.215, .6, -9) as M:
+    with put(.215, .625, -9) as M:
         clipboard(.225, .325)
         with at(0, -.014, .0042) as A:
             b = paper(tex_bill(), lift=.006, corner=(0, 0))
     on(M @ A, b, 'bills', .5, .62)
-    with put(-.02, .47, 12, .004):
+    with put(.0, .53, 14, .004):
         tape_measure()
-    with put(.4, .6, -24):
+    with put(.395, .6, -24):
         laser_meter()
     with put(-.295, .52, 10, .004):
         compass()
     sun()
-    eye(.5, 23, 29, .78)
+    eye(.52, 24.5, 28.5, .8)
 
 
 if __name__ == '__main__':

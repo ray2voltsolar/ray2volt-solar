@@ -1,0 +1,30 @@
+{
+ "panel": {
+  "Aluminium frame": "frame", "Frame": "frame",
+  "Glass": "glass", "Front glass": "glass",
+  "Encapsulant": "front-film", "Front encapsulant": "front-film",
+  "Cells": "cells", "Cells and ribbons": "cells",
+  "Backsheet": "backsheet", "Rear side": "backsheet", "Rear encapsulant and backsheet": "backsheet",
+  "Junction box cables": "junction-box", "Connector": "connector"
+ },
+ "components": {
+  "Grid-tied inverter": "inverter", "Grid inverter": "inverter", "Inverter": "inverter", "Inverter faults": "inverter",
+  "Lockable AC disconnect": "isolator", "AC isolation": "isolator",
+  "Earthing": "earth-pit", "Earth tests": "earth-pit", "Earthing and lightning": "arrester", "Lightning arrester": "arrester",
+  "Modules and mounting": "panels", "Panels": "panels", "Panels and inverters": "panels",
+  "Protection equipment": "ac-box", "Hidden extras": "ac-box", "Junction boxes": "dc-box",
+  "Bidirectional meter": "meter", "Net metering and paperwork": "meter",
+  "Structure": "structure", "Mounting structure": "structure", "Structure, cables and boxes": "structure",
+  "Wind design": "structure-2", "Anchoring": "anchoring", "Workmanship": "anchoring", "Our workmanship": "anchoring",
+  "Cables and wiring": "cables", "Cable connections": "cables", "Cables": "cables", "Wiring": "cables",
+  "String inputs": "string-inputs", "System size": "panels-2",
+  "Commissioning": "test-kit", "After-sales service": "test-kit",
+  "Your record": "file", "Handover file": "file"
+ },
+ "hybridkit": {
+  "Battery and its BMS": "bms", "Surge protection and cables": "dc-box", "Place": "shade", "Service access": "service-space",
+  "Hybrid inverter": "inverter", "Battery": "battery", "Generator": "generator", "Grid": "grid",
+  "From the panels": "dc-cable", "To your loads": "ac-box", "To and from the grid": "meter", "To and from the battery": "battery",
+  "Solar": "panels", "Hybrid inverter and battery": "inverter"
+ }
+}

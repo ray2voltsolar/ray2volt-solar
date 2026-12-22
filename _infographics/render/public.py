@@ -12,10 +12,26 @@ CARS = ('#D8DADB', '#8E9499', '#EDEDEA', '#54595E', '#C9CDD0', '#7A7168')
 
 
 # ── shared parts ──────────────────────────────────────────────────────────────
-def surroundings(houses, y0, x0=-90, x1=130, n=60, back=130):
-    """Neighbours, trees and hills behind the site."""
+def lamp(strength=5):
+    """A light fitting that glows but is not sampled as a light: that would thin out the sky light at low samples."""
+    m = glow('#FFF6E6', strength)
+    m.cycles.emission_sampling = 'NONE'
+    return m
+
+
+def surroundings(houses, y0, x0=-90, x1=130, n=100, back=110):
+    """Neighbours in walled plots, trees, scrub and hills behind the site."""
     ground()
     far_houses(houses)
+    for i, (x, y, w, d, _) in enumerate(houses):
+        q = (x - 3, y - 2.6, x + w + 3, y + d + 3)
+        plane(*q, .003 + i * .0004, soil() if i % 2 else tiles_floor('#ACA598', .5))
+        compound_wall([(q[2], q[1]), (q[2], q[3]), (q[0], q[3]), (q[0], q[1]), (x + w - 2, q[1])], 1.3, plaster('#D2CABB', .5), posts=4)
+        tree(x - 1.6, y + d + 1.2, ('mango', 'palm', 'neem')[i % 3], .8)
+    for _ in range(260):
+        x, y = random.uniform(x0 * .6, x1 * .7), random.uniform(y0, back * .8)
+        if not any(a - 4 < x < a + w + 4 and b - 4 < y < b + d + 4 for a, b, w, d, _ in houses):
+            obj(tree_mesh('bush', random.randint(0, 2)), (x, y, 0), (0, 0, x), random.uniform(.6, 1.7))
     k = 0
     while k < n:
         x, y = random.uniform(x0, x1), random.uniform(y0, back)
@@ -134,12 +150,10 @@ def sc_hospital():
     chiller(18.55, 2.2, za, 1.9, 3.0, 1.7, 1), chiller(18.55, 6.2, za, 1.9, 3.0, 1.7, 1)
     pipes([(2.5, .55, za + .3), (18.6, .55, za + .3)], 1)
     chiller(35.3, 3.0, zb, 2.0, 3.0, 1.7, 1)
-    ac_cube(35.6, 7.6, zb), ac_cube(35.6, 9.4, zb)
-    for i in range(3):
-        water_tank(35.7 - .0, 11.4 - i * 0, zb, .75, 1.5) if i == 0 else None
+    ac_cube(35.6, 7.4, zb), ac_cube(35.6, 9.0, zb)
     # a small cross on the parapet
     r = plain('#B03A35', .45)
-    box(10.35, -.05, za + .1, .8, .06, .24, r, .005), box(10.63, -.056, za - .18, .24, .06, .8, r, .005)
+    box(10.2, -.05, za + .13, 1.0, .06, .3, r, .005), box(10.55, -.056, za - .22, .3, .06, 1.0, r, .005)
     # ambulance bay
     f = Face((0, 0, .3), (1, 0), 21.5, 3.3)
     f.box(3.6, 0, 11.2, 2.75, .01, .05, glass_window(), 0)
@@ -149,8 +163,8 @@ def sc_hospital():
     box(2.6, -6.0, 3.45, 13.4, 5.85, .42, plaster('#EAE8E2', .2), .02)
     for x in (3.0, 9.1, 15.2):
         box(x, -5.7, 0, .42, .42, 3.45, GREY())
-    ambulance(11.6, -7.9, math.radians(180))
-    anchor('ambulance', 11.6, -7.9, 2.3), anchor('critical', 5.5, -.2, 8.2)
+    ambulance(11.0, -7.4, math.radians(200))
+    anchor('ambulance', 11.0, -7.4, 2.3), anchor('critical', 5.5, -.2, 8.2)
     # battery cabinet by the annex wall
     k = plain('#EDEEEC', .35, coat=.4)
     box(26.2, -.9, 0, 3.6, 1.6, .16, concrete())
@@ -163,10 +177,10 @@ def sc_hospital():
     car(33.5, -4.6, math.pi / 2, CARS[1]), car(36.4, -4.7, math.pi / 2, CARS[2], 'saloon')
     bays(32.1, -7.4, -2.2, 3, 2.8)
     shrubs(-.0, 2.4, -1.2, 3, 1.1), shrubs(16.4, 25, -1.0, 9, 1.1)
-    tree(-7, -2, 'mango', 1.0, 0), tree(-8, 9, 'neem', 1.2, 1), tree(43, 4, 'neem', 1.2, 2), tree(44.5, 14, 'palm', 1.2, 1), tree(21, -13.5, 'neem', .8, 0)
+    tree(-7, -2, 'mango', 1.0, 0), tree(-8, 9, 'neem', 1.2, 1), tree(43, 4, 'neem', 1.2, 2), tree(44.5, 14, 'palm', 1.2, 1)
     tree(-6, 17, 'palm', 1.1, 0)
     world(elev=36, azim=236)
-    frame((1, .5, 5.0), (38, 12, 14), az=25, pitch=31, lens=50, fill=.95, up=-.03)
+    frame((.5, .5, 4.4), (38, 12, 14), az=25, pitch=31, lens=50, fill=.98, up=-.02)
 
 
 # ── hotel ─────────────────────────────────────────────────────────────────────
@@ -248,23 +262,23 @@ def sc_hotel():
     chiller(21.3, 4.4, T + .012, 1.8, 3.4, 1.6, 1)
     anchor('cooling', 22.2, 6, T + 1.9)
     # pool, deck and garden
-    dk, px, py, pw, pd = tiles_floor('#C3B8A6', .5), 6.5, -14.0, 14.5, 7.0
+    dk, px, py, pw, pd = tiles_floor('#C3B8A6', .5), 5.0, -11.8, 15.5, 6.4
     for q in ((-4, -20, px, 0), (px + pw, -20, 30, 0), (px, -20, px + pw, py), (px, py + pd, px + pw, 0)):
         plane(*q, .02, dk)
     for q in ((px - .35, py - .35, pw + .7, .35), (px - .35, py + pd, pw + .7, .35), (px - .35, py, .35, pd), (px + pw, py, .35, pd)):
         box(q[0], q[1], -.02, q[2], q[3], .1, plain('#DDD8CC', .7), .01)
     plane(px, py, px + pw, py + pd, .005, water())
-    anchor('pool', 13.5, -9.5, 0), anchor('laundry', 23.9, 1.8, 2.0)
+    anchor('pool', 13.5, -8.5, 0), anchor('laundry', 23.9, 1.8, 2.0)
     for i in range(7):
-        sunbed(7.2 + i * 1.95, -5.9, .02)
-    for x in (9.55, 13.45, 17.35):
-        parasol(x, -4.9, .02)
+        sunbed(5.6 + i * 2.25, -4.6, .02)
+    for x in (7.05, 11.55, 16.05):
+        parasol(x, -3.7, .02, 1.2)
     for i in range(3):
-        sunbed(23.0 + 1.2 * i, -11, .02)
+        sunbed(22.6 + 1.3 * i, -9.4, .02)
     shrubs(-.2, 24, -.95, 18, .95, .02)
-    tree(-7, -3, 'palm', 1.1, 0), tree(3.4, -9, 'palm', .95, 1), tree(27.5, -5, 'palm', 1.05, 2), tree(-7.5, 8, 'mango', 1.2, 0), tree(30, 6, 'neem', 1.2, 1), tree(31, 15, 'palm', 1.1, 0), tree(-5, 17, 'neem', 1.2, 2)
+    tree(-7, -3, 'palm', 1.1, 0), tree(2.6, -8, 'palm', .8, 1), tree(29, -5, 'palm', .95, 2), tree(-7.5, 8, 'mango', 1.2, 0), tree(30, 6, 'neem', 1.2, 1), tree(31, 15, 'palm', 1.1, 0), tree(-5, 17, 'neem', 1.2, 2)
     world(elev=36, azim=236)
-    frame((0, -5, 5.0), (24, 13, 14.6), az=27, pitch=31, lens=50, fill=.95, up=-.03)
+    frame((.6, -8.6, 1.5), (23.6, 13, 14.4), az=27, pitch=32, lens=50, fill=.99, up=-.015)
 
 
 # ── school ────────────────────────────────────────────────────────────────────
@@ -292,7 +306,7 @@ def wing(x, y, w, d, floors, side, fh=3.5, c=2.3, bay=3.4, m=None):
 
 def sc_school():
     surroundings([(-30, 30, 12, 9, 2), (-10, 38, 12, 9, 2), (14, 34, 11, 9, 2), (36, 40, 11, 10, 2), (54, 28, 12, 10, 2), (0, 62, 12, 9, 2)], 24)
-    plane(-6, -30, 40, 15, .008, soil())
+    plane(-7, -60, 60, 17, .008, soil())
     for q in ((9.6, -22, 11.6, -1.0), (9.6, -4.6, 34, -2.4)):
         plane(*q, .02, tiles_floor('#B9B4AA', .5))
     za = wing(0, 2, 32.3, 8.6, 2, 'f')
@@ -325,9 +339,9 @@ def sc_school():
     anchor('court', cx + 9, m, 0)
     shrubs(12.4, 33, -5.6, 14, 1.0)
     tree(12.9, -7.6, 'neem', .62, 1), tree(23.5, -7.4, 'neem', .7, 2), tree(35.5, -6, 'neem', 1.0, 0), tree(37, 5, 'palm', 1.1, 1), tree(-5, -8, 'mango', 1.1, 2), tree(-6, 5, 'neem', 1.2, 1), tree(-4, 16, 'palm', 1.2, 0), tree(38, -17, 'neem', 1.0, 1)
-    compound_wall([(-9, 17), (41, 17)], 1.6)
+    compound_wall([(-7, -60), (-7, 17), (60, 17)][::-1], 1.6)
     world(elev=36, azim=236)
-    frame((0, -21.5, 6.2), (32, 11, 11), az=24, pitch=33, lens=50, fill=.95, up=-.01)
+    frame((0, -21.5, 6.2), (31.5, 10.5, 10.5), az=24, pitch=33, lens=50, fill=.98, up=-.005)
 
 
 # ── office ────────────────────────────────────────────────────────────────────
@@ -346,11 +360,11 @@ def curtain(f, floors, fh, seed=1, w=1.45):
 
 def sc_office():
     surroundings([(-32, 30, 13, 10, 3), (-10, 38, 13, 9, 2), (14, 36, 12, 10, 3), (38, 34, 13, 10, 2), (58, 30, 11, 10, 3), (4, 62, 12, 9, 2)], 24)
-    W, Dp, fh, fl = 27.0, 14.5, 3.6, 3
+    W, Dp, fh, fl = 27.0, 14.5, 3.4, 3
     a = PALE()
     plane(-9, -18.5, 38, 19, .01, tiles_floor('#B7B2A8', .5))
-    plane(-9, -17.5, 38, -4.6, .016, asphalt())
-    road(-32, -23)
+    plane(-9, -16.6, 38, -3.9, .016, asphalt())
+    road(-32, -22)
     box(-.1, -.1, 0, W + .2, Dp + .2, .3, concrete())
     H = fl * fh
     curtain(Face((1.6, 0, .3), (1, 0), W - 3.2, H), fl, fh, 1), curtain(Face((W, 1.6, .3), (0, 1), Dp - 3.2, H), fl, fh, 2)
@@ -365,19 +379,19 @@ def sc_office():
     headroom(23.3, 10.5, T, 3.0, 3.4, 2.5, False)
     anchor('plant', 24.5, 5.5, T + 2), anchor('facade', 26.9, 6, 6.6), anchor('lighting', 8, -.1, 5.6)
     # entrance and forecourt
-    box(10.0, -3.0, 3.1, 6.2, 3.1, .3, plain('#E3E2DD', .45), .02)
-    for x in (10.2, 15.7):
-        cyl(x + .15, -2.7, 0, .11, 3.1, ALU())
-    shrubs(.4, 9.6, -1.1, 8, 1.0), shrubs(16.6, 26.6, -1.1, 8, 1.0)
+    box(3.4, -2.6, 3.0, 5.2, 2.7, .3, plain('#E3E2DD', .45), .02)
+    for x in (3.7, 8.3):
+        cyl(x, -2.35, 0, .1, 3.0, ALU())
+    shrubs(.2, 3.2, -1.1, 3, 1.0), shrubs(9.0, 26.6, -1.1, 14, 1.0)
     # carport over half the parking
-    k = raised_array(9.3, -13.4, .016, 15, 2, 7, 2.7, 5.6)
-    anchor('carport', *k), anchor('parking', 3, -9.8, 1.4), anchor('daytime', 17, 8, c[2] + .5)
-    bays(-5.6, -13.6, -8.4, 12, 2.7, .024)
+    k = raised_array(9.3, -10.4, .016, 15, 2, 7, 2.6, 5.6)
+    anchor('carport', *k), anchor('parking', 3, -7.4, 1.4), anchor('daytime', 17, 8, c[2] + .5)
+    bays(-5.6, -10.6, -5.4, 12, 2.7, .024)
     for i, s, q in ((0, 0, 'hatch'), (1, 2, 'saloon'), (3, 1, 'hatch'), (4, 4, 'saloon'), (6, 3, 'saloon'), (7, 0, 'hatch'), (9, 2, 'hatch'), (10, 5, 'saloon'), (11, 4, 'hatch')):
-        car(-5.6 + (i + .5) * 2.7, -11.0, -math.pi / 2, CARS[s], q)
+        car(-5.6 + (i + .5) * 2.7, -8.1, -math.pi / 2, CARS[s], q)
     tree(-7, -3, 'neem', .9, 1), tree(-6, 9, 'mango', 1.2, 0), tree(32, 0, 'neem', .95, 2), tree(34, 12, 'palm', 1.2, 1), tree(31, 20, 'mango', 1.2, 0), tree(-7, 19, 'palm', 1.1, 2)
     world(elev=36, azim=236)
-    frame((0, -10, 4.2), (27, 14, 14), az=27, pitch=31, lens=50, fill=.95, up=-.01)
+    frame((.4, -10.4, 1.6), (26.6, 14, 13.2), az=26, pitch=32, lens=50, fill=1.0, up=.0)
 
 
 # ── retail ────────────────────────────────────────────────────────────────────
@@ -403,16 +417,17 @@ def shopfront(x, y, w, d, h, bays_, m, head=1.5):
         box(u + rnd.uniform(-.1, .5), y + 1.7, .33, 1.3, .8, .5, plain(rnd.choice(('#E6E3DC', '#A79A88')), .5))
         box(u + .2, y + 1.9, .84, .6, .4, rnd.uniform(.3, .8), plain(rnd.choice(('#6F757A', '#C9BFAF', '#EDEBE6')), .5), .03)
         for q in (2.2, 4.6):
-            box(u, y + q, .3 + g - .1, 1.5, .18, .05, glow('#FFF1DA', 9), 0)
+            box(u, y + q, .3 + g - .1, 1.5, .18, .05, lamp(7), 0)
     return f
 
 
 def sc_retail():
     surroundings([(-34, 26, 13, 10, 2), (-14, 34, 13, 9, 2), (10, 32, 12, 10, 2), (33, 34, 13, 10, 3), (54, 24, 12, 10, 2), (2, 58, 12, 9, 2)], 22)
     plane(-9, -18.6, 38, 18, .01, tiles_floor('#B7B2A8', .5))
-    plane(-9, -17.6, 38, -3.6, .016, asphalt())
-    road(-32, -22.5)
-    W, Dp, H = 28.0, 13.5, 5.2
+    plane(-9, -15.4, 38, -3.4, .016, asphalt())
+    shrubs(-8, 37, -17, 26, 1.0)
+    road(-32, -20.5)
+    W, Dp, H = 28.0, 15.0, 5.0
     a, g = PALE(), GREY()
     box(-.12, -.12, 0, W + .24, Dp + .24, .3, concrete())
     f = shopfront(0, 0, W, Dp, H, 5, a)
@@ -426,23 +441,23 @@ def sc_retail():
     f.box(9.6, H - 1.0, 8.8, .5, .16, .05, plain('#E9E7E1', .45), .01)
     box(-.3, -1.7, .3 + H - 1.62, W + .6, 1.7, .22, plain('#DEDDD8', .45), .015)
     T = slab_roof(0, 0, W, Dp, .3 + H, a, .6)
-    c = raised_array(.9, .6, T, 20, 5, 9, 1.5, 3.0)
+    c = raised_array(.7, .5, T, 20, 6, 8, 1.4, 3.0)
     anchor('panels', *c)
     for i in range(3):
         ac_cube(24.9, 1.2 + i * 1.7, T, 1.2, 1.0, 1.4)
     headroom(24.6, 8.8, T, 2.8, 3.6, 2.4)
     # customer parking
-    bays(-3.6, -14.0, -8.8, 14, 2.7, .024)
+    bays(-3.6, -11.9, -6.7, 14, 2.7, .024)
     for i, s, q in ((1, 0, 'hatch'), (2, 3, 'saloon'), (4, 2, 'hatch'), (6, 1, 'saloon'), (7, 4, 'hatch'), (9, 5, 'hatch'), (10, 2, 'saloon'), (12, 1, 'hatch')):
-        car(-3.6 + (i + .5) * 2.7, -11.3, math.pi / 2 if i % 3 else -math.pi / 2, CARS[s], q)
-    anchor('parking', 14, -11.3, 1.4)
+        car(-3.6 + (i + .5) * 2.7, -9.3, math.pi / 2 if i % 3 else -math.pi / 2, CARS[s], q)
+    anchor('parking', 14, -9.3, 1.4)
     for i in range(7):
-        scooter(23.2 + i * .95, -4.9, math.pi / 2, ('#5E6A73', '#8B8F92', '#3F4346', '#B9BDBF')[i % 4])
+        scooter(21.4 + i * .95, -4.6, math.pi / 2, ('#5E6A73', '#8B8F92', '#3F4346', '#B9BDBF')[i % 4])
     for x in (.4, 5.9, 11.5, 17.1, 22.7, 27.4):
         pot(x, -.75, .3 - .29, 1.3)
     tree(-6, -1, 'neem', .95, 1), tree(-6, 10, 'mango', 1.2, 0), tree(33, 1, 'neem', .95, 2), tree(35, 12, 'palm', 1.2, 1), tree(30, 20, 'neem', 1.2, 0), tree(-7, 20, 'palm', 1.1, 2)
     world(elev=36, azim=236)
-    frame((0, -8, .5), (28, 13, 9.6), az=26, pitch=31, lens=50, fill=.95, up=0)
+    frame((.2, -7.4, 1.0), (27.8, 14.4, 9.2), az=26, pitch=32, lens=50, fill=1.0, up=.0)
 
 
 # ── petrol ────────────────────────────────────────────────────────────────────
@@ -475,7 +490,7 @@ def sc_petrol():
     for i in range(-14, 22):
         obj(tree_mesh('bush', i % 3), (i * 3.3, 34, .2), (0, 0, i), 1.0)
     # canopy
-    W, Dp, zc = 20.6, 12.6, 5.1
+    W, Dp, zc = 20.6, 14.9, 5.1
     w = plain('#ECEBE6', .4)
     box(.1, .1, zc, W - .2, Dp - .2, .12, plain('#E8E7E2', .5), 0)
     for q in ((0, 0, W, .12), (0, Dp - .12, W, .12), (0, .12, .12, Dp - .24), (W - .12, .12, .12, Dp - .24)):
@@ -483,13 +498,13 @@ def sc_petrol():
     s = plain('#5F7F78', .45)
     box(-.012, -.012, zc + .16, W + .024, .02, .16, s, 0), box(W - .008, .01, zc + .16, .02, Dp, .16, s, 0), box(-.012, .01, zc + .16, .02, Dp, .16, s, 0)
     plane(.12, .12, W - .12, Dp - .12, zc + .5, metal_sheet('#CBD0D3', .38, .25, 'x', .03, .5))
-    c = raised_array(.45, .3, zc + .51, 17, 5, 5, .5, 3.2)
+    c = raised_array(.45, .3, zc + .51, 17, 6, 5, .5, 3.2)
     anchor('panels', *c), anchor('canopy', 4.5, 2.5, zc + 1.25)
     for x in (2.5, 7.0, 11.5, 16.0):
-        for y in (3.4, 8.6):
-            box(x, y - .3, zc - .015, 1.6, .5, .014, glow('#FFF6E6', 5), 0)
+        for y in (3.4, 10.4):
+            box(x, y - .3, zc - .015, 1.6, .5, .014, lamp(5), 0)
     # islands, columns and dispensers
-    for y in (3.6, 9.0):
+    for y in (3.4, 10.4):
         for x in (3.6, 13.0):
             box(x - .4, y - .6, 0, 4.8, 1.2, .18, concrete('#CFCBC1', '#ADA89E'), .03)
             box(x + 1.75, y - .22, .18, .44, .44, zc - .18, w, .02)
@@ -499,7 +514,7 @@ def sc_petrol():
     anchor('dispensers', 16.2, 3.4, 1.7)
     car(6.0, 1.5, 0, CARS[0]), car(15.0, 6.2, 0, CARS[3], 'saloon'), scooter(10.2, 2.2, .2)
     # sales building
-    X, Y, w2, d2, h2 = 24.2, 3.0, 12.4, 8.0, 3.5
+    X, Y, w2, d2, h2 = 22.6, 1.6, 12.4, 8.4, 3.5
     a = PALE()
     box(X - .1, Y - .1, 0, w2 + .2, d2 + .2, .3, concrete())
     f = shopfront(X, Y, w2, d2, h2, 3, a, .95)
@@ -511,15 +526,20 @@ def sc_petrol():
     wall(Face((X, Y + d2, .3), (0, -1), d2, h2), [], a), wall(Face((X + w2, Y + d2, .3), (-1, 0), w2, h2), [], a)
     box(X - .3, Y - 1.4, .3 + h2 - .9, w2 + .6, 1.4, .18, w, .015)
     T = slab_roof(X, Y, w2, d2, .3 + h2, a, .55)
-    k = raised_array(X + .5, Y + .45, T, 10, 2, 9, 1.3, 2.8)
+    k = raised_array(X + .45, Y + .45, T, 8, 3, 8, 1.2, 2.8)
     anchor('sales', X + 6, Y, 2.0), anchor('sales-panels', *k)
-    ac_cube(X + 1, Y + 6.1, T), ac_cube(X + 2.6, Y + 6.1, T), water_tank(X + 10.6, Y + 6.8, T, .6, 1.2)
-    car(33.5, -1.6, math.pi / 2, CARS[4])
-    bays(26.7, -4.4, .6, 3, 2.7)
-    shrubs(38.6, 45, 6, 6), shrubs(-14, -6, 21, 7)
-    tree(41.5, 4, 'neem', 1.0, 1), tree(42, 17, 'palm', 1.1, 0), tree(-9.5, 17, 'neem', 1.0, 2), tree(-10, 4, 'mango', .9, 0), tree(20.5, 19.6, 'neem', .8, 1)
+    ac_cube(X + 10.6, Y + .8, T), ac_cube(X + 10.6, Y + 2.5, T), water_tank(X + 11.2, Y + 6.8, T, .65, 1.3)
+    car(32.0, -3.4, math.pi / 2, CARS[4])
+    bays(25.2, -6.0, -.9, 3, 2.7)
+    shrubs(37, 45, 4, 6), shrubs(-14, -4, 21, 8)
+    # exit kerb, planted strip and lane marks
+    box(-13, -9.4, 0, 34, 2.6, .16, concrete('#CFCBC1', '#ADA89E'), .03)
+    plane(-12.85, -9.25, 20.85, -6.95, .166, soil()), shrubs(-12.4, 20.4, -8.1, 17, 1.15, .16)
+    for x0 in (-6, 21.6):
+        plane(x0, -4.6, x0 + 2.0, -4.45, .02, LINE())
+    tree(40.5, 6, 'neem', 1.0, 1), tree(42, 17, 'palm', 1.1, 0), tree(-9.5, 17, 'neem', 1.0, 2), tree(-10, 4, 'mango', .9, 0), tree(22.5, 19.6, 'neem', .8, 1)
     world(elev=36, azim=236)
-    frame((0, 0, .6), (36.5, 12.5, 7.2), az=24, pitch=28, lens=50, fill=.96, up=-.01)
+    frame((0, 0, 1.0), (35.2, 14.5, 7.2), az=23, pitch=29, lens=50, fill=.98, up=-.03)
 
 
 if __name__ == '__main__':

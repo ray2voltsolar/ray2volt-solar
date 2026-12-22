@@ -11,6 +11,18 @@ COLS = 5
 CX, CY, HX = 6.4, 6.9, 9.4      # house_model's stair headroom: its front wall carries the equipment
 
 
+def route(name, *pts):
+    """Corners of one flow line, exported as anchors name.0, name.1 and so on."""
+    for i, p in enumerate(pts):
+        anchor('%s.%d' % (name, i), *p)
+
+
+def slope_at(o, tilt, u, v, up=.05):
+    """A point on a plane of modules whose low left corner is o: u along, v up the slope."""
+    t = math.radians(tilt)
+    return (o[0] + u, o[1] + v * math.cos(t) - up * math.sin(t), o[2] + v * math.sin(t) + up * math.cos(t))
+
+
 def lamp(elev, azim, watts, color, size=1.0):
     """A sun lamp: azim is clockwise from +y, as in world()."""
     l = D.lights.new('sun', 'SUN')
@@ -72,9 +84,18 @@ def home_gear(T, battery):
         f.box(1.24, .06, .9, 1.02, .05, .34, white, .045)
         f.box(1.28, .95, .82, .022, .391, .004, plain('#2E8B57', .4), 0)
         f.box(1.66, 1.08, .06, .12, .1, .06, pipe, 0)
-    anchor('inverter', *f.at(1.69, 1.55, .26))
-    anchor('inverter-left', *f.at(1.3, 1.6, .2)), anchor('inverter-foot', *f.at(1.69, 1.2, .26)), anchor('inverter-right', *f.at(2.08, 1.6, .24))
-    anchor('meter', *f.at(2.65, 1.62, .22)), anchor('battery', *f.at(1.69, .55, .4)), anchor('battery-right', *f.at(2.14, .5, .4))
+    # the array's cable reaches the wall on a tray, then drops to the inverter
+    o = (1.05, .7, T + 1.75)
+    W, S = COLS * (PW + .022), 2 * (PL + .022)
+    corner = slope_at(o, 14, W + .06, S - .1, -.05)
+    path = [corner, f.at(.1, 2.36, .08), f.at(1.69, 2.36, .08)]
+    tube(path, .035, GALV(), 8), tube([path[2], f.at(1.69, 2.1, .14)], .03, pipe, 8)
+    route('pv', slope_at(o, 14, .55, PL + .01), slope_at(o, 14, W + .03, PL + .01), slope_at(o, 14, W + .03, S - .1), f.at(.1, 2.36, .1), f.at(1.69, 2.36, .72), f.at(1.69, 1.9, .26))
+    c = T + 1.02
+    tube([f.at(2.08, 1.1, .04), f.at(2.97, 1.1, .04)], .025, pipe, 8)
+    route('load', f.at(1.9, 1.4, .26), f.at(2.2, 1.12, .1), f.at(2.98, 1.12, .1), (9.53, CY - .5, c), (9.53, .07, c), (9.3, -.32, T - .1), (8.6, -.3, T - 1.2))
+    route('grid', f.at(2.0, 1.62, .26), f.at(2.65, 1.62, .22), f.at(2.65, 2.2, .1), (HX + .02, CY + .3, T + 2.35))
+    route('batt', f.at(1.69, 1.45, .26), f.at(1.69, .5, .4))
     return f
 
 
@@ -99,13 +120,9 @@ def flow_home(state, battery=False):
     for p in e:
         sagline(p, (p[0] + 34, p[1] + 60, p[2]), 1.2)
     sagline(e[0], (HX + .02, CY + .3, T + 2.35), .12, .016)
-    anchor('pole', *e[0]), anchor('drop', HX + .02, CY + .3, T + 2.35)
+    route('wire', e[0], (e[0][0] + 1.7, e[0][1] + 3, e[0][2] - .22), (e[0][0] + 3.4, e[0][1] + 6, e[0][2] - .4))
     light(state, 200)
     frame((1.0, .5, T - 1.0), (11.35, 6.2, T + 3), az=28, pitch=29, lens=50, fill=.975, up=-.055)
-
-
-def sc_flow_home_noon():
-    flow_home('noon', True)
 
 
 def business(state, battery=False):
@@ -115,9 +132,11 @@ def business(state, battery=False):
     plane(-30, -13, 66, 34, .01, concrete('#B7B3AA', '#918C83'))
     road(-25, -16)
     X = 38
-    f, L = shed(0, 0, X, 25, 5.4, 10, doors=((22.6, 4.4, 4.0),), lit=lit)
+    f, L = shed(0, 0, X, 25, 5.4, 10, doors=((25.2, 4.4, 4.0),), lit=lit)
     c = shed_array(f, 10, 1.4, .55, 32, 5)
-    anchor('panels', *c)
+    del c
+    o = f(1.4, .55, .12)
+    W, S = 32 * (PW + .02), 5 * (PL + .02)
     # inverter station: a plinth, a frame and a small roof, facing the yard
     ix, iy = X + 1.6, 2.6
     st, white = GALV(), plain('#EEF0F0', .3, 0, coat=.5)
@@ -133,7 +152,10 @@ def business(state, battery=False):
         q.box(u, .95, 1.15, 1.45, .06, .36, white, .05)
         q.box(u + .32, 1.8, .5, .26, .421, .005, plain('#15191C', .15), 0)
         q.box(u + .05, 1.16, 1.05, .035, .421, .005, plain('#F0A202', .4), 0)
-    anchor('inverter', ix + 2.5, iy + .4, 1.7)
+    g0, u2 = .06, ix + 2.5
+    tube([(X + .1, 6.5, 6.3), (X + .1, 6.5, .1)], .06, st, 8)
+    route('pv', slope_at(o, 10, W - 13.2, 2 * (PL + .02) + PL + .01), slope_at(o, 10, W + .05, 2 * (PL + .02) + PL + .01), (X + .1, 6.9, 6.3), (X + .1, 6.9, g0), (u2 + .3, 6.9, g0), (u2 + .3, iy + 1.3, 3.1), (u2 + .1, iy + .45, 2.0))
+    route('load', (ix + .9, iy + .45, 1.6), (ix + .9, iy - .9, g0), (X + .2, iy - .9, g0), (X + .1, iy - .9, 2.6), (X + .06, -.12, 2.6), (30.6, -.12, 2.6))
     # generator in its acoustic canopy
     gx, gy = X - 1.2, -4.6
     g = plain('#B9B49F', .5)
@@ -145,7 +167,8 @@ def business(state, battery=False):
     for u in (1.7, 3.1):
         k.box(u, .2, 1.25, 1.6, .002, .02, plain('#A9A48F', .5), .01)
     tube([(gx + 4.0, gy + .85, 2.2), (gx + 4.0, gy + .85, 3.2), (gx + 4.25, gy + .85, 3.4)], .09, plain('#6E7174', .5, .6), 10)
-    anchor('generator', gx + 2.3, gy, 1.4)
+    route('dg', (gx + 2.6, gy + .9, 2.35), (gx + 2.6, gy + 2.6, g0), (ix + 1.9, gy + 2.6, g0), (ix + 1.9, iy + .45, 1.5))
+    anchor('generator', gx + 1.0, gy, 1.0)
     if battery:
         bx, by = X + 5.0, -4.5
         box(bx - .25, by - .25, 0, 3.9, 2.7, .25, concrete())
@@ -155,20 +178,36 @@ def business(state, battery=False):
             b.box(.14 + i * 1.05, .15, 1.0, 2.0, .002, .03, plain('#E3E6E6', .4), .012)
             b.box(1.0 + i * 1.05, .95, .05, .4, .034, .04, plain('#55606A', .4), .005)
         b.box(.03, 2.24, 3.34, .06, .034, .005, plain('#2E8B57', .4), 0)
-        anchor('battery', bx + 1.7, by, 1.5)
+        route('batt', (ix + 3.9, iy + .45, 1.6), (ix + 3.9, iy - 1.1, g0), (bx + 1.9, by + 3.2, g0), (bx + 1.9, by + 1.1, 2.75))
     transformer(X + 5.6, 11.0)
-    anchor('transformer', X + 6.9, 11.0, 4.2)
+    tx = X + 6.8
+    route('grid', (ix + 4.2, iy + .45, 1.9), (ix + 4.2, iy + 2.6, g0), (tx - 1.2, 10.8, g0), (tx - 1.2, 10.8, 3.2), (tx, 10.8, 4.5), (tx, 11.0, 8.4))
+    for q in (-.85, -.3, .3, .85):
+        sagline((X + 8.0 + q, 11, 8.45), (X + 40 + q, 50, 9.5), 1.2)
+        sagline((X + 5.6 + q, 11, 8.45), (X + 8.0 + q, 11, 8.45), .06)
+    route('wire', (X + 8.0, 11, 8.45), (X + 9.6, 12.95, 8.2), (X + 11.2, 14.9, 8.05))
     compound_wall([(-30, 31), (66, 31)], 1.8, plaster('#D9D4CA', .4))
     for i in range(16):
         obj(tree_mesh('bush', i % 3), (14 + i * 3.1, 29.6 + .3 * math.sin(i * 2), .02), (0, 0, i), 1.2 + .25 * math.sin(i * 5))
-    treeline(70, 120, -40, 110, 40)
+    for x, y, z, k in ((20, 40, .7, 'mango'), (30, 45, .8, 'neem'), (38, 38, .6, 'neem'), (47, 44, .75, 'mango'), (55, 37, .6, 'neem'), (60, 46, .8, 'mango')):
+        tree(x, y, k, z)
     hills()
 
 
-def sc_flow_business_noon():
-    business('noon', True)
-    light('noon', 220)
-    frame((22.5, 0, 1.5), (46.5, 8.5, 8), az=27, pitch=29, lens=50, fill=.945, up=.012)
+def business_scene(state, battery=False):
+    business(state, battery)
+    light(state, 220)
+    frame((22.5, 0, 1.5), (46.5, 8.5, 8), az=27, pitch=29, lens=50, fill=.945, up=.02)
+
+
+# Each state is rendered without a battery. The -batt scenes add the cabinet and are only used for a
+# small patch round it, which the page lays over the picture on a hybrid system.
+for _s in ('noon', 'cloudy', 'evening', 'night'):
+    globals()['sc_flow_home_' + _s] = lambda s=_s: flow_home(s)
+    globals()['sc_flow_home_%s_batt' % _s] = lambda s=_s: flow_home(s, True)
+for _s in ('noon', 'cloudy', 'evening'):
+    globals()['sc_flow_business_' + _s] = lambda s=_s: business_scene(s)
+    globals()['sc_flow_business_%s_batt' % _s] = lambda s=_s: business_scene(s, True)
 
 
 if __name__ == '__main__':

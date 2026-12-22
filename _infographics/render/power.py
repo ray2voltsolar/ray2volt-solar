@@ -591,9 +591,9 @@ def sc_openaccess():
 def sc_investor():
     plane(-900, -400, 900, 900, -.03, grass_ground())
     W, Dp = 37, 23
-    T = block(0, 0, W, Dp, 3, 3.6, ribbon=True, bay=3.7, win=(2.6, 1.7), chajja=False, m=plaster('#E8E5DD', .25))
+    T = block(0, 0, W, Dp, 2, 3.6, ribbon=True, bay=3.7, win=(2.6, 1.7), chajja=False, m=plaster('#E8E5DD', .25))
     rack_rows(1.6, 1.7, T, 21, 3, 6.5, 13, 2, .45)
-    k = plain('#A7ACAE', .6, .5)
+    k = plain('#C2C5C4', .7, .2)
     for a in ((1.4, 6.75, 25.6, .7), (1.4, 13.25, 25.6, .7), (26.6, 1.2, .8, 15.0)):
         x, y, w, d = a
         box(x, y, T + .08, w, d, .035, k, 0)
@@ -607,14 +607,26 @@ def sc_investor():
     c = plaster('#DFDACF', .3)
     box(hx, hy, T, 8.2, 6.6, 3.1, c, 0), box(hx - .25, hy - .9, T + 3.1, 8.7, 7.7, .16, concrete('#D3CFC6', '#B3AEA3'))
     f = Face((hx, hy, T), (1, 0), 8.2, 3.1)
+    f.box(1.0, 1.2, 1.4, 1.0, -.06, .03, glass_window(), 0), f.box(3.4, 1.2, 1.4, 1.0, -.06, .03, glass_window(), 0)
+    # the inverter row on its own frame, under a small sunshade
+    g, ix, iy = GALV(), 28.4, 2.6
     for i in range(4):
-        inverter(f, .45 + i * .98, 1.05, .76, .86)
-    f.box(.3, .62, 4.0, .1, .02, .1, GALV(), 0)
-    panel_board(f, 4.55, .75, .9, 1.25, .28)
+        x = ix + i * 2.15
+        bar((x, iy, T), (x, iy, T + 2.25), .08, g), bar((x, iy + 1.1, T), (x, iy, T + 1.7), .05, g)
+        box(x - .2, iy - .2, T, .4, .4, .16, concrete(), .01)
+    for z in (.75, 1.45):
+        bar((ix - .1, iy - .05, T + z), (ix + 6.55, iy - .05, T + z), .06, g)
+    sh = quad([(ix - .3, iy - .75, T + 2.2), (ix + 6.75, iy - .75, T + 2.2), (ix + 6.75, iy + .55, T + 2.42), (ix - .3, iy + .55, T + 2.42)], plain('#C6CACB', .5, .3))
+    sh.modifiers.new('s', 'SOLIDIFY').thickness = .04
+    q = Face((ix, iy - .1, T), (1, 0), 6.5, 2.2)
+    for i in range(4):
+        inverter(q, .12 + i * 1.22, .72, 1.02, .84)
+    panel_board(q, 5.15, .5, 1.1, 1.35, .32)
+    box(ix, iy - .3, T + .02, 6.45, .16, .08, g, 0)
     f.box(6.5, 0, 1.05, 2.15, 0, .04, plain('#6B7174', .5, .3), .01), f.box(7.35, 1.0, .1, .05, .04, .04, ALU(), .01)
     for i in range(2):
         for j in range(2):
-            ac_cube(30.2 + i * 2.6, 3.0 + j * 3.6, T, 1.5, 1.1, 1.7)
+            ac_cube(29.6 + i * 2.9, 8.0 + j * 3.2, T, 1.5, 1.1, 1.7)
     water_tank(32.4, 19.2, T + 3.26, .8, 1.5)
     plane(-9, -9, W + 9, Dp + 8, .0, tiles_floor('#B5AEA2', .5))
     road(-24, -15)
@@ -625,10 +637,10 @@ def sc_investor():
     town(38, -75, 85, 4)
     town(-2, -75, -20, 2, 9), town(2, 56, 100, 2, 3)
     ridges(1100, 90)
-    anchor('panels', 12, 4, T + 1), anchor('walkway', 27, 5, T + .1), anchor('inverters', hx + 2.4, hy - .3, T + 1.5)
-    anchor('chillers', 32, 4, T + 1.8), anchor('panels-back', 12, 17, T + 1.2), anchor('meter-panel', hx + 5, hy - .3, T + 1.6), anchor('host', 20, 0, T - 3)
+    anchor('panels', 12, 4, T + 1), anchor('walkway', 27, 5, T + .1), anchor('inverters', ix + 2.4, iy - .4, T + 1.2)
+    anchor('chillers', 31.5, 9, T + 1.8), anchor('panels-back', 12, 17, T + 1.2), anchor('meter-panel', ix + 5.7, iy - .45, T + 1.3), anchor('host', 20, 0, T - 2)
     world(elev=36, azim=236)
-    frame((.5, -.5, T - 2.2), (W - .5, Dp - 2, T + 2.2), az=28, pitch=30, lens=50, fill=1.0, up=-.01)
+    frame((5, 0, T - .6), (W, Dp - 4, T + 1.6), az=27, pitch=27, lens=50, fill=1.06, up=0)
 
 
 def sc_money():
@@ -639,18 +651,18 @@ def sc_money():
     plane(-14, -5, 14, 14, Z + .005, concrete('#B9B4AA', '#8E887D'))
     parapet(-14, -5, 28, 19, Z, .95, a, concrete('#CFCAC0', '#AAA498'))
     for r in range(2):
-        c = raised_array(-11.5, .9 + r * 6.2, Z, 15, 2, 15, .75, 2.6)
+        c = raised_array(-11.5, -.7 + r * 6.2, Z, 15, 2, 15, .75, 2.6)
         if r == 0:
             anchor('panels', c[0] - 1, c[1], c[2])
     # a galvanised stand with the inverter and an energy meter
     g = GALV()
-    sx, sy = 1.0, -2.1
+    sx, sy, h = -.8, -1.9, .42
     for x in (sx, sx + 1.55):
-        bar((x, sy, Z), (x, sy, Z + 1.78), .05, g)
+        bar((x, sy, Z), (x, sy, Z + 1.78 + h), .05, g)
         box(x - .12, sy - .12, Z, .24, .24, .1, concrete(), .01)
     for z in (.82, 1.62):
-        bar((sx - .06, sy - .04, Z + z), (sx + 1.61, sy - .04, Z + z), .042, g)
-    f = Face((sx, sy - .06, Z), (1, 0), 1.6, 1.8)
+        bar((sx - .06, sy - .04, Z + z + h), (sx + 1.61, sy - .04, Z + z + h), .042, g)
+    f = Face((sx, sy - .06, Z + h), (1, 0), 1.6, 1.8)
     f.box(.06, .92, .7, .8, .03, .24, plain('#E3E5E5', .35, coat=.4), .035)
     f.box(.14, 1.33, .54, .29, .272, .004, plain('#1A1D20', .25, coat=.6), .0)
     f.box(.17, 1.355, .48, .24, .277, .002, glow('#B9D7DA', 1.5), 0)
@@ -668,13 +680,16 @@ def sc_money():
     text('04827.6', .062, d, f.at(1.165, 1.427, .1895), depth=.0004), text('kWh', .028, d, f.at(1.285, 1.415, .1895), depth=.0004)
     f.box(1.1, 1.17, .16, .05, .182, .004, WHITE(), 0)
     for u in (.2, .33, .46, .59):
-        tube([f.at(u, .93, .15), f.at(u, .72, .14), f.at(u, .1, .05)], .012, BLACK(), 8, bez=True)
+        tube([f.at(u, .93, .15), f.at(u, .72, .14), f.at(u, .06 - h, .05)], .012, BLACK(), 8, bez=True)
     tube([f.at(.68, .93, .15), f.at(.75, .72, .12), f.at(1.1, .72, .12), f.at(1.18, 1.03, .1)], .014, BLACK(), 8, bez=True)
     anchor('inverter', *f.at(.4, 1.48, .3)), anchor('meter', *f.at(1.18, 1.42, .2))
     town(30, -90, 90, 4), ridges(1000, 95)
-    world(elev=9, azim=262, haze=1.6, size=1.5)
-    EXPOSURE['v'] = .5
-    camera((-.55, 0, Z + 1.35), 6.4, 9, 9, 34, fstop=8)
+    world(elev=7, azim=248, haze=2.2, size=1.5)
+    l = D.lights.new('gold', 'SUN')
+    l.energy, l.color, l.angle = 1.6, hexlin('#FFA85C')[:3], .02
+    link(D.objects.new('gold', l)).rotation_euler = Vector((math.sin(math.radians(248)), math.cos(math.radians(248)), math.tan(math.radians(9)))).to_track_quat('Z', 'Y').to_euler()
+    EXPOSURE['v'] = .45
+    camera((-1.16, -.36, Z + 1.54), 5, 14, 17, 34, fstop=9)
 
 
 def worksite(W, Dp, T, m=None):

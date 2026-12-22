@@ -1,0 +1,45 @@
+{
+ "install": {
+  "String layout": "modules",
+  "Roof supports": "legs",
+  "Cables and inverter": "reel",
+  "Follow-up": "clipboard",
+  "Front face": "modules-front",
+  "Raised frame": "frame",
+  "On the roof": "modules",
+  "On the ground": "yard",
+  "On the road": "van",
+  "After handover": "inverter"
+ },
+ "investor": {
+  "Plant size": "panels",
+  "Credit record": "host",
+  "Roof rights": "walkway",
+  "Daytime load": "chillers",
+  "Project selection": "host",
+  "Your investment": "panels",
+  "Power generation": "inverters",
+  "Regular returns": "meter-panel"
+ },
+ "raycare": {
+  "pin: Bonding continuity": "bond",
+  "pin: Earth resistance": "earth-strip",
+  "Dust": "dust",
+  "Downtime": "switch-box",
+  "Inverter and wiring": "conduit",
+  "Heat": "air-gap",
+  "pin: Every 10 to 14 days": "wash-line",
+  "pin: Microfibre mop": "brush",
+  "pin: Cool panels": "clean",
+  "Water": "bucket",
+  "Brush": "brush",
+  "Access": "walkway",
+  "Droppings": "droppings",
+  "Inverter": "inverter",
+  "Log": "clipboard",
+  "Cleaning": "clean",
+  "Visual checks": "clean-front",
+  "Inverter checks": "inverter",
+  "Generation review": "clipboard"
+ }
+}

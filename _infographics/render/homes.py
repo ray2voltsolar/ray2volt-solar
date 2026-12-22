@@ -394,7 +394,7 @@ def town_house(w, d, fl, cols, rows, color, raised=True, tilt=12):
     if raised:
         raised_array(x0, .35, T, cols, rows, tilt, 1.7, 3.2)
     else:
-        rack_rows(x0, .5, T, cols, 2, 3.4, tilt, rows, .4)
+        rack_rows(x0, .45, T, cols, 1, 4, tilt, rows, .5)
 
 
 def school(w=34):
@@ -418,8 +418,7 @@ def hospital(w=27, d=15):
     T = block(0, 0, w, d, 4, 3.4, m, bay=3.4, z=.5, ribbon=True, chajja=False, panes=3, win=(2, 1.5))
     f = Face((0, 0, .5), (1, 0), w, 13.6)
     f.box(w / 2 - 2.6, 0, 5.2, 14.9, 0, .5, m, .01)
-    r = plain('#A8453F', .5)
-    f.box(w / 2 - .9, 11.7, 1.8, .6, .5, .08, r, 0), f.box(w / 2 - .3, 11.1, .6, 1.8, .5, .085, r, 0)
+    f.box(w / 2 - .9, 11.7, 1.8, .6, .5, .08, g, 0), f.box(w / 2 - .3, 11.1, .6, 1.8, .5, .085, g, 0)
     text('HOSPITAL', .95, g, (w / 2, -.55, 10.6), depth=.03)
     f.box(w / 2 - 4, 3.0, 8, .35, 0, 5, concrete('#D3CFC6', '#B3AEA3'))
     for x in (w / 2 - 3.7, w / 2 + 3.4):
@@ -463,7 +462,7 @@ def sc_town():
         plane(-140, j * Q - RY - .9, 140, j * Q - RY, .02, concrete('#B5AFA3', '#8D877C')), plane(-140, j * Q, 140, j * Q + .9, .02, concrete('#B5AFA3', '#8D877C'))
     for i in I:
         plane(i * P - RX, -70, i * P, 220, .012 if i % 2 else .014, asphalt())
-    V = [(9.6, 10, 2, 7, 3, '#E9E4DA'), (10.4, 10, 1, 8, 3, '#DDD3C3'), (9.0, 10.4, 2, 7, 3, '#D8D8D4'), (11, 10, 2, 8, 3, '#EAE6DF'), (9.6, 10, 3, 7, 3, '#DCD2C0'), (10.4, 10.2, 2, 8, 2, '#CFC6B6'), (8.6, 10, 1, 6, 3, '#E4DED2')]
+    V = [(9.6, 10, 2, 7, 3, '#E9E4DA'), (10.4, 10, 1, 8, 3, '#DDD3C3'), (9.0, 10.4, 2, 7, 3, '#D8D8D4'), (11, 10, 2, 8, 3, '#EAE6DF'), (9.6, 10, 3, 7, 3, '#DCD2C0'), (10.4, 10.2, 2, 8, 3, '#CFC6B6'), (8.6, 10, 1, 6, 3, '#E4DED2')]
     H = [(v[0], bake(town_house, *v[:5], v[5], k != 5)) for k, v in enumerate(V)]
     big = {(0, 0): ('shed', bake(town_shed), 0, 1.6), (0, 1): ('school', bake(school), 1, 11.5), (-1, 1): ('hospital', bake(hospital), 4, 6.2)}
     row = bake(shop_row)
@@ -491,7 +490,12 @@ def sc_town():
                     w, me = rnd.choice(H)
                     if x + w > x1 - .2:
                         break
-                    obj(me, (x, y + rnd.uniform(-.3, .3), 0))
+                    if rnd.random() < .1 and j:            # a plot left as a small garden
+                        plane(x, y, x + w, y + 9.5, .02, grass_ground())
+                        for q in (.25, .72):
+                            tree(x + w * q, y + rnd.uniform(3, 7), rnd.choice(('mango', 'palm', 'neem')), rnd.uniform(.7, .95))
+                    else:
+                        obj(me, (x, y + rnd.uniform(-.3, .3), 0))
                     x += w + rnd.uniform(1.0, 1.9)
         for i in range(-10, 9):
             if rnd.random() < .5:
@@ -503,6 +507,11 @@ def sc_town():
     # school yard and hospital forecourt
     for x, y, s in ((3, 34, .8), (33, 34, .75), (17, 33, .6), (-41, 33.5, .7), (-9, 33.5, .75)):
         tree(x, y, 'neem', s)
+    lathe([(.05, 0), (.03, 9)], WHITE(), 10, (17, 35.5, 0))
+    for x in (8, 26):                                     # goalposts in the school yard
+        for a in (-1.5, 1.5):
+            bar((x, 36 + a, 0), (x, 36 + a, 2.1), .09, WHITE())
+        bar((x, 34.5, 2.1), (x, 37.5, 2.1), .09, WHITE())
     for x in (-37, -34, -14):
         obj(cars[0], (x, 34.2, .02), (0, 0, math.pi / 2))
     treeline(205, 330, -260, 200, 150, s=(.9, 1.5))

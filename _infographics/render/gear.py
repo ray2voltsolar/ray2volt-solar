@@ -56,7 +56,7 @@ def sheet(M, m, t=.004, curl=0.0, wave=0.0, w=MW, l=ML, n=36, corner=1):
     for j in range(n + 1):
         for i in range(n + 1):
             x, y = w * (i / n - .5), l * (j / n - .5)
-            q = max(0, (corner * x / w + .5) + (y / l + .5) - 1.72) / .28
+            q = max(0, (corner * x / w + .5) + (y / l + .5) - 1.80) / .20
             z = curl * q * q + wave * math.sin(5 * x + 1.3) * math.cos(3.1 * y)
             V.append((x - corner * curl * .4 * q * q, y - curl * .4 * q * q, z))
     for j in range(n):
@@ -79,7 +79,7 @@ def put(M, o):
     return o
 
 
-def mc4(M, male=True, s=1.9):
+def mc4(M, male=True, s=2.7):
     """One MC4 plug along +x, `s` times life size."""
     b, r = plain('#191A1C', .42), (0, math.pi / 2, 0)
     put(M, lathe([(.0062 * s, 0), (.0085 * s, .003 * s), (.0085 * s, .016 * s), (.0098 * s, .017 * s), (.0098 * s, .03 * s)], b, 28, rot=r))
@@ -117,7 +117,7 @@ def cyclorama(color='#C6C8C9', y=6.0, r=3.0):
 
 
 def sc_panel():
-    th, lean, s = math.radians(48), math.radians(7), .42
+    th, lean, s = math.radians(43), math.radians(7), .455
     B = Vector((math.sin(th), math.cos(th), 0))
     R = (Matrix.Rotation(-th, 4, 'Z') @ Matrix.Rotation(math.pi / 2 - lean, 4, 'X'))
     z0 = .13 + ML / 2
@@ -149,10 +149,10 @@ def sc_panel():
     for a, b, c, d in ((-x, -y, 2 * x, e), (-x, y - e, 2 * x, e), (-x, -y + e, e, 2 * y - 2 * e), (x - e, -y + e, e, 2 * y - 2 * e)):
         put(card(1), box(a, b, -.005, c, d, .010, edge, 0))
     anchor('glass', *at(1, .30, .30))
-    eva = [film('#F3F5F6', .5, .3, .1, 'eva'), film('#FFFFFF', .12, .3, .1, 'evarim')]
-    sheet(card(2), eva, .004, .10, .010)
+    eva = [film('#F3F5F6', .62, .3, .1, 'eva'), film('#FFFFFF', .12, .3, .1, 'evarim')]
+    sheet(card(2), eva, .004, .05, .012)
     anchor('front-film', *at(2, .30, -.02))
-    sheet(card(4), eva, .004, .11, -.010)
+    sheet(card(4), eva, .004, .05, -.012)
     anchor('rear-film', *at(4, .32, .12))
 
     # 3 cells, ribbons and cross connectors
@@ -187,7 +187,7 @@ def sc_panel():
     # 6 junction box with its lid lifted off, two cables and MC4 plugs
     J = card(6.5) @ Matrix.Translation((.16, .26, 0)) @ Matrix.Rotation(math.radians(-8), 4, 'Y')
     k = plain('#1B1C1E', .45)
-    q = 1.75
+    q = 2.0
     jw, jh, jd = .15 * q, .115 * q, .026 * q
     put(J, box(-jw / 2, -jh / 2, -jd, jw, jh, .008, k, .004))
     for a, b, c, e in ((-jw / 2, -jh / 2, jw, .012), (-jw / 2, jh / 2 - .012, jw, .012), (-jw / 2, -jh / 2 + .012, .012, jh - .024), (jw / 2 - .012, -jh / 2 + .012, .012, jh - .024)):
@@ -201,13 +201,25 @@ def sc_panel():
     anchor('junction-box', *(J @ Vector((0, 0, 0))))
     cab = plain('#141516', .5)
     base = J @ Vector((0, 0, 0))
-    for x, end, rot, male in ((-1, (2.02, .32), math.radians(-158), True), (1, (2.36, .10), math.radians(-150), False)):
+    for x, end, rot, male in ((-1, (1.98, .22), math.radians(-160), True), (1, (2.30, -.10), math.radians(-152), False)):
         a = J @ Vector((x * jw * .3, -jh / 2 - .04, -jd / 2))
         h = Vector((math.cos(rot), math.sin(rot), 0))
-        e = Vector((*end, .021))
-        tube([tuple(a), tuple(a + Vector((0, 0, -.22))), (base.x + .10 + x * .10, base.y - .02, .30), (base.x + .30 + .06 * x, base.y - .34, .016), tuple(e - h * .30 + Vector((.05, .02, -.005))), tuple(e - h * .06), tuple(e)], .0088, cab, 16, bez=True)
+        e = Vector((*end, .028))
+        # an evenly sampled spline: straight down, a loose turn on the floor, then out to the plug
+        side = Vector((.34 + .05 * x, -.10, 0))
+        ctl = [a, a + Vector((0, 0, -.35)), Vector((a.x + .02, a.y - .02, .30)), Vector((a.x + .10, a.y - .06, .06)), Vector((a.x, a.y, 0)) + side * .8 + Vector((0, 0, .011)),
+               Vector((a.x + .30 + .05 * x, a.y - .38, .011)), e - h * .22 + Vector((0, 0, -.012)), e - h * .05, e]
+        full = [ctl[0]] + ctl + [ctl[-1]]
+        pts = []
+        for n in range(1, len(full) - 2):
+            p0, p1, p2, p3 = full[n - 1:n + 3]
+            for m in range(10):
+                u = m / 10
+                v = .5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u ** 3)
+                pts.append((v.x, v.y, max(v.z, .0105)))
+        tube(pts + [tuple(e)], .0098, cab, 16)
         mc4(Matrix.Translation(e) @ Matrix.Rotation(rot, 4, 'Z'), male)
-        anchor('connector' if male else 'connector-2', *(e + h * .09))
+        anchor('connector' if male else 'connector-2', *(e + h * .1))
 
     cyclorama()
     w = D.worlds.new('studio')
@@ -219,7 +231,7 @@ def sc_panel():
     area((4.6, -1.6, 3.0), (1.0, .8, .8), 2.0, 90, '#E8F0FF')
     area((1.0, 4.2, 4.6), (1.0, 1.0, .6), 3.0, 170)
     EXPOSURE['v'] = .75
-    frame((-.42, -.4, .0), (2.62, 2.0, 1.78), 0, 15, 72, .97)
+    frame((-.42, -.4, .0), (2.60, 2.0, 1.80), 0, 15, 72, .97)
 
 
 # ── equipment on a wall ───────────────────────────────────────────────────────
@@ -391,7 +403,7 @@ def mast(x, y, z, h=2.8):
     return t + .1
 
 
-def plant_room(W, Dp, H, wall_c='#D9D4C8', cols=7, tilt=17, front=.75, x0=.55):
+def plant_room(W, Dp, H, wall_c='#D9D4C8', cols=7, tilt=21, front=.75, x0=.55):
     """A plain single-storey block with a raised array; its front wall is bare for equipment."""
     a, ch = plaster(wall_c, .22), concrete('#CFCBC1', '#ADA89D')
     box(-.12, -.12, 0, W + .24, Dp + .24, .22, concrete('#A9A49A', '#86817A'))
@@ -533,7 +545,7 @@ def sc_components():
     desk(f, 6.36, .92, 1.62)
     anchor('file', *f.at(7.62, 1.25, .37))
     anchor('test-kit', *f.at(6.65, 1.14, .32))
-    frame((-.1, -1.0, .1), (W + .2, 3.6, T + 1.95), az=21, pitch=17, lens=62, fill=.97, up=-.0)
+    frame((-.1, -1.0, .1), (W + .2, 3.6, T + 2.2), az=21, pitch=17, lens=62, fill=.97, up=-.0)
     EXPOSURE['v'] = -.4
 
 
@@ -651,13 +663,15 @@ def sc_hybridkit():
     conduit(f, [(5.38, 2.0), (5.38, H - .02)], .028)
     conduit(f, [(6.61, 1.94), (6.61, H - .28)], .03)
     # grid pole and service cable
-    px, py, ph = W + 1.75, 1.3, 6.1
+    px, py, ph = W + 1.55, 1.2, 5.75
     e = power_pole(px, py, ph, math.pi / 2.6)
     far = power_pole(px + 26, py + 16, 7.5, math.pi / 2.6)
     for p, q in zip(e, far):
-        sagline(p, q, .7, .014)
-    f.box(6.53, H - .30, .16, .16, 0, .09, GREY(), .01)
-    sagline((px - .08, py - .1, ph - .8), f.at(6.62, H - .2, .10), .22, .018)
+        sagline(p, q, .5, .014)
+    sx, sy = W - .55, .02
+    tube([(sx, sy, T - .1), (sx, sy, z + .95), (sx + .04, sy, z + 1.06), (sx + .13, sy, z + 1.08), (sx + .18, sy, z + 1.0)], .032, STEEL(), 16)
+    conduit(f, [(6.61, 1.94), (6.61, H - .22), (sx, H - .22), (sx, H - .02)], .03)
+    sagline((px - .08, py - .1, ph - .8), (sx + .17, sy, z + 1.0), .22, .018)
     box(px - .17, py - .20, 2.0, .34, .07, .42, GREY(), .01)
     tube([(px - .02, py - .165, 2.42), (px - .02, py - .15, ph - .8)], .02, BLACK(), 10)
     anchor('grid', px, py, ph - .5)
@@ -666,8 +680,8 @@ def sc_hybridkit():
     generator(gx, gy)
     anchor('generator', gx + .75, gy, 1.0)
     conduit(f, [(5.82, tr), (5.82, -.02)], .035, clips=False)
-    tube([f.at(5.82, -.0, .041), (5.82, -.17, .20), (5.82, -.19, .045), (5.82, -.6, .045), (5.95, -1.75, .045), (6.5, -1.85, .045)], .035, plain('#3A3D40', .6), 16)
-    frame((-.1, -1.75, .1), (W + 1.9, 3.4, T + 1.95), az=21, pitch=17, lens=62, fill=.97)
+    tube([f.at(5.82, -.0, .041), (5.82, -.17, .20), (5.82, -.19, .045), (5.82, -1.95, .045), (6.5, -1.95, .045)], .035, STEEL(), 16)
+    frame((-.1, -1.75, .1), (W + 2.0, 3.4, T + 2.25), az=21, pitch=17, lens=62, fill=.97)
     EXPOSURE['v'] = -.4
 
 
