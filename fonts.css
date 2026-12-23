@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Fonts, served from this site: Google Sans Flex for headings, Assistant for
+   text. Each is cut to the letters the site uses and weights 400 to 700, so
+   the two files a page needs are 34 KB together. The "-extra" files hold rare
+   signs and load only on a page that shows one. Both are under the SIL Open
+   Font Licence (fonts/OFL.txt).
+   ========================================================================== */
+@font-face {
+    font-family: 'Google Sans Flex';
+    src: url(fonts/gsf-core.woff2) format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+20-7E, U+A0, U+A9, U+B0, U+B2-B3, U+B7, U+BD, U+D7, U+F7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+20B9, U+2212, U+2248, U+2264-2265;
+}
+@font-face {
+    font-family: 'Google Sans Flex';
+    src: url(fonts/gsf-extra.woff2) format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+A3, U+AE, U+B1, U+B5, U+B9, U+BC, U+BE, U+E0, U+E8-E9, U+F1, U+F6, U+FC, U+3BC, U+200B, U+2070, U+2074-2079, U+207B, U+2080-2089, U+20AC, U+2122, U+221A;
+}
+@font-face {
+    font-family: 'Assistant';
+    src: url(fonts/ast-core.woff2) format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+20-7E, U+A0, U+A9, U+B0, U+B2-B3, U+B7, U+BD, U+D7, U+F7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2212, U+2248, U+2264-2265;
+}
+@font-face {
+    font-family: 'Assistant';
+    src: url(fonts/ast-extra.woff2) format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+A3, U+AE, U+B1, U+B5, U+B9, U+BC, U+BE, U+E0, U+E8-E9, U+F1, U+F6, U+FC, U+3B8, U+3C0, U+2074, U+20AC, U+2122, U+2202, U+220F, U+2211, U+221A, U+221E, U+222B;
+}
+
+/* Assistant has no rupee sign, so it borrows the heading font's */
+@font-face {
+    font-family: 'Assistant';
+    src: url(fonts/gsf-core.woff2) format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+20B9;
+}
+
+/* Stand-ins with the same measurements, so nothing moves when the fonts arrive */
+@font-face {
+    font-family: 'Heading Stand-in';
+    src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+    size-adjust: 100.8%;
+    ascent-override: 95.9%;
+    descent-override: 28.4%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'Heading Stand-in Android';
+    src: local('Roboto'), local('Roboto Regular');
+    size-adjust: 101.5%;
+    ascent-override: 95.2%;
+    descent-override: 28.2%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'Text Stand-in';
+    src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+    size-adjust: 92.1%;
+    ascent-override: 110.9%;
+    descent-override: 31.2%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'Text Stand-in Android';
+    src: local('Roboto'), local('Roboto Regular');
+    size-adjust: 92.7%;
+    ascent-override: 110.2%;
+    descent-override: 31.0%;
+    line-gap-override: 0%;
+}

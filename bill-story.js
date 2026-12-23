@@ -18,7 +18,8 @@
     if (!roots.length) return;
 
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+    let grouping = null;
+    const inr = { format: n => (grouping || (grouping = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }))).format(n) };
     const money = n => (n < -0.5 ? '−₹' : '₹') + inr.format(Math.abs(Math.round(n)));
     const count = n => inr.format(Math.round(n));
     const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
@@ -26,7 +27,7 @@
 
     // ──────────────────────────────────────────────────────────
     // 1. The bill maths. Rates and shares are illustrative.
-    //    Months run in the net-metering banking year, April to March.
+    //    Months run April to March, like the DISCOM's year.
     // ──────────────────────────────────────────────────────────
     const MONTHS = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
     // Use peaks with summer cooling; output dips in the monsoon and the
@@ -39,28 +40,31 @@
     // to buy, so the cut stays within the site's "up to 90%"
     const HOME = {
         min: 1200, max: 10000, step: 100, start: 3000,
-        rate: 7.5, fixed: 150, shareOnSite: 0.4, leftoverRate: 2.75
+        rate: 7.5, fixed: 150, shareOnSite: 0.4
     };
 
     const BUSINESS = {
         min: 30000, max: 500000, step: 5000, start: 150000,
-        rate: 9, demandShare: 0.12, cover: 0.75, shareOnSite: 0.85, exportRate: 3
+        rate: 9, demandShare: 0.12, cover: 0.75, shareOnSite: 0.85
     };
 
-    // A home on net metering: exports are set off against imports unit for unit,
-    // and spare units are banked for later months
-    function homeMonth(used, gen, bank) {
+    // Units left over at the end of a month are paid at the feed-in rate
+    // (APERC Regulation 4 of 2023)
+    const FEED_IN = 2.09;
+
+    // A home on net metering: exports are set off against the month's imports
+    // unit for unit, and what is left over is paid for
+    function homeMonth(used, gen) {
         const onSite = Math.min(used, gen * HOME.shareOnSite);
         const imported = used - onSite;
         const exported = gen - onSite;
-        const available = bank + exported;
-        const billed = Math.max(0, imported - available);
+        const billed = Math.max(0, imported - exported);
         return {
             used: used,
             imported: imported,
             exported: exported,
             billed: billed,
-            bank: Math.max(0, available - imported),
+            paid: Math.max(0, exported - imported) * FEED_IN,
             energy: billed * HOME.rate,
             fixed: HOME.fixed,
             total: HOME.fixed + billed * HOME.rate,
@@ -77,28 +81,28 @@
             used: used, imported: used, exported: 0, billed: used,
             energy: used * HOME.rate, fixed: HOME.fixed, total: bill, solarShare: 0
         };
-        const after = homeMonth(used, gen, 0);
-        let bank = 0;
+        const after = homeMonth(used, gen);
+        let paid = 0;
         const year = MONTHS.map((m, i) => {
             const u = used * USE[i];
-            const month = homeMonth(u, gen * SUN[i], bank);
-            bank = month.bank;
+            const month = homeMonth(u, gen * SUN[i]);
+            paid += month.paid;
             return { before: HOME.fixed + u * HOME.rate, after: month.total };
         });
         return {
             kw: kw, used: used, before: before, after: after, year: year,
-            leftover: bank * HOME.leftoverRate,
+            leftover: paid,
             size: kw + ' kW'
         };
     }
 
     // A business uses most of its solar as it is made; the little it exports
-    // is credited at a lower rate. Demand charges do not change.
+    // is counted at the feed-in rate. Demand charges do not change.
     function businessMonth(used, gen, demand) {
         const onSite = Math.min(used, gen * BUSINESS.shareOnSite);
         const imported = used - onSite;
         const exported = gen - onSite;
-        const credit = exported * BUSINESS.exportRate;
+        const credit = exported * FEED_IN;
         return {
             used: used,
             imported: imported,
@@ -128,7 +132,7 @@
         return { kw: kw, used: used, before: before, after: after, year: year, leftover: 0, size: kw + ' kW' };
     }
 
-    // The year's bills added up. Units still banked in March are paid out.
+    // The year's bills added up, less what was paid for units left over.
     function yearTotals(r) {
         return {
             before: r.year.reduce((a, m) => a + m.before, 0),
@@ -149,7 +153,7 @@
             { key: 'imported', label: 'Units from the grid', fmt: count },
             { key: 'exported', label: 'Units exported', fmt: n => (n > 0.5 ? '−' : '') + count(n) },
             { key: 'energy', label: 'Energy charges', fmt: money, sub: (m) => count(m.imported) + ' units × ₹9.00' },
-            { key: 'credit', label: 'Export credit', fmt: n => money(-n), sub: (m) => m.exported ? count(m.exported) + ' units × ₹3.00' : '' },
+            { key: 'credit', label: 'Export credit', fmt: n => money(-n), sub: (m) => m.exported ? count(m.exported) + ' units × ₹2.09' : '' },
             { key: 'demand', label: 'Demand charges', fmt: money, sub: (m, after) => after ? 'Unchanged' : 'For your contract demand' }
         ]
     };
@@ -159,13 +163,13 @@
             label: 'Your monthly bill',
             hint: r => `About ${count(r.used)} units a month, suited to a ${r.size} system`,
             payback: 'Most homes recover the cost in 4 to 5 years after subsidy, subject to a site audit.',
-            fine: 'Illustrative: ₹7.50 a unit, ₹150 a month in fixed charges, 120 units per kW a month on average and net metering, with spare units banked from April to March. Your tariff, roof and usage set the real figures.'
+            fine: 'Illustrative: ₹7.50 a unit, ₹150 a month in fixed charges, 120 units per kW a month on average and net metering settled every month, with spare units paid at ₹2.09. Your tariff, roof and usage set the real figures.'
         },
         business: {
             label: 'Your monthly bill',
             hint: r => `About ${count(r.used)} units a month, suited to a ${r.size} plant`,
             payback: 'Businesses typically recover the cost in 3 to 5 years, subject to a site audit.',
-            fine: 'Illustrative: ₹9.00 a unit, demand charges at 12% of today’s bill, 120 units per kW a month, 85% of solar used on site and exports credited at ₹3.00. Units bought in the evening peak can cost more. Your tariff and load pattern set the real figures.'
+            fine: 'Illustrative: ₹9.00 a unit, demand charges at 12% of today’s bill, 120 units per kW a month, 85% of solar used on site and exported units counted at ₹2.09. Units bought in the evening peak can cost more. Your tariff and load pattern set the real figures.'
         }
     };
 
@@ -466,5 +470,16 @@
         io.observe(targets.year);
     };
 
-    roots.forEach(root => new BillStory(root));
+    // Build each one a little before it scrolls into view, so the page opens
+    // without waiting for it
+    if ('IntersectionObserver' in window) {
+        const near = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            near.unobserve(entry.target);
+            new BillStory(entry.target);
+        }), { rootMargin: '600px 0px' });
+        roots.forEach(root => near.observe(root));
+    } else {
+        roots.forEach(root => new BillStory(root));
+    }
 })();

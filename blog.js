@@ -50,6 +50,7 @@
         });
         if (!sections.length) return;
 
+        // Positions are read when the reader scrolls, not while the page opens
         function measure() {
             const scrollY = window.scrollY;
             for (const section of sections) {
@@ -62,6 +63,7 @@
         let current = null;
 
         function sync() {
+            measure();
             const line = window.scrollY + 140;
             let found = sections[0];
             for (const section of sections) {
@@ -96,16 +98,10 @@
             }, 100);
         }
 
-        function onResize() {
-            measure();
-            onScroll();
-        }
-
-        measure();
         window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onResize, { passive: true });
-        window.addEventListener('load', onResize, { passive: true, once: true });
-        sync();
+        window.addEventListener('resize', onScroll, { passive: true });
+        links[0].classList.add('active');
+        current = sections[0];
     }
 
     // ──────────────────────────────────────────────────────────
@@ -119,8 +115,12 @@
     const FOLD_MIN_WORDS = 45;
     const WORDS_PER_MINUTE = 220;
 
+    // Words a person reads: equation markup and the labels of drawings do not count
     function wordsIn(el) {
-        return (el.textContent.match(/\S+/g) || []).length;
+        const count = function (node) { return (node.textContent.match(/\S+/g) || []).length; };
+        let words = count(el);
+        el.querySelectorAll('math, svg').forEach(function (node) { words -= count(node); });
+        return words;
     }
 
     function initQuickRead() {

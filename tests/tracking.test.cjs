@@ -3,6 +3,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
+// Pages as people write them, before _build puts the CSS inside
+const { source: written } = require('../_build/page.cjs');
 
 function storage(initial) {
     const data = new Map(Object.entries(initial || {}));
@@ -124,7 +126,7 @@ test('pages that read the stored campaign load script.js before their own script
         .filter(name => fs.readFileSync(name, 'utf8').includes('window.ray2voltCampaign'));
     assert.ok(pages.includes('commercial-solar-estimate.html'));
     for (const name of pages) {
-        const html = fs.readFileSync(name, 'utf8');
+        const html = written(fs.readFileSync(name, 'utf8'));
         const site = html.indexOf('<script src="script.js"></script>');
         assert.ok(site !== -1, name + ' loads script.js without defer');
         assert.ok(site < html.indexOf('window.ray2voltCampaign'), name + ' loads script.js before reading the campaign');

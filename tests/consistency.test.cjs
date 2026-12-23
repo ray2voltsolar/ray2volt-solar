@@ -19,10 +19,12 @@ for (const page of pages) {
     const name = path.relative(root, page).replace(/\\/g, '/');
     const body = bodyOf(fs.readFileSync(page, 'utf8'));
 
-    test(`${name} has no inline styles apart from hidden honeypot fields`, () => {
+    test(`${name} has no inline styles apart from hidden honeypot fields and the Tag Manager fallback`, () => {
         const tags = [...body.matchAll(/<([a-z0-9]+)\b[^>]*\bstyle\s*=\s*"([^"]*)"[^>]*>/gi)];
-        const stray = tags.filter(([, tag, style]) =>
-            !(tag.toLowerCase() === 'input' && /^\s*display:\s*none;?\s*$/i.test(style)));
+        // The Tag Manager fallback is Google's own markup, which tag-installation.test.cjs requires
+        const stray = tags.filter(([all, tag, style]) =>
+            !(tag.toLowerCase() === 'input' && /^\s*display:\s*none;?\s*$/i.test(style)) &&
+            !all.startsWith('<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BX8QZ4R"'));
         assert.deepEqual(stray.map(match => match[0].slice(0, 120)), []);
     });
 

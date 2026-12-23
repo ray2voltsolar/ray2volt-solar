@@ -340,7 +340,7 @@
 
 @media (max-width: 960px) {
     .calc {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -425,7 +425,7 @@
 .result dd {
     font-family: var(--font-heading);
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--white);
     font-variant-numeric: tabular-nums;
     margin: 0;

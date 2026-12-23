@@ -151,6 +151,14 @@
             field.setAttribute('aria-invalid', ok ? 'false' : 'true');
             if (!ok && !firstInvalid) firstInvalid = field;
         });
+        // A loan needs its years, or it would count as money that is never paid back
+        const loan = form.elements.loanAmount;
+        const years = form.elements.loanYears;
+        if (loan && years) {
+            const missing = parseFloat(loan.value) > 0 && !(parseFloat(years.value) > 0);
+            years.setAttribute('aria-invalid', String(missing));
+            if (missing && !firstInvalid) firstInvalid = years;
+        }
         return firstInvalid;
     }
 
@@ -162,7 +170,7 @@
             const invalid = checkRequired(form);
             if (invalid) {
                 if (results) results.hidden = true;
-                if (status) status.textContent = 'Fill in the fields marked * to see the estimate.';
+                if (status) status.textContent = invalid.name === 'loanYears' ? 'Enter how many years the loan runs for.' : 'Fill in the fields marked * to see the estimate.';
                 if (e && e.type === 'submit') {
                     const fold = invalid.closest && invalid.closest('details');
                     if (fold) fold.open = true;
@@ -196,7 +204,7 @@
                 const r = roi(input);
                 const pb = r.paybackYear;
                 setText(out, 'payback', pb === null ? 'Not within 25 years' : pb.toFixed(1) + ' years');
-                setText(out, 'irr', pct(r.irr));
+                setText(out, 'irr', r.flows[0] >= 0 ? 'Not applicable' : pct(r.irr));
                 setText(out, 'npv', money(r.npv));
                 setText(out, 'savings', money(r.totalSavings));
                 setText(out, 'net', money(r.totalNet));
@@ -208,7 +216,7 @@
                 const tbody = out.querySelector('tbody');
                 const rowFrag = document.createDocumentFragment();
                 const zero = document.createElement('tr');
-                zero.innerHTML = '<th scope="row">0</th><td class="num">...</td><td class="num">...</td><td class="num">...</td><td class="num">...</td><td class="num">...</td>'
+                zero.innerHTML = '<th scope="row">0</th><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td>'
                     + '<td class="num">' + money(r.flows[0]) + '</td><td class="num">' + money(r.flows[0]) + '</td>';
                 rowFrag.appendChild(zero);
                 r.rows.forEach(row => {
@@ -277,7 +285,7 @@
                     ? 'That is ' + (d.perUnit / tariff).toFixed(1) + ' times the grid rate you entered (₹' + tariff.toFixed(2) + ' per unit).'
                     : 'Enter your grid rate per unit to compare.');
                 setText(out, 'monthly', d.unitsPerMonth > 0 ? money(d.costPerMonth) + ' a month' : 'Enter hours and load');
-                setText(out, 'litres', d.unitsPerMonth > 0 ? num(d.litresPerMonth) + ' litres a month' : '...');
+                setText(out, 'litres', d.unitsPerMonth > 0 ? num(d.litresPerMonth) + ' litres a month' : '–');
             });
         }
 

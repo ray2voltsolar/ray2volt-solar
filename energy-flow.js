@@ -47,7 +47,7 @@
                     text: 'Thick cloud can bring output down to about a third of a clear day. Every solar unit is still used at home, and the grid supplies the rest with no switching.'
                 },
                 {
-                    id: 'evening', chip: 'Evening', clock: '6:15 pm', sky: 'evening',
+                    id: 'evening', chip: 'Evening', clock: '5:45 pm', sky: 'evening',
                     solar: 0.3, load: 1.9, grid: -1.6, lights: 'on',
                     title: 'As the sun sets, the grid takes over',
                     text: 'Output fades just as the lights, fans and TV come on. The grid supplies the difference, and the units you exported at noon are set off against it.'
@@ -61,8 +61,8 @@
                 {
                     id: 'outage', chip: 'Power cut', clock: '1:00 pm', sky: 'noon', gridDown: true,
                     solar: 0, load: 0, grid: 0, lights: 'off', inverterOff: true,
-                    title: 'In a power cut, an on-grid system switches off',
-                    text: 'Even in bright sun, the inverter disconnects within milliseconds when the grid fails, to protect line workers. It restarts by itself when the supply returns.'
+                    title: 'In a power cut, an on\u2060-\u2060grid system switches off',
+                    text: 'Even in bright sun, the inverter disconnects within 2 seconds when the grid fails, to protect line workers. It restarts by itself when the supply returns.'
                 }
             ],
             hybrid: [
@@ -79,16 +79,16 @@
                     text: 'With output down, the battery can make up the shortfall, so the home draws little from the grid. How much it gives depends on how the system is set to run.'
                 },
                 {
-                    id: 'evening', chip: 'Evening', clock: '6:15 pm', sky: 'evening',
+                    id: 'evening', chip: 'Evening', clock: '5:45 pm', sky: 'evening',
                     solar: 0.3, load: 1.9, battery: -1.6, grid: 0, soc: 78, lights: 'on',
-                    title: 'After sunset, the battery takes over',
+                    title: 'As the sun sets, the battery takes over',
                     text: 'The energy stored at noon now runs the evening load, so you draw less from the grid when everyone is at home.'
                 },
                 {
                     id: 'night', chip: 'Night', clock: '10:00 pm', sky: 'night',
                     solar: 0, load: 1.2, battery: 0, grid: -1.2, soc: 30, lights: 'on',
                     title: 'Overnight, the battery keeps a reserve for power cuts',
-                    text: 'Once the battery reaches its reserve level, it stops discharging and holds that charge for an outage. The grid runs the home until morning.'
+                    text: 'Once the battery reaches its reserve level, it stops discharging and holds that charge for a power cut. The grid runs the home until morning.'
                 },
                 {
                     id: 'outage', chip: 'Power cut', clock: '1:00 pm', sky: 'noon', gridDown: true,
@@ -142,7 +142,7 @@
                     id: 'cloudy', chip: 'Cloudy', clock: '11:00 am', sky: 'cloudy',
                     solar: 30, load: 70, battery: 0, grid: -40, soc: 82, lights: 'day',
                     title: 'The battery holds its charge for the evening peak',
-                    text: 'The grid covers the cloudy-day shortfall at the normal rate. The stored energy is kept for the hours when units cost more.'
+                    text: 'The grid covers the shortfall now, while units cost less. The stored energy is kept for the evening, when they cost more.'
                 },
                 {
                     id: 'holiday', chip: 'Sunday', clock: '12:30 pm', sky: 'noon',
@@ -160,7 +160,7 @@
                     id: 'outage', chip: 'Power cut', clock: '2:00 pm', sky: 'noon', gridDown: true,
                     solar: 70, diesel: 0, load: 40, battery: 30, grid: 0, soc: 66, lights: 'essential',
                     title: 'In a power cut, solar and the battery carry critical loads',
-                    text: 'The hybrid inverter separates the site from the grid and keeps the panels working. Critical loads stay on and the generator can stay off through shorter outages.'
+                    text: 'The hybrid inverter separates the site from the grid and keeps the panels working. Critical loads stay on and the generator can stay off through shorter power cuts.'
                 }
             ]
         }
@@ -177,7 +177,8 @@
     //    colour of the source it comes from: solar, grid, battery, generator.
     // ──────────────────────────────────────────────────────────
     const TAGS = ['solar', 'inverter', 'board', 'battery', 'meter', 'load', 'grid', 'diesel'];
-    const FOLDER = new URL('images/r3d/flow/', document.currentScript ? document.currentScript.src : location.href).href;
+    // The site root: this file runs from there, or from its small copy in min/
+    const FOLDER = new URL('images/r3d/flow/', document.currentScript ? document.currentScript.src.replace(/min\/[^/]*$/, '') : location.href).href;
     const SCENES = {
         home: {
             lines: {
@@ -615,7 +616,7 @@
                     <h3 class="ef-panel__title" aria-live="${this.playing ? 'off' : 'polite'}"></h3>
                     <p class="ef-panel__text"></p>
                     <ul class="ef-stats"></ul>
-                    <p class="ef-panel__note">Illustrative figures for a typical <span class="ef-size"></span> system. Your site audit sets the real numbers.</p>
+                    <p class="ef-panel__note">Illustrative figures for a typical <span class="ef-size"></span>. Your site audit sets the real numbers.</p>
                 </div>
             </div>`;
         this.stage = root.querySelector('.ef-stage');
@@ -690,7 +691,7 @@
 
         this.root.querySelectorAll('[data-segment-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-segment-choice') === this.segment)));
         this.root.querySelectorAll('[data-system-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-system-choice') === this.system)));
-        this.root.querySelector('.ef-size').textContent = LABELS[this.segment].size + (this.system === 'hybrid' ? ' solar and battery' : ' on-grid');
+        this.root.querySelector('.ef-size').textContent = LABELS[this.segment].size + (this.system === 'hybrid' ? ' solar and battery ' : ' on\u2060-\u2060grid ') + (this.segment === 'home' ? 'system' : 'plant');
 
         const list = this.list();
         this.chips.innerHTML = list.map((sc, i) =>
@@ -769,11 +770,12 @@
         panel.querySelector('.ef-panel__title').textContent = sc.title;
         panel.querySelector('.ef-panel__text').textContent = sc.text;
         const bat = sc.battery || 0;
+        const sources = [sc.solar > 0, sc.grid < 0, bat < 0, sc.diesel > 0].filter(Boolean).length;
         const stats = {
             solar: ['Solar', sc.inverterOff ? 'Off' : fmtPower(sc.solar, seg), sc.inverterOff ? 'Inverter stopped for safety' : sc.solar > 0 ? 'Generating' : 'No sunlight', sc.solar],
-            load: [L.load + ' uses', fmtPower(sc.load, seg), sc.load === 0 ? 'No supply' : sc.lights === 'essential' ? 'Essential loads only' : 'Mostly from ' + ({ solar: 'solar', battery: 'the battery', grid: 'the grid', diesel: 'the generator' })[source], sc.load],
+            load: [L.load + ' uses', fmtPower(sc.load, seg), sc.load === 0 ? 'No supply' : sc.lights === 'essential' ? 'Essential loads only' : (sources > 1 ? 'Mostly' : 'All') + ' from ' + ({ solar: 'solar', battery: 'the battery', grid: 'the grid', diesel: 'the generator' })[source], sc.load],
             battery: ['Battery', fmtPower(bat, seg), (bat > 0 ? 'Charging' : bat < 0 ? 'Supplying' : 'Holding') + ', ' + (sc.soc || 0) + '% full', Math.abs(bat)],
-            grid: ['Grid', sc.gridDown ? 'Down' : fmtPower(sc.grid, seg), sc.gridDown ? 'Power cut' : sc.grid > 0 ? 'Exporting, banked as credit' : sc.grid < 0 ? 'Importing' : 'Not used', Math.abs(sc.grid)],
+            grid: ['Grid', sc.gridDown ? 'Down' : fmtPower(sc.grid, seg), sc.gridDown ? 'Power cut' : sc.grid > 0 ? 'Exporting for credit' : sc.grid < 0 ? 'Importing' : 'Not used', Math.abs(sc.grid)],
             diesel: ['Generator', sc.diesel ? fmtPower(sc.diesel, seg) : 'Off', sc.diesel ? 'Running on diesel' : 'Standing by', sc.diesel || 0]
         };
         panel.querySelectorAll('[data-stat]').forEach(li => {
@@ -910,5 +912,16 @@
         });
     };
 
-    roots.forEach(root => new EnergyFlow(root));
+    // Build each one a little before it scrolls into view, so the page opens
+    // without waiting for it
+    if ('IntersectionObserver' in window) {
+        const near = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            near.unobserve(entry.target);
+            new EnergyFlow(entry.target);
+        }), { rootMargin: '600px 0px' });
+        roots.forEach(root => near.observe(root));
+    } else {
+        roots.forEach(root => new EnergyFlow(root));
+    }
 })();

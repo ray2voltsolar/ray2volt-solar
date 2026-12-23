@@ -2,6 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+// Pages as people write them, before _build puts the CSS inside
+const { source: written } = require('../_build/page.cjs');
 
 const root = path.join(__dirname, '..');
 const pages = ['', 'blog', 'te'].flatMap(dir => {
@@ -14,7 +16,7 @@ const pages = ['', 'blog', 'te'].flatMap(dir => {
 const isBlog = page => path.dirname(page) === path.join(root, 'blog') || page === path.join(root, 'blog.html');
 
 for (const page of pages) test(`${path.relative(root, page)} loads the theme before paint`, () => {
-    const html = fs.readFileSync(page, 'utf8');
+    const html = written(fs.readFileSync(page, 'utf8'));
     const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
     assert.ok(head, 'page has a head');
 

@@ -105,8 +105,8 @@ body.blog {
 }
 
 /* Remove the aurora overlay and the converging perspective grid entirely */
-body.blog::before,
-body.blog::after {
+body.blog:not(.careers)::before,
+body.blog:not(.careers)::after {
     display: none !important;
     content: none !important;
 }

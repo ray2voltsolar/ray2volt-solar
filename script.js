@@ -414,16 +414,16 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelector('.footer') &&
         document.documentElement.lang === 'en') {
         const bar = document.createElement('nav');
-        const here = location.pathname.split('/').pop();
         const inBlog = /\/blog\//.test(location.pathname);
         const quote = document.querySelector('#business-proposal') ? '#business-proposal' : (inBlog ? '../' : '') + 'get-quote.html';
         bar.className = 'phone-bar';
         bar.setAttribute('aria-label', 'Contact');
         bar.innerHTML =
             '<a href="https://wa.me/919666068140" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-12.2 7.45L3 21l2.05-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>' +
-            '<a class="phone-bar__main" href="' + quote + '">Get a quote</a>';
+            '<a class="phone-bar__main" href="' + quote + '">Get a free quote</a>';
 
-        if (here !== 'get-quote.html') {
+        // Pages that are themselves a quote form do not need it
+        if (!document.querySelector('.simple-quote-section, .claim-section')) {
             document.body.append(bar);
             const near = new Set();
             const place = function () {
@@ -437,7 +437,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             document.querySelectorAll('.footer, form').forEach(el => watch.observe(el));
             window.addEventListener('scroll', place, { passive: true });
-            place();
+            bar.inert = true;
         }
     }
 
@@ -471,7 +471,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '<div class="form-group"><label for="qs-phone">Phone number *</label><input type="tel" id="qs-phone" name="Phone Number" class="form-control" autocomplete="tel" inputmode="tel" enterkeyhint="send" required data-error="Please enter a 10-digit mobile number."></div>' +
             '<button type="submit" class="btn btn-primary btn-lg btn-block">Get my free quote</button>' +
             '<p class="form-note mb-0">We use these details only to reply to you. <a class="text-link" href="' + base + 'privacy-policy.html">Privacy policy</a></p></form>' +
-            '<div class="form-success" data-success-for="quick-quote" tabindex="-1" hidden><h3>Thank you. We have your details.</h3><p>We\'ll call you on the number you gave. Send your electricity bill on WhatsApp and we can size your plant faster.</p>' +
+            '<div class="form-success" data-success-for="quick-quote" tabindex="-1" hidden><h3>Thank you, we have your details</h3><p>We\'ll call you on the number you gave. Send your electricity bill on WhatsApp and we can size your plant faster.</p>' +
             '<a class="btn btn-wa" data-wa-direct href="https://wa.me/919666068140?text=Hi%20Ray2Volt%20Solar%2C%20here%20is%20my%20electricity%20bill." target="_blank" rel="noopener">Send the bill on WhatsApp</a></div>';
         document.body.append(sheet);
 
@@ -513,6 +513,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const target = document.querySelector(targetId);
             if (target) {
                 e.preventDefault();
+                // Lay out the sections in between first, so the jump lands true
+                document.documentElement.classList.add('all-laid-out');
                 const headerHeight = header ? header.offsetHeight : 0;
                 const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
 
@@ -872,7 +874,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         success.focus();
                     } else {
                         setSubmitting(submitButton, true, 'Sent');
-                        setFormStatus(form, 'Thank you. We have your details and will call you on the number you gave.', 'success');
+                        setFormStatus(form, 'Thank you, we have your details. We will call you on the number you gave.', 'success');
                     }
                 })
                 .catch(() => {
@@ -888,102 +890,26 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // ──────────────────────────────────────────────────────────
-    // 6. Scroll Reveal Animations
-    // ──────────────────────────────────────────────────────────
-    const revealElements = document.querySelectorAll('.reveal');
-
-    if (revealElements.length > 0 && 'IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -60px 0px'
-        });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-    }
-
-    // ──────────────────────────────────────────────────────────
-    // 6b. Infographics (visual.css): bars grow and lines draw once, when
+    // 6. Infographics (visual.css): bars grow and lines draw once, when
     //     they scroll into view. Without this class they are simply there.
     // ──────────────────────────────────────────────────────────
     const infographics = document.querySelectorAll('.ig');
     if (infographics.length > 0 && 'IntersectionObserver' in window) {
-        document.documentElement.classList.add('ig-anim');
         const igObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
+                const el = entry.target;
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('is-in');
-                    igObserver.unobserve(entry.target);
+                    // Already on screen when the page opened: leave it as it is
+                    if (el.classList.contains('ig-wait')) el.classList.add('is-in');
+                    igObserver.unobserve(el);
+                } else {
+                    el.classList.add('ig-wait');
                 }
             });
-        }, { rootMargin: '0px 0px -12% 0px' });
+        }, { rootMargin: '0px 0px -4% 0px' });
         infographics.forEach(el => igObserver.observe(el));
         // Printing must never catch a chart before it has drawn
         window.addEventListener('beforeprint', () => infographics.forEach(el => el.classList.add('is-in')));
-    }
-
-    // ──────────────────────────────────────────────────────────
-    // 7. Animated Counter for Hero Stats
-    // ──────────────────────────────────────────────────────────
-    // The counter always ends on the exact published text, so approved wording
-    // such as "1,000+" keeps its comma (D3). Intermediate frames use the same
-    // Indian digit grouping when the original number was grouped.
-    function animateCounter(el, target, suffix = '', grouped = false, finalText = '') {
-        const duration = 2000;
-        const startTime = performance.now();
-
-        function update(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-
-            // Ease out cubic
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const current = Math.round(eased * target);
-
-            el.textContent = (grouped ? current.toLocaleString('en-IN') : String(current)) + suffix;
-
-            if (progress < 1) {
-                requestAnimationFrame(update);
-            } else if (finalText) {
-                el.textContent = finalText;
-            }
-        }
-
-        requestAnimationFrame(update);
-    }
-
-    const heroStats = document.querySelectorAll('.hero-stat h3, [data-count]');
-    const reduceCounterMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (heroStats.length > 0 && 'IntersectionObserver' in window && !reduceCounterMotion) {
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const text = el.textContent.trim();
-
-                    // Parse the number and suffix from text like "1,000+", "5 MW+", "100%".
-                    // The separator between them is kept, so "5 MW+" stays "5 MW+".
-                    const match = text.match(/^([\d,]+)(\s*)(.*)$/);
-                    if (match) {
-                        const num = parseInt(match[1].replace(/,/g, ''), 10);
-                        const suffix = match[2] + (match[3] || '');
-                        animateCounter(el, num, suffix, match[1].indexOf(',') !== -1, text);
-                    }
-
-                    statsObserver.unobserve(el);
-                }
-            });
-        }, {
-            threshold: 0.5
-        });
-
-        heroStats.forEach(stat => statsObserver.observe(stat));
     }
 
     // ──────────────────────────────────────────────────────────
@@ -1011,8 +937,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const scrollToTopBtn = document.querySelector('.scroll-to-top');
 
     if (scrollToTopBtn) {
-        let isScrollBtnVisible = window.scrollY > 400;
-        if (isScrollBtnVisible) scrollToTopBtn.classList.add('visible');
+        let isScrollBtnVisible = false;
 
         window.addEventListener('scroll', function () {
             const shouldShow = window.scrollY > 400;
@@ -1033,9 +958,10 @@ document.addEventListener('DOMContentLoaded', function () {
     // ──────────────────────────────────────────────────────────
     // 9. Subtle Parallax on Hero Decorations
     // ──────────────────────────────────────────────────────────
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hero = document.querySelector('.hero');
     const heroImage = hero ? hero.querySelector('.hero-image') : null;
-    if (heroImage && !reduceCounterMotion) {
+    if (heroImage && !reduceMotion) {
         let parallaxTicking = false;
         window.addEventListener('scroll', function () {
             if (!parallaxTicking) {
@@ -1054,7 +980,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // ──────────────────────────────────────────────────────────
     // 10. Card Tilt Micro-interaction (Desktop only, lazy-bound)
     // ──────────────────────────────────────────────────────────
-    if (!reduceCounterMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (!reduceMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         const initializedCards = typeof WeakSet === 'function' ? new WeakSet() : null;
         document.addEventListener('pointerover', function (e) {
             const card = e.target && e.target.closest ? e.target.closest('.card') : null;
@@ -1142,7 +1068,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 bills.map(b => '<option>' + b + '</option>').join('') + '</select></div>' +
                 '<div class="form-group"><label for="was-name">Your name *</label><input type="text" id="was-name" name="name" class="form-control" autocomplete="name" enterkeyhint="next" required data-error="Please enter your name."></div>' +
                 '<div class="form-group"><label for="was-town">Town *</label><input type="text" id="was-town" name="town" class="form-control" autocomplete="address-level2" enterkeyhint="go" required data-error="Please enter your town."></div>' +
-                '<button type="submit" class="btn btn-wa btn-lg btn-block">Open WhatsApp</button></form>';
+                '<button type="submit" class="btn btn-wa btn-lg btn-block">Open WhatsApp</button>' +
+                '<p class="form-note mb-0">These details go into your WhatsApp message. <a class="text-link" href="/privacy-policy.html">Privacy policy</a></p></form>';
             document.body.append(sheet);
 
             const form = sheet.querySelector('form');
@@ -1193,73 +1120,75 @@ document.addEventListener('DOMContentLoaded', function () {
     })();
 
     // ──────────────────────────────────────────────────────────
-    // 12. Instant Same-Origin Link Prefetching & Speculation Rules
+    // 12. The next page, ready before it is asked for
+    //     Chrome draws a page in the background as soon as a finger or a
+    //     pointer settles on its link. Every browser also keeps copies of the
+    //     pages people go to most (sw.js), so they open without a wait, even
+    //     on a second visit days later. Neither happens in data-saver mode.
     // ──────────────────────────────────────────────────────────
-    (function initLinkPrefetch() {
-        if (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) {
-            return;
-        }
-        if (typeof HTMLScriptElement !== 'undefined' &&
-            typeof HTMLScriptElement.supports === 'function' &&
-            HTMLScriptElement.supports('speculationrules')) {
-            try {
-                const specScript = document.createElement('script');
-                specScript.type = 'speculationrules';
-                specScript.textContent = JSON.stringify({
-                    prefetch: [{
-                        source: 'document',
-                        where: {
-                            and: [
-                                { href_matches: '/*' },
-                                { not: { selector_matches: '[target="_blank"], [download], [data-no-prefetch]' } }
-                            ]
-                        },
-                        eagerness: 'moderate'
-                    }],
-                    prerender: [{
-                        source: 'document',
-                        where: {
-                            and: [
-                                { href_matches: '/*' },
-                                { not: { selector_matches: '[target="_blank"], [download], [data-no-prefetch]' } }
-                            ]
-                        },
-                        eagerness: 'conservative'
-                    }]
-                });
-                document.head.appendChild(specScript);
-                return;
-            } catch (err) {
-                // Fall back to link rel="prefetch" below.
-            }
-        }
-        const prefetched = new Set();
-        function maybePrefetch(e) {
-            const link = e.target.closest && e.target.closest('a[href]');
-            if (!link) return;
-            const rawHref = link.getAttribute('href');
-            if (!rawHref || rawHref.startsWith('#') || /^(?:mailto|tel|javascript):/i.test(rawHref)) return;
-            if (link.target === '_blank' || link.hasAttribute('download')) return;
-            let url;
-            try {
-                url = new URL(link.href, window.location.href);
-            } catch (err) {
-                return;
-            }
-            if (url.origin !== window.location.origin) return;
-            if (url.pathname === window.location.pathname && url.search === window.location.search) return;
-            const key = url.pathname + url.search;
-            if (prefetched.has(key)) return;
-            prefetched.add(key);
+    (function initNextPage() {
+        const link = navigator.connection || {};
+        if (link.saveData || /2g/.test(link.effectiveType || '')) return;
 
-            const hint = document.createElement('link');
-            hint.rel = 'prefetch';
-            hint.href = key;
-            hint.as = 'document';
-            document.head.appendChild(hint);
+        // A thank-you page counts an enquiry when it opens, so it never opens early
+        const LEAVE = /thank-you|ray2volt-3d/;
+        const pages = {
+            source: 'document',
+            where: {
+                and: [
+                    { href_matches: '/*' },
+                    { not: { href_matches: ['/*thank-you*', '/*ray2volt-3d*', '/*.pdf'] } },
+                    { not: { selector_matches: '[target="_blank"], [download], [data-no-prefetch]' } }
+                ]
+            }
+        };
+        if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+            const rules = document.createElement('script');
+            rules.type = 'speculationrules';
+            rules.textContent = JSON.stringify({ prerender: [{ ...pages, eagerness: 'moderate' }] });
+            document.head.append(rules);
         }
-        document.addEventListener('pointerover', maybePrefetch, { passive: true });
-        document.addEventListener('touchstart', maybePrefetch, { passive: true });
+
+        // The worker runs on the live site only, so a local copy always shows the
+        // latest edit. Set localStorage r2vWorker = '1' to try it elsewhere.
+        let wanted = location.hostname === 'ray2voltsolar.com';
+        try { wanted = wanted || localStorage.getItem('r2vWorker') === '1'; } catch (error) { /* private browsing */ }
+        if (!wanted || !('serviceWorker' in navigator)) return;
+
+        const page = a => {
+            const url = new URL(a.href, location.href);
+            return url.origin === location.origin && url.pathname !== location.pathname && !LEAVE.test(url.pathname) &&
+                /(\/|\.html)$/.test(url.pathname) && a.target !== '_blank' ? url.pathname : null;
+        };
+        const keep = (paths, files) => navigator.serviceWorker.ready.then(worker => worker.active.postMessage({ keep: paths, files: files || [] }));
+
+        let touched = false;
+        ['pointerdown', 'keydown', 'scroll'].forEach(type =>
+            window.addEventListener(type, () => { touched = true; }, { once: true, passive: true }));
+
+        const begin = () => {
+            navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(() => {
+                // This page and what it is made of, then the main menu and the header's own buttons
+                const links = [...document.querySelectorAll('.nav-menu > li > a[href], .hero a[href], .home-hero a[href], .page-header a[href]')].map(page).filter(Boolean);
+                const parts = performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.startsWith(location.origin + '/'));
+                keep([LEAVE.test(location.pathname) ? '' : location.pathname, ...new Set(links)].filter(Boolean).slice(0, 12), parts.slice(0, 40));
+            }).catch(() => { /* the site works the same without it */ });
+        };
+        const later = () => (window.requestIdleCallback || setTimeout)(begin, { timeout: 4000 });
+        if (document.readyState === 'complete') later();
+        else window.addEventListener('load', later, { once: true });
+
+        document.addEventListener('touchstart', event => {
+            const a = event.target.closest && event.target.closest('a[href]');
+            const path = a && page(a);
+            if (path) keep([path]);
+        }, { passive: true });
+
+        // The page on screen came from the visitor's own copy and a newer one has
+        // just arrived: show it, unless they have already begun to read or type
+        navigator.serviceWorker.addEventListener('message', event => {
+            if (event.data.updated === location.pathname && !touched && window.scrollY < 5 && performance.now() < 5000 && !window.google_tag_manager) location.reload();
+        });
     })();
 
 });

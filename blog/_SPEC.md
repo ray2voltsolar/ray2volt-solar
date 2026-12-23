@@ -76,6 +76,16 @@ Use only these figures. If you need a number that is not here, express it as a r
 
 **Plant life:** "25+ years". Keep a different modelling life only where a calculated figure depends on it, and label it as that example's assumption.
 
+**Net metering:** exported units cancel grid units used in the same month; what is left at the end of the month is paid at the feed-in rate, ₹2.09 per unit (APERC Regulation 4 of 2023). Do not write that credit carries forward to later months.
+
+**HT rates in Andhra Pradesh, 2026 to 2027, before duty and fuel adjustment:** industry at 11 kV ₹5.55 to ₹7.80 per unit by time of day (₹6.30 in normal hours), commercial at 11 kV ₹7.65 per unit, demand charge ₹475 per kVA a month. Check these against the APERC order each April.
+
+**PM Surya Ghar loan:** RBI repo rate plus 0.5%, so 6.50% since 4 December 2026. Update it when the repo rate moves.
+
+**Grid failure:** an on-grid inverter disconnects within 2 seconds. The 10 to 20 milliseconds figure is only for a hybrid inverter's switch to battery.
+
+**Words and forms used everywhere:** "Key points" for the summary box, "Frequently asked questions", "power cut" (not outage), "main board" (not switchboard), "panels" (not modules, except in the physics guides), home "system" and business "plant", "6 am" and "6 pm", "16 October 2026", ₹ lakh and crore. The "min read" on a guide, on its card in `blog.html` and in `_manifest.json` is the "Full guide" time that `blog.js` shows.
+
 **Customers are not named.** Explain why by linking to `../index.html#our-projects`; never suggest a real customer or project.
 
 **Generation rule of thumb:** roughly 4–4.5 units per kW per day annual average in this part of Andhra Pradesh, so about 1,400–1,600 units per kW per year. Roughly 80–100 sq ft of shade-free roof per kW. State these as approximations.

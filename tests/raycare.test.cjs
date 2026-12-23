@@ -4,6 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+// Pages as people write them, before _build puts the CSS inside
+const { source: written } = require('../_build/page.cjs');
 
 const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'raycare.js'), 'utf8');
@@ -287,7 +289,7 @@ test('ordinary service request remains neutral; malformed RayCare inputs cannot 
 });
 
 test('service enquiry keeps the shared guarded lead form, required contact fields and original success route', () => {
-    const html = fs.readFileSync(path.join(root, 'service-request.html'), 'utf8');
+    const html = written(fs.readFileSync(path.join(root, 'service-request.html'), 'utf8'));
     assert.equal((html.match(/data-r2v-form="service-request"/g) || []).length, 1);
     assert.match(html, /name="botcheck"/);
     assert.match(html, /id="sr-phone"[^>]*required/);
@@ -369,7 +371,7 @@ test('published pricing markup matches the calculator contract and stays useful 
     }
     assert.match(html, /data-raycare-custom-note hidden/);
     for (const file of ['raycare.html', 'raycare-plans.html']) {
-        const page = fs.readFileSync(path.join(root, file), 'utf8');
+        const page = written(fs.readFileSync(path.join(root, file), 'utf8'));
         // Ads quote these lines, so the landing pages must show them.
         assert.ok(page.includes('Plans from ₹400 per kWp a year + GST'), file + ' plan price line');
         assert.ok(page.includes('Solar Health Check from ₹999 + GST'), file + ' Health Check price line');
@@ -460,7 +462,7 @@ function submissionFixture({ response = true, reject = false } = {}) {
     // Its validation, spam guards, FormData serialization and promise handling are unmodified.
     const shared = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
     const start = shared.indexOf('    const contactForm =');
-    const end = shared.indexOf('    const revealElements =');
+    const end = shared.indexOf('    const infographics =');
     assert.ok(start >= 0 && end > start, 'shared form subsystem can be loaded');
     vm.runInNewContext('(function () {\n' + shared.slice(start, end) + '\n})();', context);
     vm.runInNewContext(source, context);
@@ -525,7 +527,7 @@ test('shared required-field validation prevents incomplete RayCare enquiries fro
 test('Health Check block shows every price + GST, the credit rule and the shared service-request route', () => {
     const html = fs.readFileSync(path.join(root, 'raycare.html'), 'utf8');
     const block = html.match(/<section\b[^>]*id="health-check"[\s\S]*?<\/section>/)?.[0] || '';
-    for (const [size, price] of [['Up to 10 kWp', '₹999'], ['10–100 kWp', '₹2,999'], ['100–500 kWp', '₹4,999']]) {
+    for (const [size, price] of [['Up to 10 kWp', '₹999'], ['10 to 100 kWp', '₹2,999'], ['100 to 500 kWp', '₹4,999']]) {
         assert.match(block, new RegExp(size + '</span><strong>' + price + ' <small>\\+ GST</small>'), size);
     }
     assert.match(block, /Above 500 kWp and ground-mounted plants<\/span><strong>Quoted/);

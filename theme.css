@@ -323,6 +323,9 @@ hr {
 
 .btn-wa,
 .whatsapp-btn {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9375rem;
     background: #25D366;
     color: #052E16;
     border: none;

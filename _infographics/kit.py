@@ -24,7 +24,7 @@ def esc(s):
 
 
 def plain(s):
-    return html.unescape(re.sub(r'<[^>]+>', '', str(s))).replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+    return html.unescape(re.sub(r'<[^>]+>', '', str(s))).replace('|', ' ').replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
 
 def pc(v):
@@ -342,7 +342,7 @@ class Kit:
             o += '<text class="ig-place%s" x="%s" y="%s" text-anchor="%s">%s</text>' % (' is-hot' if v[2] or hot else '', n1(x + (0 if mid else (-18 if hot else -14) if lf else 24 if hot else 14)), n1(y + 5 + up.get(n, 0)), 'middle' if mid else 'end' if lf else 'start', n)
         sy = n1(H * .42)
         o += '<text class="ig-seaname" x="%s" y="%s" text-anchor="middle" transform="rotate(-90 %s %s)">Bay of Bengal</text>' % (n1(W - 12), sy, n1(W - 12), sy)
-        leg = '<div class="ig-legend"><span class="c-red"><i></i>Registered office</span><span class="c-sun"><i></i>Branch</span><span class="c-sky"><i></i>%s</span></div>' % ('This page' if focus and not any(T[q][2] for q in focus if q in T) else 'Towns we work in')
+        leg = '<div class="ig-legend"><span class="c-red"><i></i>Registered office</span><span class="c-sun"><i></i>Branch</span><span class="c-sky"><i></i>%s</span></div>' % 'Towns we work in'
         return '<div class="ig-map" role="img" aria-label="%s"><svg viewBox="-24 0 %d %d" aria-hidden="true">%s</svg></div>%s' % (plain(alt), W + 24, H, o, leg)
 
 

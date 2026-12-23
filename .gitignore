@@ -11,4 +11,4 @@ requirements.md
 __pycache__/
 
 # Installed packages
-node_modules/
+node_modules

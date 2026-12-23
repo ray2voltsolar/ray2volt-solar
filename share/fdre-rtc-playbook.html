@@ -7,7 +7,32 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
     </script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5BX8QZ4R"></script>
+    <script>
+        // Google Tag Manager loads once the page has opened, or at once after an
+        // ad click, on a thank-you page and in Tag Assistant. Events wait in dataLayer.
+        (function (w, d) {
+            var begun = false;
+            function load() {
+                if (begun) return;
+                begun = true;
+                var s = d.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5BX8QZ4R';
+                d.head.appendChild(s);
+            }
+            function idle() { (w.requestIdleCallback || w.setTimeout)(load, { timeout: 2000 }); }
+            function plan() {
+                if (/[?&](gclid|gbraid|wbraid|utm_\w+|gtm_debug)=/.test(w.location.search) || /thank-you/.test(w.location.pathname)) return load();
+                w.addEventListener('pointerdown', load, { once: true, passive: true });
+                w.addEventListener('keydown', load, { once: true, passive: true });
+                if (d.readyState === 'complete') idle();
+                else w.addEventListener('load', idle, { once: true });
+            }
+            // A page drawn in the background is not a visit until it is opened
+            if (d.prerendering) d.addEventListener('prerenderingchange', plan, { once: true });
+            else plan();
+        })(window, document);
+    </script>
     <!-- End Google Tag Manager --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style>
 <meta name="robots" content="noindex, nofollow">
 <title>FDRE &amp; RTC Playbook | Ray2Volt Solar</title>

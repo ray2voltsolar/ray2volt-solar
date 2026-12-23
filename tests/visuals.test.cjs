@@ -3,9 +3,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+// Pages as people write them, before _build puts the CSS inside
+const { source: written } = require('../_build/page.cjs');
 
 const root = path.join(__dirname, '..');
-const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const read = file => file.endsWith('.html') ? written(fs.readFileSync(path.join(root, file), 'utf8')) : fs.readFileSync(path.join(root, file), 'utf8');
 const pages = fs.readdirSync(root).filter(name => name.endsWith('.html'));
 
 // Pull an object literal or a block of code out of a script, as the widgets
