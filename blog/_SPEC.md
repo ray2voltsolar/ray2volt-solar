@@ -48,6 +48,10 @@ Read this file completely before writing any blog post. Every rule here is manda
 8. Matching `FAQPage` JSON-LD in `<head>` (replace the `{{FAQ_SCHEMA_HERE}}` comment) containing exactly the same questions and answers as the visible FAQ.
 9. Author box, post CTA, sidebar TOC + CTA, and 3 related-post cards (slugs from the manifest's `related` array).
 
+**Position:** one local team audits, designs, installs and services the plant, with nothing handed to a dealer; every quote itemised to the last cable; 5 years of free service; homes, businesses and factories alike; any other company's quote checked free. Never name a competitor.
+
+**Say it once and stand behind it.** Lead with the result or the number. One plain line of conditions per page beside savings, payback, subsidy, tax or loan figures; no "illustrative", "indicative" or "not a quote" labels on every caption. Sector examples keep one "Worked example" label near the top.
+
 **Voice:** direct, practical, second person ("your roof", "your bill"). Indian English. No hype, no exclamation marks, no "revolutionary"/"game-changing". Written for a homeowner or business owner who is deciding, not for a search engine.
 
 ## 5. Factual accuracy — do not invent
@@ -67,6 +71,8 @@ Use only these figures. If you need a number that is not here, express it as a r
 **Scale:** more than 10 MW installed ("10 MW+") and "1,000+" installations across Andhra Pradesh.
 
 **Payback:** homes "4 to 5 years after subsidy", businesses "3 to 5 years", both subject to a site audit. A worked example may show its own calculated figure, but its arithmetic must be right and it must sit beside the 3 to 5 year range.
+
+**Home installation time:** 2 to 3 days.
 
 **Plant life:** "25+ years". Keep a different modelling life only where a calculated figure depends on it, and label it as that example's assumption.
 

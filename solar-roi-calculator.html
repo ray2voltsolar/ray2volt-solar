@@ -28,7 +28,7 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <meta name="description" content="Estimate the payback, IRR, NPV and 25-year cash flow of a commercial rooftop solar plant, including depreciation tax savings and loan repayments. Every assumption is labelled and editable.">
+    <meta name="description" content="Estimate the payback, IRR, NPV and 25-year cash flow of a commercial rooftop solar plant, including depreciation tax savings and loan repayments. Change any number.">
     <title>Business Solar ROI Calculator: Payback, IRR and 25-Year Cash Flow | Ray2Volt Solar</title>
     <link rel="canonical" href="https://ray2voltsolar.com/solar-roi-calculator.html">
 
@@ -49,7 +49,7 @@
     <meta property="og:site_name" content="Ray2Volt Solar">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Business Solar ROI Calculator: Payback, IRR and 25-Year Cash Flow | Ray2Volt Solar">
-    <meta property="og:description" content="Estimate the payback, IRR, NPV and 25-year cash flow of a commercial rooftop solar plant, including depreciation tax savings and loan repayments. Every assumption is labelled and editable.">
+    <meta property="og:description" content="Estimate the payback, IRR, NPV and 25-year cash flow of a commercial rooftop solar plant, including depreciation tax savings and loan repayments. Change any number.">
     <meta property="og:url" content="https://ray2voltsolar.com/solar-roi-calculator.html">
     <meta property="og:image" content="https://ray2voltsolar.com/images/og-default.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -165,14 +165,14 @@
                 <span>ROI calculator</span>
             </div>
             <h1>Business solar ROI calculator</h1>
-            <p>Work out the payback, IRR and 25-year cash flow of a solar plant for your business, including the depreciation tax saving and any loan repayments. Enter your own numbers; every assumption is labelled and you can change it.</p>
+            <p>See the payback, IRR and 25-year cash flow of your plant, with 40% depreciation and any loan counted in. Two numbers from your quote and one from your bill are enough to start.</p>
             <img class="page-art" src="images/r3d/money.webp" srcset="images/r3d/money-640.webp 640w, images/r3d/money.webp 1200w" sizes="(max-width: 860px) 92vw, 560px" alt="Rooftop solar panels at golden hour, with an energy meter in front" width="1200" height="900" fetchpriority="high">
         </div>
     </section>
 
 <section class="section">
         <div class="container">
-            <p class="estimate-flag">An estimate from your inputs, not a quote</p>
+            <p class="estimate-flag">Payback, IRR and 25-year cash</p>
             <div class="calc">
                 <form data-calc="roi" data-results="roi-results" novalidate class="no-print">
                     <fieldset>
@@ -184,12 +184,12 @@
                         <div class="form-group">
                             <label for="roi-cost">Project cost *</label>
                             <div class="unit-input"><input class="form-control" id="roi-cost" name="cost" type="number" inputmode="decimal" min="1" step="any" required aria-describedby="roi-cost-hint"><span>₹</span></div>
-                            <span class="assumption" id="roi-cost-hint">From your quote, including GST. There is no default: prices vary by site.</span>
+                            <span class="assumption" id="roi-cost-hint">The total on your quote, including GST.</span>
                         </div>
                     <div class="form-group">
                             <label for="roi-tariff">Energy charge per unit *</label>
                             <div class="unit-input"><input class="form-control" id="roi-tariff" name="tariff" type="number" inputmode="decimal" min="0" step="any" required aria-describedby="roi-tariff-hint"><span>₹/kWh</span></div>
-                            <span class="assumption" id="roi-tariff-hint">From your electricity bill.</span>
+                            <span class="assumption" id="roi-tariff-hint">The per-unit energy charge on your electricity bill.</span>
                         </div>
 </fieldset>
 <details class="form-more" id="roi-more">
@@ -200,12 +200,12 @@
 <div class="form-group">
                             <label for="roi-yield">Yearly generation per kWp *</label>
                             <div class="unit-input"><input class="form-control" id="roi-yield" name="yield" type="number" inputmode="decimal" min="0" step="any" value="1450" required aria-describedby="roi-yield-hint"><span>kWh/kWp/yr</span></div>
-                            <span class="assumption" id="roi-yield-hint">Assumption: about 1,450 is an estimate for a well-oriented, unshaded roof around Tirupati. Your site survey gives the real figure.</span>
+                            <span class="assumption" id="roi-yield-hint">Typical for an unshaded roof here: 1,450. Our free site survey gives the figure for yours.</span>
                         </div>
 <div class="form-group">
                             <label for="roi-deg">Panel degradation per year *</label>
                             <div class="unit-input"><input class="form-control" id="roi-deg" name="degradation" type="number" inputmode="decimal" min="0" step="any" value="0.5" required aria-describedby="roi-deg-hint"><span>%</span></div>
-                            <span class="assumption" id="roi-deg-hint">Assumption: 0.5% a year. Check the performance warranty on your panel datasheet.</span>
+                            <span class="assumption" id="roi-deg-hint">Typical: 0.5% a year. Your panel datasheet has the figure for your model.</span>
                         </div>
 </fieldset>
 
@@ -214,17 +214,17 @@
                         <div class="form-group">
                             <label for="roi-inc">Tariff increase per year *</label>
                             <div class="unit-input"><input class="form-control" id="roi-inc" name="tariffIncrease" type="number" inputmode="decimal" step="any" value="0" required aria-describedby="roi-inc-hint"><span>%</span></div>
-                            <span class="assumption" id="roi-inc-hint">Assumption: 0% keeps tariffs flat, the cautious case. Enter your own view.</span>
+                            <span class="assumption" id="roi-inc-hint">0% keeps tariffs flat, the cautious case. Any rise shortens your payback.</span>
                         </div>
                         <div class="form-group">
                             <label for="roi-self">Share of solar used on site *</label>
                             <div class="unit-input"><input class="form-control" id="roi-self" name="selfUse" type="number" inputmode="decimal" min="0" max="100" step="any" value="100" required aria-describedby="roi-self-hint"><span>%</span></div>
-                            <span class="assumption" id="roi-self-hint">Assumption: 100% for a site that uses power all day. The rest is exported to the grid.</span>
+                            <span class="assumption" id="roi-self-hint">100% suits a site that uses power all day. The rest goes to the grid.</span>
                         </div>
                         <div class="form-group">
                             <label for="roi-export">Value of exported units</label>
                             <div class="unit-input"><input class="form-control" id="roi-export" name="exportRate" type="number" inputmode="decimal" min="0" step="any" aria-describedby="roi-export-hint"><span>₹/kWh</span></div>
-                            <span class="assumption" id="roi-export-hint">Leave blank to value exports at zero. The credit depends on your DISCOM's net-metering or net-billing rules.</span>
+                            <span class="assumption" id="roi-export-hint">Leave blank to value exports at zero. Your DISCOM sets the credit.</span>
                         </div>
                     </fieldset>
 
@@ -233,7 +233,7 @@
                         <div class="form-group">
                             <label for="roi-om">O&amp;M cost in year 1</label>
                             <div class="unit-input"><input class="form-control" id="roi-om" name="omCost" type="number" inputmode="decimal" min="0" step="any" aria-describedby="roi-om-hint"><span>₹/yr</span></div>
-                            <span class="assumption" id="roi-om-hint">Cleaning and maintenance. Leave blank if it's in your quote or you'll do it yourself.</span>
+                            <span class="assumption" id="roi-om-hint">Leave blank if it's in your quote or you'll do it yourself.</span>
                         </div>
                         <div class="form-group">
                             <label for="roi-omi">O&amp;M cost increase per year</label>
@@ -244,7 +244,7 @@
                         <div class="form-group">
                             <label for="roi-tax">Your tax rate</label>
                             <div class="unit-input"><input class="form-control" id="roi-tax" name="taxRate" type="number" inputmode="decimal" min="0" max="100" step="any" value="25.17" aria-describedby="roi-tax-hint"><span>%</span></div>
-                            <span class="assumption" id="roi-tax-hint">Assumption: 25.17%, the effective rate for many domestic companies on the 22% regime with surcharge and cess. Use your own rate; your tax adviser can confirm it.</span>
+                            <span class="assumption" id="roi-tax-hint">25.17% is the effective rate for many domestic companies on the 22% regime, with surcharge and cess. Change it if yours differs.</span>
                         </div>
                     </fieldset>
 
@@ -264,7 +264,7 @@
                                 <div class="unit-input"><input class="form-control" id="roi-years" name="loanYears" type="number" inputmode="decimal" min="0" step="any"><span>years</span></div>
                             </div>
                         </div>
-                        <span class="assumption" id="roi-rate-hint">Use the rate and tenure your lender offers. Loans are subject to lender approval.</span>
+                        <span class="assumption" id="roi-rate-hint">Use your lender's rate and tenure. Loans are subject to lender approval.</span>
                     </fieldset>
 
                     <fieldset>
@@ -272,7 +272,7 @@
                         <div class="form-group">
                             <label for="roi-disc">Discount rate for NPV *</label>
                             <div class="unit-input"><input class="form-control" id="roi-disc" name="discountRate" type="number" inputmode="decimal" step="any" value="10" required aria-describedby="roi-disc-hint"><span>%</span></div>
-                            <span class="assumption" id="roi-disc-hint">Assumption: 10%. Use your own cost of capital.</span>
+                            <span class="assumption" id="roi-disc-hint">Set at 10%. Use your own cost of capital if you know it.</span>
                         </div>
                     </fieldset>
 
@@ -283,8 +283,8 @@
 
                 <div>
                     <div id="roi-results" hidden>
-                        <p class="print-only"><strong>Ray2Volt Solar: business solar ROI estimate.</strong> An estimate from the inputs entered, not a quote. ray2voltsolar.com/solar-roi-calculator.html</p>
-                        <h2 class="mt-0">Your estimate</h2>
+                        <p class="print-only"><strong>Ray2Volt Solar: business solar ROI.</strong> Worked from the numbers entered. ray2voltsolar.com/solar-roi-calculator.html</p>
+                        <h2 class="mt-0">Your return</h2>
                         <dl class="results" aria-live="polite">
                             <div class="result"><dt>Payback</dt><dd data-out="payback">...</dd></div>
                             <div class="result"><dt>IRR over 25 years</dt><dd data-out="irr">...</dd></div>
@@ -322,7 +322,7 @@
                         </div>
                     </div>
                     <div class="panel no-print" data-before-results>
-                        <h2 class="mt-0">How it works</h2>
+                        <h2 class="mt-0">How we work it out</h2>
                         <ul class="ticks">
                             <li><strong>Generation:</strong> size × yearly units per kWp, reduced each year by panel degradation.</li>
                             <li><strong>Bill savings:</strong> units used on site × your tariff (rising by the increase you set), plus exported units × their value.</li>
@@ -340,11 +340,11 @@
         <div class="container">
             <div class="section-header reveal">
                 <p class="kicker">How it adds up</p>
-                <h2>What goes into your return</h2>
+                <h2>Sunlight in, cash flow out</h2>
             </div>
 <figure class="ig "><figcaption class="ig-cap"><b>From sunlight to cash flow</b></figcaption><div class="ig-flow "><div class="ig-node c-sun"><span class="ig-dot c-sun is-lg"><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#panel"/></svg></span><b>Generation</b><span>size and yearly units per kWp</span></div><span class="ig-link"><small>times</small></span><div class="ig-node c-sky"><span class="ig-dot c-sky is-lg"><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#rupee"/></svg></span><b>Your tariff</b><span>energy charge per unit</span></div><span class="ig-link"><small>plus</small></span><div class="ig-node c-violet"><span class="ig-dot c-violet is-lg"><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#percent"/></svg></span><b>Tax saving</b><span>depreciation at 40%</span></div><span class="ig-link"><small>less</small></span><div class="ig-node c-coral"><span class="ig-dot c-coral is-lg"><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#wrench"/></svg></span><b>O&amp;M and EMI</b><span>yearly upkeep and any loan</span></div><span class="ig-link"><small>gives</small></span><div class="ig-node c-green"><span class="ig-dot c-green is-lg"><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#trend"/></svg></span><b>Cash flow</b><span>over 25 years</span></div></div></figure><div class="ig-grid">
-<figure class="ig "><figcaption class="ig-cap"><b>Depreciation claimed each year</b><span>Share of plant cost, on written-down value</span></figcaption><div class="ig-plot" role="img" aria-label="Depreciation claimed each year as a share of plant cost: 40, 24, 14, 8.6, 5.2 and 3.1 percent"><svg class="ig-wide" viewBox="0 0 720 300" aria-hidden="true"><path class="ig-base" d="M10 254H710"/><path class="ig-col" fill="var(--ig-navy)" d="M36.3 254v-219q0 -5 5 -5h54q5 0 5 5v219z"><title>Yr 1 40%</title></path><text class="ig-val" x="68.3" y="22" text-anchor="middle">40%</text><text class="ig-lab" x="68.3" y="272" text-anchor="middle">Yr 1</text><path class="ig-col" fill="var(--ig-navy)" d="M153 254v-129.4q0 -5 5 -5h54q5 0 5 5v129.4z"><title>Yr 2 24%</title></path><text class="ig-val" x="185" y="111.6" text-anchor="middle">24%</text><text class="ig-lab" x="185" y="272" text-anchor="middle">Yr 2</text><path class="ig-col" fill="var(--ig-navy)" d="M269.7 254v-75.6q0 -5 5 -5h54q5 0 5 5v75.6z"><title>Yr 3 14%</title></path><text class="ig-val" x="301.7" y="165.4" text-anchor="middle">14%</text><text class="ig-lab" x="301.7" y="272" text-anchor="middle">Yr 3</text><path class="ig-col" fill="var(--ig-navy)" d="M386.3 254v-43.4q0 -5 5 -5h54q5 0 5 5v43.4z"><title>Yr 4 8.6%</title></path><text class="ig-val" x="418.3" y="197.6" text-anchor="middle">8.6%</text><text class="ig-lab" x="418.3" y="272" text-anchor="middle">Yr 4</text><path class="ig-col" fill="var(--ig-navy)" d="M503 254v-24q0 -5 5 -5h54q5 0 5 5v24z"><title>Yr 5 5.2%</title></path><text class="ig-val" x="535" y="217" text-anchor="middle">5.2%</text><text class="ig-lab" x="535" y="272" text-anchor="middle">Yr 5</text><path class="ig-col" fill="var(--ig-navy)" d="M619.7 254v-12.4q0 -5 5 -5h54q5 0 5 5v12.4z"><title>Yr 6 3.1%</title></path><text class="ig-val" x="651.7" y="228.6" text-anchor="middle">3.1%</text><text class="ig-lab" x="651.7" y="272" text-anchor="middle">Yr 6</text></svg><svg class="ig-narrow" viewBox="0 0 340 270" aria-hidden="true"><path class="ig-base" d="M10 224H330"/><path class="ig-col" fill="var(--ig-navy)" d="M20.1 224v-189q0 -5 5 -5h23.1q5 0 5 5v189z"><title>Yr 1 40%</title></path><text class="ig-val" x="36.7" y="22" text-anchor="middle">40%</text><text class="ig-lab" x="36.7" y="242" text-anchor="middle">Yr 1</text><path class="ig-col" fill="var(--ig-navy)" d="M73.5 224v-111.4q0 -5 5 -5h23.1q5 0 5 5v111.4z"><title>Yr 2 24%</title></path><text class="ig-val" x="90" y="99.6" text-anchor="middle">24%</text><text class="ig-lab" x="90" y="242" text-anchor="middle">Yr 2</text><path class="ig-col" fill="var(--ig-navy)" d="M126.8 224v-64.8q0 -5 5 -5h23.1q5 0 5 5v64.8z"><title>Yr 3 14%</title></path><text class="ig-val" x="143.3" y="146.2" text-anchor="middle">14%</text><text class="ig-lab" x="143.3" y="242" text-anchor="middle">Yr 3</text><path class="ig-col" fill="var(--ig-navy)" d="M180.1 224v-36.9q0 -5 5 -5h23.1q5 0 5 5v36.9z"><title>Yr 4 8.6%</title></path><text class="ig-val" x="196.7" y="174.1" text-anchor="middle">8.6%</text><text class="ig-lab" x="196.7" y="242" text-anchor="middle">Yr 4</text><path class="ig-col" fill="var(--ig-navy)" d="M233.5 224v-20.1q0 -5 5 -5h23.1q5 0 5 5v20.1z"><title>Yr 5 5.2%</title></path><text class="ig-val" x="250" y="190.9" text-anchor="middle">5.2%</text><text class="ig-lab" x="250" y="242" text-anchor="middle">Yr 5</text><path class="ig-col" fill="var(--ig-navy)" d="M286.8 224v-10.1q0 -5 5 -5h23.1q5 0 5 5v10.1z"><title>Yr 6 3.1%</title></path><text class="ig-val" x="303.3" y="200.9" text-anchor="middle">3.1%</text><text class="ig-lab" x="303.3" y="242" text-anchor="middle">Yr 6</text></svg></div><p class="ig-note">40% a year on the written-down value, under section 33 of the Income-tax Act, 2025. Half the rate applies in the first year if the plant is used for less than 180 days. Confirm with your tax adviser.</p></figure>
-<figure class="ig "><figcaption class="ig-cap"><b>What a unit of solar saves</b></figcaption><div class="ig-versus"><div class="ig-side c-green"><span class="ig-dot c-green is-lg"><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#check"/></svg></span><b>Solar saves</b><ul class="ig-checks is-good k1"><li><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#check"/></svg><span>Energy charge per unit</span></li><li><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#check"/></svg><span>Units you use on site</span></li></ul></div><i class="ig-vs">but</i><div class="ig-side c-grey"><span class="ig-dot c-grey is-lg"><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#minus"/></svg></span><b>Usually stays</b><span>Fixed or demand charges. Credit for exported units depends on your DISCOM's rules and your tariff category.</span></div></div></figure>
+<figure class="ig "><figcaption class="ig-cap"><b>Depreciation claimed each year</b><span>Share of plant cost, on written-down value</span></figcaption><div class="ig-plot" role="img" aria-label="Depreciation claimed each year as a share of plant cost: 40, 24, 14, 8.6, 5.2 and 3.1 percent"><svg class="ig-wide" viewBox="0 0 720 300" aria-hidden="true"><path class="ig-base" d="M10 254H710"/><path class="ig-col" fill="var(--ig-navy)" d="M36.3 254v-219q0 -5 5 -5h54q5 0 5 5v219z"><title>Yr 1 40%</title></path><text class="ig-val" x="68.3" y="22" text-anchor="middle">40%</text><text class="ig-lab" x="68.3" y="272" text-anchor="middle">Yr 1</text><path class="ig-col" fill="var(--ig-navy)" d="M153 254v-129.4q0 -5 5 -5h54q5 0 5 5v129.4z"><title>Yr 2 24%</title></path><text class="ig-val" x="185" y="111.6" text-anchor="middle">24%</text><text class="ig-lab" x="185" y="272" text-anchor="middle">Yr 2</text><path class="ig-col" fill="var(--ig-navy)" d="M269.7 254v-75.6q0 -5 5 -5h54q5 0 5 5v75.6z"><title>Yr 3 14%</title></path><text class="ig-val" x="301.7" y="165.4" text-anchor="middle">14%</text><text class="ig-lab" x="301.7" y="272" text-anchor="middle">Yr 3</text><path class="ig-col" fill="var(--ig-navy)" d="M386.3 254v-43.4q0 -5 5 -5h54q5 0 5 5v43.4z"><title>Yr 4 8.6%</title></path><text class="ig-val" x="418.3" y="197.6" text-anchor="middle">8.6%</text><text class="ig-lab" x="418.3" y="272" text-anchor="middle">Yr 4</text><path class="ig-col" fill="var(--ig-navy)" d="M503 254v-24q0 -5 5 -5h54q5 0 5 5v24z"><title>Yr 5 5.2%</title></path><text class="ig-val" x="535" y="217" text-anchor="middle">5.2%</text><text class="ig-lab" x="535" y="272" text-anchor="middle">Yr 5</text><path class="ig-col" fill="var(--ig-navy)" d="M619.7 254v-12.4q0 -5 5 -5h54q5 0 5 5v12.4z"><title>Yr 6 3.1%</title></path><text class="ig-val" x="651.7" y="228.6" text-anchor="middle">3.1%</text><text class="ig-lab" x="651.7" y="272" text-anchor="middle">Yr 6</text></svg><svg class="ig-narrow" viewBox="0 0 340 270" aria-hidden="true"><path class="ig-base" d="M10 224H330"/><path class="ig-col" fill="var(--ig-navy)" d="M20.1 224v-189q0 -5 5 -5h23.1q5 0 5 5v189z"><title>Yr 1 40%</title></path><text class="ig-val" x="36.7" y="22" text-anchor="middle">40%</text><text class="ig-lab" x="36.7" y="242" text-anchor="middle">Yr 1</text><path class="ig-col" fill="var(--ig-navy)" d="M73.5 224v-111.4q0 -5 5 -5h23.1q5 0 5 5v111.4z"><title>Yr 2 24%</title></path><text class="ig-val" x="90" y="99.6" text-anchor="middle">24%</text><text class="ig-lab" x="90" y="242" text-anchor="middle">Yr 2</text><path class="ig-col" fill="var(--ig-navy)" d="M126.8 224v-64.8q0 -5 5 -5h23.1q5 0 5 5v64.8z"><title>Yr 3 14%</title></path><text class="ig-val" x="143.3" y="146.2" text-anchor="middle">14%</text><text class="ig-lab" x="143.3" y="242" text-anchor="middle">Yr 3</text><path class="ig-col" fill="var(--ig-navy)" d="M180.1 224v-36.9q0 -5 5 -5h23.1q5 0 5 5v36.9z"><title>Yr 4 8.6%</title></path><text class="ig-val" x="196.7" y="174.1" text-anchor="middle">8.6%</text><text class="ig-lab" x="196.7" y="242" text-anchor="middle">Yr 4</text><path class="ig-col" fill="var(--ig-navy)" d="M233.5 224v-20.1q0 -5 5 -5h23.1q5 0 5 5v20.1z"><title>Yr 5 5.2%</title></path><text class="ig-val" x="250" y="190.9" text-anchor="middle">5.2%</text><text class="ig-lab" x="250" y="242" text-anchor="middle">Yr 5</text><path class="ig-col" fill="var(--ig-navy)" d="M286.8 224v-10.1q0 -5 5 -5h23.1q5 0 5 5v10.1z"><title>Yr 6 3.1%</title></path><text class="ig-val" x="303.3" y="200.9" text-anchor="middle">3.1%</text><text class="ig-lab" x="303.3" y="242" text-anchor="middle">Yr 6</text></svg></div><p class="ig-note">40% a year on the written-down value, under section 33 of the Income-tax Act, 2025. Half the rate applies in the first year if the plant is used for less than 180 days. Confirm yours with your tax adviser.</p></figure>
+<figure class="ig "><figcaption class="ig-cap"><b>What a unit of solar saves</b></figcaption><div class="ig-versus"><div class="ig-side c-green"><span class="ig-dot c-green is-lg"><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#check"/></svg></span><b>Solar saves</b><ul class="ig-checks is-good k1"><li><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#check"/></svg><span>Energy charge per unit</span></li><li><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#check"/></svg><span>Units you use on site</span></li></ul></div><i class="ig-vs">but</i><div class="ig-side c-grey"><span class="ig-dot c-grey is-lg"><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#minus"/></svg></span><b>Usually stays</b><span>Fixed or demand charges. Credit for exported units follows your DISCOM's rules.</span></div></div></figure>
 </div>
         </div>
     </section>
@@ -352,14 +352,10 @@
     <section class="section">
         <div class="container">
             <div class="section-header reveal">
-                <p class="kicker">Read this first</p>
-                <h2>Before you rely on the numbers</h2>
+                <p class="kicker">Get it right</p>
+                <h2>Four things that move your number</h2>
             </div>
-<div class="ig-tiles k4 is-fill"><div class="ig-tile c-grey"><span class="ig-dot c-grey "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#roof"/></svg></span><b>Your roof decides</b><span>Shade, tilt and dust change generation. A site survey replaces the yield assumption.</span></div><div class="ig-tile c-sky"><span class="ig-dot c-sky "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#meter"/></svg></span><b>Only units are saved</b><span>Fixed or demand charges on your bill usually stay.</span></div><div class="ig-tile c-green"><span class="ig-dot c-green "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#swap"/></svg></span><b>Export credit varies</b><span>It depends on your DISCOM's rules and your tariff category.</span></div><div class="ig-tile c-coral"><span class="ig-dot c-coral "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#scale"/></svg></span><b>Ask your tax adviser</b><span>Depreciation applies when you own the plant, not under RESCO.</span></div></div><details class="ig-more"><summary>The tax rule and the assumptions in full</summary><div class="ig-more__body"><p>Under the Income-tax Act, 2025, which applies from 1 April 2026, section 33 allows depreciation on written-down value at the rates in Appendix I of the Income-tax Rules, 2026, where solar power generating systems are listed at 40%. If the plant is bought and put to use for less than 180 days in a tax year, that year's allowance is half the rate (section 33(4)). This was the position as of 23 Sep 2026; confirm what applies to your business with your tax adviser. Depreciation applies when you own the plant, not under RESCO.</p><ul>
-                    <li>Generation depends on your roof, shade, tilt and dust. A site survey replaces the yield assumption with a figure for your roof.</li>
-                    <li>Only your energy charge per unit is saved. Fixed or demand charges on your bill usually stay.</li>
-                    <li>Whether exported units earn a credit, and at what rate, depends on your DISCOM's rules and your tariff category.</li>
-                </ul></div></details><p>Comparing buying outright with RESCO? See <a class="text-link" href="business-solar-finance.html">finance options for business solar</a>, or try our quick <a class="text-link" href="https://solarsavingscalculator.ray2voltsolar.com/" rel="noopener">CAPEX vs RESCO savings calculator</a>. Already have a quote? <a class="text-link" href="solar-quote-check.html">We'll compare it line by line, free.</a></p>
+<div class="ig-tiles k4 is-fill"><div class="ig-tile c-grey"><span class="ig-dot c-grey "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#roof"/></svg></span><b>Your roof decides</b><span>Shade, tilt and dust change the units. Our site survey sets the final figure.</span></div><div class="ig-tile c-sky"><span class="ig-dot c-sky "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#meter"/></svg></span><b>Only units are saved</b><span>Fixed or demand charges on your bill usually stay.</span></div><div class="ig-tile c-green"><span class="ig-dot c-green "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#swap"/></svg></span><b>Export credit varies</b><span>Your DISCOM's rules and your tariff category set it.</span></div><div class="ig-tile c-coral"><span class="ig-dot c-coral "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#scale"/></svg></span><b>Ownership earns the tax cut</b><span>Depreciation is yours when you own the plant, not under RESCO.</span></div></div><details class="ig-more"><summary>The tax rule in full</summary><div class="ig-more__body"><p>Under the Income-tax Act, 2025, which applies from 1 April 2026, section 33 allows depreciation on written-down value at the rates in Appendix I of the Income-tax Rules, 2026, where solar power generating systems are listed at 40%. If the plant is bought and put to use for less than 180 days in a tax year, that year's allowance is half the rate (section 33(4)). Position as of 23 Sep 2026.</p></div></details><p>Comparing buying outright with RESCO? See <a class="text-link" href="business-solar-finance.html">finance options for business solar</a>, or try our quick <a class="text-link" href="https://solarsavingscalculator.ray2voltsolar.com/" rel="noopener">CAPEX vs RESCO savings calculator</a>. Already have a quote from someone else? <a class="text-link" href="solar-quote-check.html">We'll check it line by line, free.</a></p>
         </div>
     </section>
     </main>
