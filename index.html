@@ -47,13 +47,12 @@
     </noscript>
 
     <!-- Styles -->
-        <link rel="preload" as="image" type="image/webp" imagesrcset="images/hero-800.webp 800w, images/hero-1200.webp 1200w, images/hero-1600.webp 1600w, images/hero-2400.webp 2400w" imagesizes="(max-width: 960px) 92vw, 44vw" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" imagesrcset="images/r3d/factory-640.webp 640w, images/r3d/factory.webp 1200w" imagesizes="(max-width: 960px) 92vw, 46vw" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="solar-visuals.css">
     <link rel="stylesheet" href="visual.css">
-    <link rel="stylesheet" href="solar-360.css">
     <meta property="og:site_name" content="Ray2Volt Solar">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ray2Volt Solar | Rooftop Solar for Homes, Businesses &amp; Industry in Andhra Pradesh">
@@ -270,9 +269,15 @@
                 </div>
 
                 <div class="home-hero__visual">
-                    <div class="turn-set" aria-label="Choose a building">
-                        <div class="turn" data-name="Home" data-model="home" data-frames="25" data-start="6"><img src="images/r3d/turn/home/06.webp" alt="A house with a raised rooftop solar array" width="720" height="540" fetchpriority="high"></div>
-                        <div class="turn" data-name="Factory" data-model="factory" data-frames="25" data-start="6"><img src="images/r3d/turn/factory/06.webp" alt="A factory with solar panels across both sides of its roof" width="720" height="540" loading="lazy" decoding="async"></div>
+                    <div class="hero-pick" role="radiogroup" aria-label="Choose a picture">
+                        <input type="radio" name="hero-view" id="hero-factory" checked>
+                        <input type="radio" name="hero-view" id="hero-home">
+                        <img class="hero-art hero-pick__factory" src="images/r3d/factory.webp" srcset="images/r3d/factory-640.webp 640w, images/r3d/factory.webp 1200w" sizes="(max-width: 960px) 92vw, 46vw" alt="A factory with solar panels across both sides of its roof" width="1200" height="900" fetchpriority="high">
+                        <img class="hero-art hero-pick__home" src="images/r3d/home.webp" srcset="images/r3d/home-640.webp 640w, images/r3d/home.webp 1200w" sizes="(max-width: 960px) 92vw, 46vw" alt="A house with a raised rooftop solar array" width="1200" height="900" loading="lazy" decoding="async">
+                        <div class="hero-pick__tabs">
+                            <label for="hero-factory">Factory</label>
+                            <label for="hero-home">Home</label>
+                        </div>
                     </div>
                     <div class="home-float home-float--top">
                         <span class="home-float__icon home-float__icon--gold"><svg class="home-icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
@@ -334,7 +339,7 @@
                 </div>
                 <a href="blog/on-grid-vs-off-grid-vs-hybrid-solar.html" class="home-head__link">On-grid or hybrid? <svg class="home-icon home-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
-            <div class="energy-flow reveal" data-energy-flow data-segment="home" data-system="ongrid" data-choices="segment system">
+            <div class="energy-flow reveal" data-energy-flow data-segment="business" data-system="ongrid" data-choices="segment system">
                 <p>On a sunny day the panels run the building first and send spare units to the grid. After dark the grid takes over, or a battery on a hybrid system. In a power cut an on-grid system switches off for safety, while a hybrid system keeps essential loads running.</p>
             </div>
         </div>
@@ -872,7 +877,6 @@
     </button>
 
     <script src="script.js" defer></script>
-    <script src="solar-360.js" defer></script>
     <script src="energy-flow.js" defer></script>
     <script src="bill-story.js" defer></script>
 </body>

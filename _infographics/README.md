@@ -6,6 +6,7 @@ folder is published (Jekyll skips folders that start with an underscore).
 | File | What it makes |
 |---|---|
 | `render/` | The 3D pictures in `images/r3d`: Blender scenes in Python (see below) |
+| `flow3d/` | `flow3d.js`, the live 3D model behind `energy-flow.js` (three.js; `npm install && npm run build`) |
 | `icons.py` | `images/ig-icons.svg`, used as `<use href="images/ig-icons.svg#name">` |
 | `kit.py` | Python functions that return the HTML for a page |
 | `examples.py` | `scratchpads/examples.html`, one of everything |
@@ -48,7 +49,6 @@ holds the panels, buildings, trees and light; the other files hold the scenes, o
 python works.py factory --w 1200 --h 900 --s 48 --out out/     # out/factory.png and factory.json (label positions)
 python final.py pictures out/                                   # images/r3d/factory.webp and factory-640.webp
 python final.py labels out/                                     # moves the numbered dots on the pages to match
-python turn.py home factory && python turn.py home factory --pack   # frames for the model visitors can turn
 ```
 
 The panels are the subject: keep buildings pale and plain, and the array large, sharp and in the sun.

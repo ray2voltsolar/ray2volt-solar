@@ -1,0 +1,12 @@
+{
+  "name": "flow3d",
+  "private": true,
+  "description": "Builds ../../flow3d.js, the 3D scene behind energy-flow.js",
+  "scripts": {
+    "build": "esbuild scene.js --bundle --minify --format=iife --target=es2019 --legal-comments=inline --outfile=../../flow3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.180.0"
+  }
+}

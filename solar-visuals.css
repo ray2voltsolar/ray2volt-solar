@@ -127,13 +127,13 @@
     background: var(--ef-stage-bg);
 }
 
-/* The drawing and the tags share one box, so they always line up */
+/* The model and the tags share one box, so they always line up */
 .ef-view {
     position: relative;
     grid-area: view;
     align-self: start;
     width: 100%;
-    aspect-ratio: 400 / 340;
+    aspect-ratio: 10 / 9;
     overflow: hidden;
 }
 
@@ -274,8 +274,8 @@
 /* Small white tags on the picture, the same in both themes */
 .ef-tag {
     position: absolute;
-    left: var(--x);
-    top: var(--y);
+    left: 0;
+    top: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -287,8 +287,14 @@
     font-family: var(--font-heading);
     line-height: 1.15;
     white-space: nowrap;
-    transform: translate(-50%, -50%);
+    will-change: transform;
 }
+
+/* Hang below or stand above the thing it names */
+.ef-tag:is(.ef-tag--board, .ef-tag--meter, .ef-tag--load, .ef-tag--diesel) { --dy: 0%; }
+.ef-tag:is(.ef-tag--solar, .ef-tag--inverter, .ef-tag--battery, .ef-tag--grid) { --dy: -100%; }
+.ef-tag--board { --dx: -100%; }
+.ef-tag--inverter { --dx: 0%; }
 
 .ef-tag__name {
     display: inline-flex;
@@ -314,10 +320,10 @@
     font-variant-numeric: tabular-nums;
 }
 
-.ef-tag:is(.ef-tag--inverter, .ef-tag--board) .ef-tag__value,
+.ef-tag:is(.ef-tag--inverter, .ef-tag--board, .ef-tag--meter) .ef-tag__value,
 .ef-tag:is(.ef-tag--inverter, .ef-tag--board, .ef-tag--meter) .ef-tag__name::before { display: none; }
-.ef-tag:is(.ef-tag--inverter, .ef-tag--board) { padding: 0.25rem 0.5rem; }
-.ef-tag:is(.ef-tag--inverter, .ef-tag--board) .ef-tag__name { color: var(--ef-ink); font-weight: 600; }
+.ef-tag:is(.ef-tag--inverter, .ef-tag--board, .ef-tag--meter) { padding: 0.25rem 0.5rem; }
+.ef-tag:is(.ef-tag--inverter, .ef-tag--board, .ef-tag--meter) .ef-tag__name { color: var(--ef-ink); font-weight: 600; }
 .ef-tag--solar { --k: var(--ef-line-solar); }
 .ef-tag--battery { --k: var(--ef-line-batt); }
 .ef-tag--grid { --k: var(--ef-line-grid); }
@@ -459,263 +465,34 @@
 }
 
 /* ──────────────────────────────────────────────────────────
-   3. The drawing. Its light follows the time of day; its parts move
-      only while they have power.
+   3. The 3D model (flow3d.js)
    ────────────────────────────────────────────────────────── */
-.energy-flow {
-    --a-sky: #E6F0F8;
-    --a-ground: #D5DCE4;
-    --a-wall: #FFFFFF;
-    --a-slab: #C3CCD6;
-    --a-room: #F1F4F8;
-    --a-edge: #8593A4;
-    --a-steel: #A9B5C2;
-    --a-dark: #46566A;
-    --a-soft: #C9D6E4;
-    --a-soft2: #AFBFD0;
-    --a-pole: #7C8A9A;
-    --a-module: #1D4A86;
+.ef-canvas {
+    background: linear-gradient(#CFE3F4, #E3EAF0 42%);
 }
 
-.energy-flow[data-sky="cloudy"] { --a-sky: #DDE3E9; --a-ground: #CBD2DA; --a-module: #2A4A74; }
-.energy-flow[data-sky="evening"] { --a-sky: #EDE0D6; --a-ground: #C9C6C8; --a-wall: #F6F1EC; --a-slab: #B7B4B8; --a-room: #DAD7DB; --a-module: #22406C; }
-.energy-flow[data-sky="night"] { --a-sky: #1B2A44; --a-ground: #28384F; --a-wall: #9DABBD; --a-slab: #6B7A8F; --a-room: #4D5D74; --a-edge: #40506A; --a-pole: #8796AA; --a-module: #142B50; }
-.energy-flow[data-lights="off"] { --a-room: #C3CAD3; }
-.energy-flow[data-lights="off"][data-sky="noon"] { --a-module: #3C5676; }
-
-.ef-art * { vector-effect: non-scaling-stroke; }
-.ef-art :is(rect, path, circle, ellipse) { transition: fill 0.6s ease, opacity 0.6s ease; }
-
-.efa-sky { fill: var(--a-sky); }
-.efa-ground { fill: var(--a-ground); }
-.efa-wall { fill: var(--a-wall); stroke: var(--a-edge); stroke-width: 1.25px; }
-.efa-slab { fill: var(--a-slab); stroke: var(--a-edge); stroke-width: 1.25px; }
-.efa-room { fill: var(--a-room); stroke: var(--a-edge); stroke-width: 1px; }
-.efa-white { fill: #FFFFFF; stroke: #5E6E81; stroke-width: 1.5px; }
-.efa-screen { fill: #24344A; }
-.efa-dark { fill: var(--a-dark); }
-.efa-steel { fill: var(--a-steel); stroke: var(--a-dark); stroke-width: 1px; }
-.efa-hole { fill: var(--a-room); stroke: var(--a-dark); stroke-width: 1px; }
-.efa-soft { fill: var(--a-soft); }
-.efa-soft2, .efa-furnbox { fill: var(--a-soft2); }
-.efa-carton { fill: #D9C3A2; stroke: #A98F68; stroke-width: 1px; }
-.efa-metal { fill: var(--a-dark); }
-.efa-shade { fill: var(--a-dark); }
-.efa-glass { fill: var(--a-sky); stroke: var(--a-edge); stroke-width: 1.25px; }
-:is(.efa-wire, .efa-thin, .efa-furn, .efa-bar, .efa-leg, .efa-breaker, .efa-louvre, .efa-pole, .efa-arm, .efa-insul, .efa-cable, .efa-pipe, .efa-breeze, .efa-ray, .efa-wave, .efa-chev, .efa-dash, .efa-split, .efa-cells) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.efa-wire, .efa-bar { stroke: var(--a-edge); stroke-width: 1.25px; }
-.efa-thin { stroke: #A3AFBC; stroke-width: 1.25px; }
-.efa-furn { stroke: var(--a-soft2); stroke-width: 2.5px; }
-.efa-leg { stroke: var(--a-edge); stroke-width: 2.5px; }
-.efa-breaker { stroke: #DDE5EE; stroke-width: 2px; }
-
-/* Panels: the darkest, crispest thing in the picture */
-.efa-frame { fill: #F4F7FA; stroke: #5E6E81; stroke-width: 1px; }
-.efa-module { fill: var(--a-module); }
-.efa-cells { stroke: rgba(255, 255, 255, 0.22); stroke-width: 0.75px; }
-.efa-sheen { fill: rgba(255, 255, 255, 0.26); opacity: 0; }
-.energy-flow[data-sky="noon"][data-inverter="on"] .efa-sheen { opacity: 1; animation: efa-sheen 5s ease-in-out infinite; }
-
-/* Sky */
-.efa-sun { transform: translate(28px, 34px); transition: transform 1s ease, opacity 0.6s ease; }
-.efa-sun__halo { fill: #FFC94A; opacity: 0.25; transform-box: fill-box; transform-origin: center; animation: efa-pulse 4s ease-in-out infinite; }
-.efa-sun__disc { fill: #F7AE1B; }
-.efa-ray { stroke: #F0A202; stroke-width: 2px; stroke-dasharray: 5 6; animation: efa-dash 1.4s linear infinite; }
-.efa-rays, .efa-clouds, .efa-moon, .efa-stars { opacity: 0; transition: opacity 0.6s ease; }
-.efa-clouds { fill: #AEB9C5; }
-.efa-cloud2 { opacity: 0.75; }
-.efa-moon { fill: #F3EBCB; }
-.efa-stars { fill: #DCE6F2; }
-.energy-flow[data-sky="noon"][data-inverter="on"] .efa-rays { opacity: 1; }
-.energy-flow[data-sky="cloudy"] .efa-clouds { opacity: 1; }
-.energy-flow[data-sky="cloudy"] .efa-sun { opacity: 0.45; }
-.energy-flow[data-sky="evening"] .efa-sun { transform: translate(8px, 112px); }
-.energy-flow[data-sky="evening"] .efa-sun__disc { fill: #E98A3C; }
-.energy-flow[data-sky="night"] .efa-sun { opacity: 0; transform: translate(8px, 180px); }
-.energy-flow[data-sky="night"] :is(.efa-moon, .efa-stars) { opacity: 1; }
-
-/* Lights: all, the essential ones, or none */
-.efa-glow { fill: #FFD367; opacity: 0; }
-.energy-flow[data-lights="on"] .efa-glow { opacity: 0.55; }
-.energy-flow:is([data-lights="essential"], [data-lights="idle"]) .is-main .efa-glow { opacity: 0.6; }
-.energy-flow[data-lights="on"] .efa-shade,
-.energy-flow:is([data-lights="essential"], [data-lights="idle"]) .is-main .efa-shade { fill: #E39A0B; }
-.energy-flow[data-scene="business"][data-lights="day"] .efa-glow { opacity: 0.28; }
-
-/* Appliances and machines */
-.efa-blades { fill: var(--a-dark); transform-box: fill-box; transform-origin: center; animation: efa-fan 0.5s linear infinite alternate; }
-.efa-breeze { stroke: #4C8FC4; stroke-width: 1.75px; animation: efa-breeze 1.6s ease-in-out infinite; }
-.efa-picture { fill: #5BA0D0; animation: efa-tv 3s steps(3) infinite; }
-.efa-led { fill: #3F9A68; }
-.efa-gear { transform-box: fill-box; transform-origin: center; animation: efa-spin 5s linear infinite; }
-.efa-gear.is-back { animation-direction: reverse; animation-duration: 3.4s; }
-.efa-press { animation: efa-press 1.6s ease-in-out infinite; }
-.efa-boxes { animation: efa-boxes 3.2s linear infinite; }
-.energy-flow[data-lights="off"] :is(.efa-blades, .efa-breeze, .efa-picture),
-.energy-flow[data-lights="essential"] .efa-breeze,
-.energy-flow[data-lights="idle"] :is(.efa-gear, .efa-press, .efa-boxes) { animation: none; }
-.energy-flow:is([data-lights="off"], [data-lights="essential"]) .efa-breeze { opacity: 0; }
-.energy-flow[data-lights="off"] .efa-picture { fill: #33445B; }
-.energy-flow[data-lights="off"] .efa-led { fill: #9AA4AF; }
-
-/* Inverter: green while it runs, grey while it rests, red when it has tripped */
-.efa-status { fill: #9AA4AF; }
-.efa-wave { stroke: #7C8CA0; stroke-width: 2.5px; }
-.energy-flow[data-inverter="on"] .efa-status { fill: #3F9A68; }
-.energy-flow[data-inverter="on"] .efa-wave { stroke: #FFC13B; stroke-dasharray: 5 3; animation: efa-dash 0.9s linear infinite; }
-.energy-flow[data-inverter="off"] .efa-status { fill: #B3403A; }
-
-/* Net meter: its arrows point the way the units are counted */
-.efa-lcd { fill: #DCE8D9; stroke: #8B9A8A; stroke-width: 1px; }
-.efa-chev { stroke: #1F5F96; stroke-width: 3px; animation: efa-chev 1.2s linear infinite; }
-.efa-chev.is-2 { animation-delay: 0.2s; }
-.efa-chev.is-3 { animation-delay: 0.4s; }
-.efa-dash { stroke: #6C7B6B; stroke-width: 2.5px; opacity: 0; }
-.efa-export, .efa-import { opacity: 0; }
-.energy-flow[data-meter="export"] .efa-export,
-.energy-flow[data-meter="import"] .efa-import,
-.energy-flow[data-meter="idle"] .efa-dash { opacity: 1; }
-.energy-flow[data-grid="down"] .efa-lcd { fill: #AEB8BC; }
-.energy-flow[data-grid="down"] .efa-meter .efa-led { fill: #9AA4AF; }
-
-/* Battery, filled to its charge */
-.efa-charge { fill: #58B083; transform-box: fill-box; transform-origin: center bottom; transform: scaleY(var(--ef-soc, 0)); }
-.ef-art .efa-charge { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.efa-split { stroke: #24344A; stroke-width: 2px; }
-.efa-bolt { fill: #FFFFFF; stroke: #24344A; stroke-width: 1px; stroke-linejoin: round; }
-.energy-flow[data-battery="charging"] .efa-bolt { animation: efa-blink 1.2s ease-in-out infinite; }
-
-/* Generator */
-.efa-genbox { fill: #D8CDBE; stroke: #8A7A66; stroke-width: 1.5px; }
-.efa-louvre { stroke: #8A7A66; stroke-width: 2px; }
-.efa-pipe { stroke: #46566A; stroke-width: 4px; }
-.efa-genled { fill: #9AA4AF; }
-.efa-smoke { fill: #8592A1; }
-.efa-smoke circle { opacity: 0; }
-.energy-flow[data-diesel="on"] .efa-genled { fill: #3F9A68; }
-.energy-flow[data-diesel="on"] .efa-genbox { fill: #E2B48F; }
-.energy-flow[data-diesel="on"] .efa-genbody { animation: efa-shake 0.18s linear infinite; }
-.energy-flow[data-diesel="on"] .efa-smoke circle { animation: efa-smoke 2.4s linear infinite; }
-.energy-flow[data-diesel="on"] .efa-smoke circle:nth-child(2) { animation-delay: 0.8s; }
-.energy-flow[data-diesel="on"] .efa-smoke circle:nth-child(3) { animation-delay: 1.6s; }
-
-/* Grid pole */
-.efa-pole { stroke: var(--a-pole); stroke-width: 9px; stroke-linecap: butt; }
-.efa-arm { stroke: var(--a-pole); stroke-width: 5px; }
-.efa-insul { stroke: #8A5A3C; stroke-width: 5px; }
-.efa-cable { stroke: var(--a-edge); stroke-width: 1.5px; }
-
-@keyframes efa-sheen { 0%, 35% { transform: translateX(0); } 85%, 100% { transform: translateX(330px); } }
-@keyframes efa-pulse { 50% { transform: scale(1.18); } }
-@keyframes efa-dash { to { stroke-dashoffset: -22; } }
-@keyframes efa-fan { from { transform: scaleX(1); } to { transform: scaleX(0.25); } }
-@keyframes efa-breeze { 0% { transform: translateY(-2px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(5px); opacity: 0; } }
-@keyframes efa-tv { 0% { fill: #5BA0D0; } 50% { fill: #7DB6A2; } 100% { fill: #D9A860; } }
-@keyframes efa-spin { to { transform: rotate(360deg); } }
-@keyframes efa-press { 0%, 55%, 100% { transform: translateY(0); } 75% { transform: translateY(11px); } }
-@keyframes efa-boxes { to { transform: translateX(30px); } }
-@keyframes efa-chev { 0%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
-@keyframes efa-blink { 50% { opacity: 0.45; } }
-@keyframes efa-shake { 50% { transform: translateX(0.6px); } }
-@keyframes efa-smoke { 0% { opacity: 0.7; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(9px, -26px); } }
-
-/* The lines. Their widths are in screen pixels whatever the size of the drawing. */
-.ef-cable {
-    fill: none;
-    stroke: #97A4B3;
-    stroke-width: 2.5px;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-}
-
-.ef-flow {
-    --k: var(--ef-line-solar);
-    --k-edge: #A86F00;
-    transition: opacity 0.5s ease;
-}
-
-.ef-flow[data-kind="grid"] { --k: #2F7CC0; --k-edge: #1D578B; }
-.ef-flow[data-kind="battery"] { --k: #3F9A68; --k-edge: #296B47; }
-.ef-flow[data-kind="diesel"] { --k: #C0703A; --k-edge: #85481F; }
-
-.ef-flow[data-state="off"] {
+.ef-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
     opacity: 0;
+    transition: opacity 0.6s ease;
 }
 
-.ef-flow__line,
-.ef-flow__dots {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-    transition: stroke 0.6s ease, stroke-width 0.6s ease;
-}
+.has-model .ef-canvas canvas,
+.has-model .ef-tags { opacity: 1; }
 
-.ef-flow__line {
-    stroke: var(--k);
-    stroke-width: var(--ef-w, 4px);
-}
-
-/* Short light dashes travel along the line the way the power flows */
-.ef-flow__dots {
-    stroke: rgba(255, 255, 255, 0.95);
-    stroke-width: 2px;
-    stroke-dasharray: 5 17;
-    animation: ef-flow var(--ef-dur, 1s) linear infinite;
-}
-
-.ef-flow[data-state="rev"] .ef-flow__dots {
-    animation-direction: reverse;
-}
-
-.ef-flow__arrow {
-    fill: var(--k);
-    stroke: #FFFFFF;
-    stroke-width: 3px;
-    stroke-linejoin: round;
-    paint-order: stroke;
-    vector-effect: non-scaling-stroke;
-    transform: rotate(var(--ef-turn, 0deg));
-    transition: fill 0.6s ease;
-}
-
-.ef-flow[data-state="rev"] {
-    --ef-turn: 180deg;
-}
-
-/* A cross on the supply line when the grid fails */
-.ef-griddown {
+.ef-tags {
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.6s ease 0.2s;
 }
 
-.ef-griddown__badge {
-    fill: #B3403A;
-    stroke: #FFFFFF;
-    stroke-width: 2px;
-    vector-effect: non-scaling-stroke;
-}
-
-.ef-griddown__cross {
-    fill: none;
-    stroke: #FFFFFF;
-    stroke-width: 2.5px;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-}
-
-.energy-flow[data-grid="down"] .ef-griddown {
-    opacity: 1;
-}
+/* No WebGL: the readings and the buttons carry the story */
+.no-model .ef-view { display: none; }
 
 /* ──────────────────────────────────────────────────────────
    4. Motion
    ────────────────────────────────────────────────────────── */
-@keyframes ef-flow {
-    to { stroke-dashoffset: -22; }
-}
-
 @keyframes ef-tick {
     to { transform: scaleX(1); }
 }
@@ -777,15 +554,12 @@
         gap: 0.5rem;
     }
 
-    .ef-switch {
-        flex: 1 1 auto;
+    .ef-view {
+        aspect-ratio: 1;
     }
 
-    .ef-switch button {
-        flex: 1;
-        min-height: 36px;
-        padding: 0 0.75rem;
-        font-size: 0.8125rem;
+    .ef-switch__more {
+        display: none;
     }
 
     .ef-stage {

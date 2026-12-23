@@ -9,3 +9,6 @@ requirements.md
 
 # Python cache of the infographic scripts
 __pycache__/
+
+# Packages for building flow3d.js
+node_modules/
