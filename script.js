@@ -124,6 +124,8 @@
             'quote-check': '',
             // RayCare service requests and Health Check bookings: counted as "Website Lead".
             'service-request': 'AW-18014889887/9NtXCImroaYcEJ_PlY5D',
+            // The quote form that opens over any page: the same lead as get-quote.html.
+            'quick-quote': 'AW-18014889887/9NtXCImroaYcEJ_PlY5D',
             // A partner sign-up, not a customer lead: keep it out of Google Ads.
             'channel-partner': ''
         },
@@ -186,7 +188,7 @@
     }
 
     function formIdOf(form) {
-        return form.getAttribute('data-form-id') || form.id || form.getAttribute('name') || 'form';
+        return form.getAttribute('data-form-id') || form.getAttribute('data-r2v-form') || form.id || form.getAttribute('name') || 'form';
     }
 
     // Called just before a form hands over to a campaign thank-you page.
@@ -435,11 +437,67 @@ document.addEventListener('DOMContentLoaded', function () {
                 entries.forEach(entry => near[entry.isIntersecting ? 'add' : 'delete'](entry.target));
                 place();
             });
-            document.querySelectorAll('.footer, main form, body > section form').forEach(el => watch.observe(el));
+            document.querySelectorAll('.footer, form').forEach(el => watch.observe(el));
             window.addEventListener('scroll', place, { passive: true });
             place();
         }
     }
+
+    // ──────────────────────────────────────────────────────────
+    // 1d. Quote form over any page. Every "Get a quote" link opens it in
+    //     place: three answers, no page change. The link still works as a
+    //     link without JavaScript, or in a new tab.
+    // ──────────────────────────────────────────────────────────
+    (function () {
+        const links = 'a[href$="get-quote.html"], a[href$="#business-proposal"], a[data-quote]';
+        if (!window.HTMLDialogElement || document.documentElement.lang !== 'en' ||
+            !document.querySelector(links) || document.getElementById('quote-form')) return;
+
+        const sheet = document.createElement('dialog');
+        const base = /\/blog\//.test(location.pathname) ? '../' : '';
+        const choice = (value, label) => '<label><input type="radio" name="Solar For" value="' + value + '" required data-error="Please choose where you need solar."><span>' + label + '</span></label>';
+        sheet.className = 'quote-sheet';
+        sheet.setAttribute('aria-labelledby', 'qs-title');
+        sheet.innerHTML =
+            '<div class="quote-sheet__head"><h2 id="qs-title" tabindex="-1" autofocus>Get a free quote</h2>' +
+            '<button type="button" class="quote-sheet__close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+            '<form class="form-stack" data-r2v-form="quick-quote" novalidate>' +
+            '<input type="hidden" name="access_key" value="b3d2b2c1-4237-4de1-8879-9048dfa1beb8">' +
+            '<input type="hidden" name="subject" value="New Quote Request - Ray2Volt Solar">' +
+            '<input type="hidden" name="from_name" value="Ray2Volt Solar Website">' +
+            '<input type="hidden" name="Source Page" value="Quick quote">' +
+            '<input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" hidden>' +
+            '<fieldset class="form-group pick"><legend>Solar for *</legend><div class="pick__row">' +
+            choice('Home', 'Home') + choice('Business or institution', 'Business') + choice('Factory or industrial unit', 'Factory') + '</div></fieldset>' +
+            '<div class="form-group"><label for="qs-name">Your name *</label><input type="text" id="qs-name" name="Name" class="form-control" autocomplete="name" enterkeyhint="next" required data-error="Please enter your name."></div>' +
+            '<div class="form-group"><label for="qs-phone">Phone number *</label><input type="tel" id="qs-phone" name="Phone Number" class="form-control" autocomplete="tel" inputmode="tel" enterkeyhint="send" required data-error="Please enter a 10-digit mobile number."></div>' +
+            '<button type="submit" class="btn btn-primary btn-lg btn-block">Get my free quote</button>' +
+            '<p class="form-note mb-0">We use these details only to reply to you. <a class="text-link" href="' + base + 'privacy-policy.html">Privacy policy</a></p></form>' +
+            '<div class="form-success" data-success-for="quick-quote" tabindex="-1" hidden><h3>Thank you. We have your details.</h3><p>We\'ll call you on the number you gave. Send your electricity bill on WhatsApp and we can size your plant faster.</p>' +
+            '<a class="btn btn-wa" data-wa-direct href="https://wa.me/919666068140?text=Hi%20Ray2Volt%20Solar%2C%20here%20is%20my%20electricity%20bill." target="_blank" rel="noopener">Send the bill on WhatsApp</a></div>';
+        document.body.append(sheet);
+
+        document.addEventListener('click', function (e) {
+            const link = e.target.closest && e.target.closest(links);
+            if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            e.stopPropagation();
+            sheet.querySelector('[name="Source Page"]').value = 'Quick quote - ' + (location.pathname.split('/').pop() || 'index.html');
+            const pick = /^residential/.test(location.pathname.split('/').pop()) && sheet.querySelector('[value="Home"]');
+            if (pick && !sheet.querySelector(':checked')) pick.checked = true;
+            sheet.showModal();
+        }, true);
+        sheet.querySelector('.quote-sheet__close').addEventListener('click', () => sheet.close());
+        sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+
+        // Phones: keep the sheet above the on-screen keyboard
+        const view = window.visualViewport;
+        if (view) {
+            const lift = () => sheet.style.setProperty('--keyboard', Math.max(0, Math.round(window.innerHeight - view.height - view.offsetTop)) + 'px');
+            view.addEventListener('resize', lift);
+            view.addEventListener('scroll', lift);
+        }
+    })();
 
     // ──────────────────────────────────────────────────────────
     // 2. Header reference (fixed bar, no scroll effects)
@@ -768,7 +826,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const hint = field.getAttribute('aria-describedby');
             if (hint) field.setAttribute('data-hint-id', hint);
             field.addEventListener(field.tagName === 'SELECT' || field.type === 'checkbox' || field.type === 'date' ? 'change' : 'input', function () {
-                if (field.getAttribute('aria-invalid') === 'true' && fieldIsValid(field)) setFieldError(field, '');
+                if (field.getAttribute('aria-invalid') !== 'true' || !fieldIsValid(field)) return;
+                fields.forEach(other => { if (other === field || (field.type === 'radio' && other.name === field.name)) setFieldError(other, ''); });
             });
         });
 
@@ -785,6 +844,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
             if (firstInvalid) {
+                const fold = firstInvalid.closest('details');
+                if (fold) fold.open = true;
                 firstInvalid.focus();
                 return;
             }

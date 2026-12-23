@@ -163,7 +163,11 @@
             if (invalid) {
                 if (results) results.hidden = true;
                 if (status) status.textContent = 'Fill in the fields marked * to see the estimate.';
-                if (e && e.type === 'submit') invalid.focus();
+                if (e && e.type === 'submit') {
+                    const fold = invalid.closest && invalid.closest('details');
+                    if (fold) fold.open = true;
+                    invalid.focus();
+                }
                 return;
             }
             if (status) status.textContent = '';

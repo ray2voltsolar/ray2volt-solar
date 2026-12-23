@@ -176,7 +176,7 @@
             <div class="calc">
                 <form data-calc="roi" data-results="roi-results" novalidate class="no-print">
                     <fieldset>
-                        <legend>Your plant</legend>
+                        <legend>Your plant and your bill</legend>
                         <div class="form-group">
                             <label for="roi-kwp">System size *</label>
                             <div class="unit-input"><input class="form-control" id="roi-kwp" name="kwp" type="number" inputmode="decimal" min="1" step="any" required><span>kWp</span></div>
@@ -186,25 +186,31 @@
                             <div class="unit-input"><input class="form-control" id="roi-cost" name="cost" type="number" inputmode="decimal" min="1" step="any" required aria-describedby="roi-cost-hint"><span>₹</span></div>
                             <span class="assumption" id="roi-cost-hint">From your quote, including GST. There is no default: prices vary by site.</span>
                         </div>
-                        <div class="form-group">
-                            <label for="roi-yield">Yearly generation per kWp *</label>
-                            <div class="unit-input"><input class="form-control" id="roi-yield" name="yield" type="number" inputmode="decimal" min="0" step="any" value="1450" required aria-describedby="roi-yield-hint"><span>kWh/kWp/yr</span></div>
-                            <span class="assumption" id="roi-yield-hint">Assumption: about 1,450 is an estimate for a well-oriented, unshaded roof around Tirupati. Your site survey gives the real figure.</span>
-                        </div>
-                        <div class="form-group">
-                            <label for="roi-deg">Panel degradation per year *</label>
-                            <div class="unit-input"><input class="form-control" id="roi-deg" name="degradation" type="number" inputmode="decimal" min="0" step="any" value="0.5" required aria-describedby="roi-deg-hint"><span>%</span></div>
-                            <span class="assumption" id="roi-deg-hint">Assumption: 0.5% a year. Check the performance warranty on your panel datasheet.</span>
-                        </div>
-                    </fieldset>
-
-                    <fieldset>
-                        <legend>Your electricity</legend>
-                        <div class="form-group">
+                    <div class="form-group">
                             <label for="roi-tariff">Energy charge per unit *</label>
                             <div class="unit-input"><input class="form-control" id="roi-tariff" name="tariff" type="number" inputmode="decimal" min="0" step="any" required aria-describedby="roi-tariff-hint"><span>₹/kWh</span></div>
                             <span class="assumption" id="roi-tariff-hint">From your electricity bill.</span>
                         </div>
+</fieldset>
+<details class="form-more" id="roi-more">
+<summary>Fine-tune: tax, loan, tariff and output</summary>
+<p class="form-hint">Typical values are already filled in.</p>
+<fieldset>
+<legend>Solar output</legend>
+<div class="form-group">
+                            <label for="roi-yield">Yearly generation per kWp *</label>
+                            <div class="unit-input"><input class="form-control" id="roi-yield" name="yield" type="number" inputmode="decimal" min="0" step="any" value="1450" required aria-describedby="roi-yield-hint"><span>kWh/kWp/yr</span></div>
+                            <span class="assumption" id="roi-yield-hint">Assumption: about 1,450 is an estimate for a well-oriented, unshaded roof around Tirupati. Your site survey gives the real figure.</span>
+                        </div>
+<div class="form-group">
+                            <label for="roi-deg">Panel degradation per year *</label>
+                            <div class="unit-input"><input class="form-control" id="roi-deg" name="degradation" type="number" inputmode="decimal" min="0" step="any" value="0.5" required aria-describedby="roi-deg-hint"><span>%</span></div>
+                            <span class="assumption" id="roi-deg-hint">Assumption: 0.5% a year. Check the performance warranty on your panel datasheet.</span>
+                        </div>
+</fieldset>
+
+                    <fieldset>
+                        <legend>Your electricity</legend>
                         <div class="form-group">
                             <label for="roi-inc">Tariff increase per year *</label>
                             <div class="unit-input"><input class="form-control" id="roi-inc" name="tariffIncrease" type="number" inputmode="decimal" step="any" value="0" required aria-describedby="roi-inc-hint"><span>%</span></div>
@@ -270,7 +276,8 @@
                         </div>
                     </fieldset>
 
-                    <button type="submit" class="btn btn-primary btn-lg btn-block">Calculate</button>
+                    </details>
+<button type="submit" class="btn btn-primary btn-lg btn-block">Calculate</button>
                     <p class="form-note mt-2" data-calc-status role="status"></p>
                 </form>
 

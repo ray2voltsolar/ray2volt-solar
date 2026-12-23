@@ -158,6 +158,9 @@
             plan.disabled = !isRayCare;
             if (note) note.hidden = !isRayCare;
             if (healthNote) healthNote.hidden = !isHealthCheck;
+            // The size and plan fold opens by itself when the enquiry needs it
+            const more = fields.closest && fields.closest('details');
+            if (more && (isRayCare || isHealthCheck)) more.open = true;
             if (subject) {
                 subject.value = isRayCare ? 'RayCare Maintenance Enquiry - Ray2Volt Solar'
                     : isHealthCheck ? 'Solar Health Check Request - Ray2Volt Solar' : defaultSubject;

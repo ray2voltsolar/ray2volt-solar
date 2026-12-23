@@ -173,7 +173,7 @@
     </header>
 
     <!-- Page Header -->
-    <section class="page-header is-short">
+    <section class="page-header is-short is-form">
         <div class="container has-art">
             <div class="breadcrumb">
                 <a href="/">Home</a>
@@ -181,7 +181,7 @@
                 <span>Contact us</span>
             </div>
             <h1>Get in touch</h1>
-            <p>Have questions about going solar? We're here to help. Reach out to us today.</p>
+            <p>Ask us anything about going solar.</p>
             <img class="page-art" src="images/r3d/branch.webp" srcset="images/r3d/branch-640.webp 640w, images/r3d/branch.webp 1200w" sizes="(max-width: 860px) 92vw, 560px" alt="A small company office with rooftop solar panels and a van" width="1200" height="900" fetchpriority="high">
         </div>
     </section>
@@ -226,20 +226,14 @@
                             <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
                             <div class="form-group">
                                 <label for="name">Your Name *</label>
-                                <input type="text" id="name" name="Name" class="form-control"
+                                <input type="text" id="name" name="Name" class="form-control" autocomplete="name"
                                     placeholder="Enter your full name" required>
                             </div>
 
                             <div class="form-group">
                                 <label for="phone">Phone Number *</label>
                                 <input type="tel" id="phone" name="Phone Number" class="form-control"
-                                    placeholder="+91 96660 68140" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="email">Email Address</label>
-                                <input type="email" id="email" name="Email" class="form-control"
-                                    placeholder="your.email@example.com">
+                                    placeholder="10-digit mobile number" autocomplete="tel" inputmode="tel" required>
                             </div>
 
                             <div class="form-group">
@@ -259,7 +253,17 @@
                                     placeholder="Tell us about your requirements..." required></textarea>
                             </div>
 
-                            <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <details class="form-more">
+<summary>Add your email (optional)</summary>
+<div class="form-more__body">
+<div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="Email" class="form-control" autocomplete="email"
+                                    placeholder="your.email@example.com">
+                            </div>
+</div>
+</details>
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
                                 Send message
                             </button>
 

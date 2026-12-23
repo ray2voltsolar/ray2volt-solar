@@ -197,7 +197,7 @@
 
     <main id="main">
     <!-- Page Header -->
-    <section class="page-header is-short">
+    <section class="page-header is-short is-form">
         <div class="container has-art">
             <div class="breadcrumb">
                 <a href="/">Home</a>
@@ -205,7 +205,7 @@
                 <span>Free quote check</span>
             </div>
             <h1>Send us any solar quote. We'll compare it line by line, free.</h1>
-            <p>A quote can look cheap because of what it leaves out. Share the quote you have, and we'll go through every line with you against the checklist below, so you compare apples to apples.</p>
+            <p>A quote can look cheap because of what it leaves out. We'll show you what is missing.</p>
             <img class="page-art" src="images/r3d/quote.webp" srcset="images/r3d/quote-640.webp 640w, images/r3d/quote.webp 1200w" sizes="(max-width: 860px) 92vw, 560px" alt="Two quotations on a clipboard, with solar panels behind" width="1200" height="900" fetchpriority="high">
         </div>
     </section>
@@ -226,7 +226,7 @@
                         <a class="btn btn-wa" data-wa-direct href="https://wa.me/919666068140?text=Hi%20Ray2Volt%20Solar%2C%20I%27d%20like%20a%20free%20line-by-line%20check%20of%20a%20solar%20quote.%20I%27m%20attaching%20the%20quote%20here." target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg> Send on WhatsApp</a>
                         <a class="btn btn-secondary" href="mailto:sales@ray2voltsolar.com?subject=Free%20solar%20quote%20check">Email the quote</a>
                     </div>
-                    <p class="form-hint">Then leave your details below, so we know who to call.</p>
+                    <p class="form-hint">Then tell us who to call.</p>
 
                     <form class="form-stack" data-r2v-form="quote-check" novalidate>
                         <input type="hidden" name="access_key" value="b3d2b2c1-4237-4de1-8879-9048dfa1beb8">
@@ -264,35 +264,38 @@
                                     <option value="Other">Other town in Andhra Pradesh</option>
                                 </select>
                             </div>
-                            <div class="form-group">
-                                <label for="qc-for">The quote is for *</label>
-                                <select id="qc-for" name="Quote For" class="form-control" required data-error="Please choose one.">
-                                    <option value="">Select one</option>
-                                    <option>A business, factory or institution</option>
-                                    <option>A home</option>
-                                    <option>An apartment or housing society</option>
-                                </select>
+                            <fieldset class="form-group pick">
+                            <legend>The quote is for *</legend>
+                            <div class="pick__row">
+                            <label><input type="radio" name="Quote For" value="A business, factory or institution" required data-error="Please choose one."><span>Business</span></label>
+                            <label><input type="radio" name="Quote For" value="A home" required data-error="Please choose one."><span>Home</span></label>
+                            <label><input type="radio" name="Quote For" value="An apartment or housing society" required data-error="Please choose one."><span>Apartment</span></label>
                             </div>
+                            </fieldset>
                         </div>
                         <div class="form-grid-2">
-                            <div class="form-group">
+                            <fieldset class="form-group pick">
+                            <legend>How will you send the quote? *</legend>
+                            <div class="pick__row">
+                            <label><input type="radio" name="Sending Quote By" value="WhatsApp" required data-error="Please choose one."><span>WhatsApp</span></label>
+                            <label><input type="radio" name="Sending Quote By" value="Email" required data-error="Please choose one."><span>Email</span></label>
+                            <label><input type="radio" name="Sending Quote By" value="I'll share it when you call" required data-error="Please choose one."><span>On the call</span></label>
+                            </div>
+                            </fieldset>
+                        </div>
+                        <details class="form-more">
+<summary>Add more details (optional)</summary>
+<div class="form-more__body">
+<div class="form-group">
                                 <label for="qc-size">System size quoted (if known)</label>
                                 <input type="text" id="qc-size" name="System Size Quoted" class="form-control" placeholder="For example, 50 kW">
                             </div>
-                            <div class="form-group">
-                                <label for="qc-send">How will you send the quote? *</label>
-                                <select id="qc-send" name="Sending Quote By" class="form-control" required data-error="Please choose one.">
-                                    <option value="">Select one</option>
-                                    <option>WhatsApp</option>
-                                    <option>Email</option>
-                                    <option>I'll share it when you call</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
+<div class="form-group">
                             <label for="qc-message">Anything you'd like us to look at?</label>
                             <textarea id="qc-message" name="Message" class="form-control" rows="3" placeholder="For example: the panel brand, the structure, or the warranty"></textarea>
                         </div>
+</div>
+</details>
                         <button type="submit" class="btn btn-primary btn-lg btn-block">Request my free quote check</button>
                         <p class="form-note">We use these details only to reply to this request. <a class="text-link" href="privacy-policy.html">Privacy policy</a></p>
                     </form>
