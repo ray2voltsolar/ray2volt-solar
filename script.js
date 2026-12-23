@@ -937,10 +937,20 @@ document.addEventListener('DOMContentLoaded', function () {
     const scrollToTopBtn = document.querySelector('.scroll-to-top');
 
     if (scrollToTopBtn) {
+        // On a phone it would sit on top of figures while someone reads down the
+        // page, so there it waits until they start back up
+        const phone = window.matchMedia('(max-width: 860px)');
         let isScrollBtnVisible = false;
+        let lastY = window.scrollY;
+        let goingUp = false;
 
         window.addEventListener('scroll', function () {
-            const shouldShow = window.scrollY > 400;
+            const y = window.scrollY;
+            if (Math.abs(y - lastY) > 12) {
+                goingUp = y < lastY;
+                lastY = y;
+            }
+            const shouldShow = y > 400 && (!phone.matches || goingUp);
             if (shouldShow !== isScrollBtnVisible) {
                 isScrollBtnVisible = shouldShow;
                 scrollToTopBtn.classList.toggle('visible', shouldShow);
