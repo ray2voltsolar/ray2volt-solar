@@ -64,7 +64,7 @@ Use only these figures. If you need a number that is not here, express it as a r
 
 **ALMM / DCR:** MNRE's ALMM List-I covers modules, List-II covers cells. From the June 2026 List-II compliance shift, Ray2Volt prepares all new commercial and industrial quotations on DCR panels unless a project has a verified exemption. Assume a DCR premium of roughly **₹9–12 per Wp** (about ₹9,000–12,000 per kWp) versus non-DCR, brand dependent. MNRE rooftop programme: https://mnre.gov.in/en/grid-connected-solar-rooftop-programme/
 
-**Warranties as quoted on this site (owner, December 2026; replaces the earlier 30-year and 8 to 10-year terms):** solar panels 25-year performance warranty and 12-year product warranty; inverter 5-year warranty; lithium-ion battery 10-year product warranty; Ray2Volt's own 5 years of free service on workmanship and balance of system (BOS); AMC available for up to 5 years. Do not write "depending on the model" next to the inverter term. Keep to these; do not inflate them. `tests/content.test.cjs` enforces them.
+**Warranties as quoted on this site (owner, December 2026; replaces the earlier 30-year, 12-year and 8 to 10-year terms):** solar panels 25-year performance warranty and 10-year product warranty; inverter 5-year warranty; lithium-ion battery 10-year product warranty; Ray2Volt's own 5 years of free service on workmanship and balance of system (BOS); AMC available for up to 5 years. Do not write "depending on the model" next to the inverter term. Keep to these; do not inflate them. `tests/content.test.cjs` enforces them.
 
 **Warranted output example:** year 1 loses 1% (TOPCon) or 2% (Mono PERC), then 0.4 or 0.55 percentage points a year. At the end of year 25 that is **89.4%** (TOPCon) and **84.8%** (Mono PERC). Do not quote year-30 warranted output.
 
@@ -72,7 +72,7 @@ Use only these figures. If you need a number that is not here, express it as a r
 
 **Payback:** homes "4 to 5 years after subsidy", businesses "3 to 5 years", both subject to a site audit. A worked example may show its own calculated figure, but its arithmetic must be right and it must sit beside the 3 to 5 year range.
 
-**Home installation time:** 2 to 3 days.
+**Home installation time:** 2 to 3 days. **Response time:** within 48 hours.
 
 **Plant life:** "25+ years". Keep a different modelling life only where a calculated figure depends on it, and label it as that example's assumption.
 

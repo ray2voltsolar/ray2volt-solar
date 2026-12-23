@@ -63,6 +63,15 @@ test('panel performance warranty is 25 years, never 30', () => {
     assert.deepEqual(phrases(/warrant[^.]{0,60}\byear[- ]30\b/gi), []);
 });
 
+test('panel product warranty is 10 years, never 12', () => {
+    assert.deepEqual(phrases(/\b12[- ]?(years?|yrs?)\b[- ](on (the )?)?(panel |module )?(product|for product)/gi), []);
+    assert.deepEqual(phrases(/product( warranty| cover| term)?,? (is |of |lasts |runs )?12[- ]?(years?|yrs?)/gi), []);
+});
+
+test('we promise a response within 48 hours, nothing faster', () => {
+    assert.deepEqual(phrases(/within (24 hours|hours, not days)/gi), []);
+});
+
 test('inverter warranty is 5 years, never 8 to 10', () => {
     assert.deepEqual(phrases(/\b8\s?(to|-|–)\s?10[- ]?(years?|yrs?)/gi), []);
 });

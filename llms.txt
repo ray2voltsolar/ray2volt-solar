@@ -71,7 +71,7 @@ Business hours: Monday to Saturday, 9:00 AM to 6:00 PM IST
 ## Existing customers
 
 - [Request a Solar Service Visit](https://ray2voltsolar.com/service-request.html): Already have a solar system from Ray2Volt Solar? Tell us what's wrong, from low generation to an inverter alarm, and we'll call you about a service visit.
-- [Solar Warranty Guide](https://ray2voltsolar.com/warranty.html): How the warranties on a Ray2Volt Solar system work: 25-year panel performance, 12-year panel product, 5-year inverter, 10-year lithium battery and 5 years of free service, who answers for each part, and how to claim.
+- [Solar Warranty Guide](https://ray2voltsolar.com/warranty.html): How the warranties on a Ray2Volt Solar system work: 25-year panel performance, 10-year panel product, 5-year inverter, 10-year lithium battery and 5 years of free service, who answers for each part, and how to claim.
 
 ## Subsidy and policy guides
 
