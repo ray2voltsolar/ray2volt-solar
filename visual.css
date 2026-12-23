@@ -1484,6 +1484,8 @@ body:has(.floating-whatsapp) .scroll-to-top { bottom: 6.25rem; }
     .ef-switch button, .ef-chip { min-height: 44px; font-size: 0.8125rem; }
     .ef-tag__name { font-size: 0.6875rem; letter-spacing: 0.02em; }
     .ef-tag__value { font-size: 0.75rem; }
+    .ef-tag { padding: 0.25rem 0.4375rem; }
+    .ef-tag:is(.ef-tag--inverter, .ef-tag--board) { padding: 0.1875rem 0.4375rem; }
 }
 
 @media (max-width: 640px) {
@@ -2207,4 +2209,12 @@ body.blog .callout[class] { border: 1px solid var(--ig-line); border-radius: 14p
     .home-hero__visual .turn__tabs { top: 0.375rem; left: 0.375rem; background: rgba(255, 255, 255, 0.92); transform: none; }
     .home-hero__visual .turn__tab { padding: 0 1rem; font-size: 0.9375rem; }
     .home-hero__visual .turn__view, .home-hero__visual .turn img { aspect-ratio: 16 / 11; border-radius: 18px; }
+}
+
+/* The narrowest phones: smaller name plates, so the parts stay in view */
+@media (max-width: 374px) {
+    .ef-tag, .ef-tag:is(.ef-tag--inverter, .ef-tag--board) { padding: 0.125rem 0.3125rem; border-radius: 6px; }
+    .ef-tag__name { gap: 0.1875rem; font-size: 0.625rem; letter-spacing: 0; }
+    .ef-tag__name::before { width: 5px; height: 5px; }
+    .ef-tag__value { font-size: 0.6875rem; }
 }

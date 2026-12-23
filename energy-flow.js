@@ -1,8 +1,8 @@
 /* ==========================================================================
    Ray2Volt Solar - Energy flow scenes
-   A home or a business, rendered in 3D with its panels in front, that shows
-   where solar power goes in sun, cloud, evening, night and a power cut. The
-   lines over the picture are SVG.
+   A home or a business in cutaway that shows where solar power goes in sun,
+   cloud, evening, night and a power cut, through the inverter, the net meter,
+   the grid and the battery. The whole drawing is SVG made here.
 
    <div class="energy-flow" data-energy-flow data-segment="home"
         data-system="ongrid" data-choices="segment system"></div>
@@ -12,8 +12,7 @@
    data-choices  the switches to show: "segment", "system", both or neither
    data-scenario noon | cloudy | evening | night | holiday | outage
                  the condition shown first (optional)
-   Styles are in solar-visuals.css, the pictures in images/r3d/flow/ (made by
-   _infographics/render/flow.py). Every figure is illustrative.
+   Styles are in solar-visuals.css. Every figure is illustrative.
    ========================================================================== */
 (function () {
     'use strict';
@@ -22,7 +21,6 @@
     if (!roots.length || !document.createElementNS) return;
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
-    const PICTURE_DIR = 'images/r3d/flow/';
     const AUTOPLAY_MS = 7000;
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let uid = 0;
@@ -174,56 +172,39 @@
     };
 
     // ──────────────────────────────────────────────────────────
-    // 2. The pictures. One fixed camera for each building, so every state
-    //    lines up. Positions are percentages of the picture, across then down,
-    //    printed by `flow.py assets` from the 3D model.
-    //    states   the light a scenario is shown in, by its sky
-    //    battery  where the battery cabinet goes: it is a strip of small
-    //             cut-outs, one for each state, laid over the picture
-    //    flows    drawn from the inverter outwards, except solar and diesel
-    //    tags     [the middle of the tag], [the thing it names]
+    // 2. The drawing: a cutaway seen from the front, 400 x 340, with every
+    //    part that power passes through drawn large. The lines run between the
+    //    building and the equipment, so nothing hides them.
+    //    flows  drawn from the hub outwards, except pv, inv and dg
+    //    tags   the middle of each name plate; one starts with the part it names
+    //    On-grid, the inverter feeds a main board; hybrid, the inverter is the hub.
     // ──────────────────────────────────────────────────────────
-    const PICTURES = {
-        home: {
-            states: ['noon', 'cloudy', 'evening', 'night'],
-            battery: [64, 30, 18, 24],
-            inverter: [73.5, 27.3],
-            cut: [95.5, 9.3],
-            flows: {
-                pv: [[21.3, 29.3], [49.1, 38.4], [59.8, 19.5], [60.7, 17.0], [72.4, 23.1], [73.5, 26.5]],
-                load: [[75.0, 32.7], [77.9, 35.8], [85.0, 37.9], [85.2, 41.5], [82.2, 47.5], [84.9, 60.6], [85.7, 68.0], [79.8, 79.2]],
-                grid: [[76.1, 30.5], [82.2, 31.9], [83.2, 24.6], [88.0, 21.9], [89.1, 10.4], [111.0, 5.6], [128.6, 1.3]],
-                batt: [[73.2, 31.6], [72.0, 42.7]]
-            },
-            tags: {
-                solar: [[13, 10], [27, 17]],
-                load: [[57, 84], [78.5, 81]],
-                grid: [[71, 8.5], [89.2, 10.4]],
-                battery: [[57, 53], [71, 46]]
-            }
-        },
-        business: {
-            states: ['noon', 'cloudy', 'evening'],
-            battery: [55, 70, 45, 30],
-            inverter: [69.6, 62.9],
-            cut: [95, 23.5],
-            flows: {
-                pv: [[25.1, 19.7], [63.2, 29.2], [56.7, 40.6], [56.4, 42.6], [56.1, 58.9], [62.7, 61.3]],
-                load: [[64.0, 62.8], [61.7, 72.2], [53.8, 69.1], [53.9, 58.7], [50.9, 62.8], [27.1, 54.0]],
-                grid: [[76.9, 66.9], [80.9, 74.0], [82.2, 55.2], [83.4, 43.3], [87.9, 39.1], [89.9, 22.2], [94.3, 22.9], [101.2, 22.3], [107.9, 21.3]],
-                batt: [[74.8, 66.6], [72.8, 75.8], [70.2, 81.2]],
-                dg: [[56.7, 86.5], [59.1, 90.4], [67.8, 73.2], [69.5, 64.7]]
-            },
-            tags: {
-                solar: [[56, 10], [50, 18.5]],
-                load: [[13, 68], [28, 57]],
-                grid: [[82, 10], [92, 23]],
-                battery: [[87.5, 84], [74, 86]],
-                diesel: [[27, 87], [42, 84]]
-            }
+    const VIEW = [400, 340];
+    const GROUND = 290;
+
+    function layout(segment, hybrid) {
+        const home = segment === 'home';
+        const load = home
+            ? [[230, 190], [215, 190], [215, 203], [42, 203]]
+            : [[230, 190], [215, 190], [215, 160], [36, 160]];
+        const flows = { load: load, grid: [[274, 190], [386, 190], [386, 80]] };
+        const tags = { solar: [120, 24], load: [home ? 114 : 100, 315], grid: [328, 24], meter: [334, 132] };
+        if (hybrid) {
+            flows.pv = [[196, 78], [252, 78], [252, 162]];
+            flows.batt = home ? [[252, 214], [252, 254]] : [[242, 214], [242, 254]];
+            if (!home) flows.dg = [[300, 266], [286, 266], [286, 232], [267, 232], [267, 214]];
+            tags.inverter = [238, 140];
+            tags.battery = [home ? 252 : 236, 315];
+        } else {
+            flows.pv = [[196, 78], [216, 78], [216, 106], [232, 106]];
+            flows.inv = [[252, 128], [252, 176]];
+            if (!home) flows.dg = [[300, 266], [252, 266], [252, 206]];
+            tags.inverter = [254, 68];
+            tags.board = [252, 222];
         }
-    };
-    const RATIO = 3 / 4;
+        if (!home) tags.diesel = [338, 315];
+        return { flows: flows, tags: tags, cut: [386, 112] };
+    }
 
     const round = n => Math.round(n * 100) / 100;
 
@@ -234,6 +215,121 @@
         return node;
     }
 
+    const box = (x, y, w, h, r, cls) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${cls}"/>`;
+    const line = (d, cls) => `<path d="${d}" class="${cls}"/>`;
+
+    // Solar panels on a slope facing the viewer: c = top left, top right, bottom right, bottom left
+    function panels(c, cols, rows, id) {
+        const at = (u, v) => {
+            const l = [c[0][0] + (c[3][0] - c[0][0]) * v, c[0][1] + (c[3][1] - c[0][1]) * v];
+            const r = [c[1][0] + (c[2][0] - c[1][0]) * v, c[1][1] + (c[2][1] - c[1][1]) * v];
+            return [l[0] + (r[0] - l[0]) * u, l[1] + (r[1] - l[1]) * u].map(round);
+        };
+        const quad = (u0, u1, v0, v1) => 'M' + [at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)].join(' L') + ' Z';
+        let out = line(quad(0, 1, 0, 1), 'efa-frame');
+        const gu = 0.05 / cols, gv = 0.07 / rows;
+        for (let i = 0; i < cols; i++) {
+            for (let j = 0; j < rows; j++) {
+                const u = i / cols, v = j / rows, du = 1 / cols, dv = 1 / rows;
+                out += line(quad(u + gu, u + du - gu, v + gv, v + dv - gv), 'efa-module');
+                if (cols > 4) continue;
+                let cells = '';
+                for (let k = 1; k < 5; k++) cells += `M${at(u + du * k / 5, v + gv)} L${at(u + du * k / 5, v + dv - gv)}`;
+                for (let k = 1; k < 4; k++) cells += `M${at(u + gu, v + dv * k / 4)} L${at(u + du - gu, v + dv * k / 4)}`;
+                out += line(cells, 'efa-cells');
+            }
+        }
+        return `<g class="efa-array">${out}<clipPath id="${id}"><path d="${quad(0, 1, 0, 1)}"/></clipPath>` +
+            `<g clip-path="url(#${id})"><path class="efa-sheen" d="M-60,40 h26 l-30,100 h-26 Z"/></g></g>`;
+    }
+
+    const skyArt = (home) => `
+        <rect width="400" height="340" class="efa-sky"/>
+        <g class="efa-stars"><circle cx="70" cy="22" r="1"/><circle cx="196" cy="40" r="1.2"/><circle cx="232" cy="18" r="1"/><circle cx="262" cy="56" r="1"/><circle cx="14" cy="70" r="1"/><circle cx="346" cy="62" r="1.1"/></g>
+        ${home ? `<g class="efa-rays">${line('M44,40 L70,58 M40,48 L58,70 M34,53 L46,80', 'efa-ray')}</g>` : ''}
+        <g class="efa-sun"><circle r="17" class="efa-sun__halo"/><circle r="10.5" class="efa-sun__disc"/></g>
+        <path class="efa-moon" d="M32,17 a12,12 0 1 0 9,19 a10,10 0 0 1 -9,-19 Z"/>
+        <g class="efa-clouds"><path d="M14,50 a9,9 0 0 1 3,-17 a13,13 0 0 1 25,-2 a10,10 0 0 1 6,19 Z"/><path class="efa-cloud2" d="M212,58 a7,7 0 0 1 2,-13 a10,10 0 0 1 19,-2 a8,8 0 0 1 5,15 Z"/></g>
+        ${box(0, GROUND, 400, 50, 0, 'efa-ground')}`;
+
+    const lamp = (x, y, drop, w, cls) => `<g class="efa-lamp ${cls || ''}">` +
+        `<path class="efa-glow" d="M${x - w},${y + drop} L${x + w},${y + drop} L${x + w * 3},${y + drop + 44} L${x - w * 3},${y + drop + 44} Z"/>` +
+        line(`M${x},${y} V${y + drop - 6}`, 'efa-wire') +
+        `<path class="efa-shade" d="M${x - w},${y + drop} L${x - w * 0.45},${y + drop - 7} H${round(x + w * 0.45)} L${x + w},${y + drop} Z"/></g>`;
+
+    function homeArt(id) {
+        return `
+        ${line('M52,100 V120 M118,100 V120 M184,100 V120', 'efa-leg')}
+        ${panels([[62, 50], [176, 50], [202, 106], [36, 106]], 3, 2, id)}
+        ${box(22, 124, 186, 166, 2, 'efa-wall')}
+        ${box(15, 117, 200, 10, 2, 'efa-slab')}
+        ${box(29, 131, 172, 65, 1, 'efa-room')}
+        ${box(29, 210, 172, 76, 1, 'efa-room')}
+        <g class="efa-window">${box(38, 143, 30, 28, 1.5, 'efa-glass')}${line('M53,143 V171 M38,157 H68', 'efa-bar')}</g>
+        ${lamp(178, 131, 14, 8, 'is-extra')}
+        <g class="efa-fan">${line('M100,131 V141', 'efa-wire')}<ellipse cx="100" cy="143" rx="20" ry="2.6" class="efa-blades"/><circle cx="100" cy="142.5" r="3" class="efa-metal"/></g>
+        <g class="efa-ac">${box(128, 138, 34, 12, 2.5, 'efa-white')}${line('M132,146 H158', 'efa-thin')}<g class="efa-air">${line('M134,154 q-3,4 0,8 M145,154 q-3,4 0,8 M156,154 q-3,4 0,8', 'efa-breeze')}</g></g>
+        ${line('M80,196 V176 M80,186 H142 M142,196 V181', 'efa-furn')}${box(82, 180, 58, 8, 3, 'efa-soft')}${box(84, 175, 15, 6, 2.5, 'efa-white')}
+        <g class="efa-fridge">${box(36, 234, 25, 52, 2.5, 'efa-white')}${line('M36,252 H61 M40,240 V247 M40,257 V268', 'efa-thin')}<circle cx="56" cy="240" r="1.5" class="efa-led"/></g>
+        <g class="efa-tv">${box(78, 238, 46, 27, 2, 'efa-screen')}${box(80.5, 240.5, 41, 22, 1, 'efa-picture')}${line('M101,265 V270', 'efa-furn')}${box(74, 270, 54, 6, 1.5, 'efa-furnbox')}${line('M78,276 V286 M124,276 V286', 'efa-furn')}</g>
+        ${lamp(156, 210, 18, 9, 'is-main')}
+        ${box(146, 262, 48, 16, 4, 'efa-soft')}${box(141, 258, 9, 24, 4, 'efa-soft2')}${box(190, 258, 9, 24, 4, 'efa-soft2')}${line('M146,282 V286 M194,282 V286', 'efa-furn')}`;
+    }
+
+    // A toothed wheel
+    function gear(x, y, r, teeth, cls) {
+        let d = '';
+        for (let i = 0; i < teeth * 4; i++) {
+            const a = Math.PI * 2 * i / (teeth * 4), q = i % 4 < 2 ? r : r * 0.8;
+            d += (i ? ' L' : 'M') + round(x + q * Math.cos(a)) + ',' + round(y + q * Math.sin(a));
+        }
+        return `<g class="efa-gear ${cls}"><path d="${d} Z" class="efa-steel"/><circle cx="${x}" cy="${y}" r="${round(r * 0.3)}" class="efa-hole"/></g>`;
+    }
+
+    function businessArt(id) {
+        return `
+        <path d="M34,48 H186 L213,134 H7 Z" class="efa-slab"/>
+        ${panels([[43, 53], [177, 53], [199, 125], [21, 125]], 8, 4, id)}
+        ${box(13, 134, 194, 156, 2, 'efa-wall')}
+        ${box(20, 141, 180, 145, 1, 'efa-room')}
+        ${lamp(56, 141, 32, 11, 'is-main')}${lamp(110, 141, 32, 11, 'is-extra')}${lamp(164, 141, 32, 11, 'is-extra')}
+        <g class="efa-machine">
+            ${box(34, 196, 40, 8, 2, 'efa-dark')}${box(36, 204, 6, 48, 0, 'efa-steel')}${box(66, 204, 6, 48, 0, 'efa-steel')}
+            <g class="efa-press">${box(48, 200, 12, 22, 1, 'efa-steel')}${box(43, 220, 22, 7, 1.5, 'efa-dark')}</g>
+            <g class="efa-boxes">${box(18, 239, 13, 11, 1.5, 'efa-carton')}${box(48, 239, 13, 11, 1.5, 'efa-carton')}${box(78, 239, 13, 11, 1.5, 'efa-carton')}${box(108, 239, 13, 11, 1.5, 'efa-carton')}</g>
+            ${box(26, 250, 100, 8, 4, 'efa-dark')}${line('M36,258 V286 M76,258 V286 M116,258 V286', 'efa-leg')}
+            ${box(136, 254, 58, 32, 2, 'efa-soft2')}${gear(156, 232, 16, 10, '')}${gear(181, 240, 10.5, 7, 'is-back')}${line('M142,264 H160 M142,270 H160', 'efa-thin')}<circle cx="184" cy="270" r="3" class="efa-led"/>
+        </g>`;
+    }
+
+    // Everything that stands to the right of the building
+    function equipmentArt(segment, hybrid) {
+        const home = segment === 'home';
+        const inverter = (x, y, w, h) => `<g class="efa-inverter">${box(x, y, w, h, 5, 'efa-white')}${box(x + 5, y + 6, w - 10, h * 0.48, 2.5, 'efa-screen')}` +
+            `<path class="efa-wave" d="M${x + 10},${round(y + 6 + h * 0.24)} q${(w - 20) / 4},-${round(h * 0.3)} ${(w - 20) / 2},0 t${(w - 20) / 2},0"/>` +
+            `<circle cx="${x + 9}" cy="${round(y + h * 0.75)}" r="3.2" class="efa-status"/>${line(`M${x + 18},${round(y + h * 0.71)} H${x + w - 7} M${x + 18},${round(y + h * 0.82)} H${x + w - 7}`, 'efa-thin')}</g>`;
+        const board = `<g>${box(230, 175, 44, 31, 3.5, 'efa-white')}${box(235, 181, 34, 13, 1.5, 'efa-screen')}${line('M241,184 V191 M247,184 V191 M253,184 V191 M259,184 V191 M264,184 V191', 'efa-breaker')}</g>`;
+        const meter = `<g class="efa-meter">${box(307, 162, 48, 56, 6, 'efa-white')}${box(312, 168, 38, 21, 2.5, 'efa-lcd')}
+            <g class="efa-export">${line('M320,173 l6,5.5 l-6,5.5', 'efa-chev')}${line('M328,173 l6,5.5 l-6,5.5', 'efa-chev is-2')}${line('M336,173 l6,5.5 l-6,5.5', 'efa-chev is-3')}</g>
+            <g class="efa-import">${line('M342,173 l-6,5.5 l6,5.5', 'efa-chev')}${line('M334,173 l-6,5.5 l6,5.5', 'efa-chev is-2')}${line('M326,173 l-6,5.5 l6,5.5', 'efa-chev is-3')}</g>
+            ${line('M325,178.5 H337', 'efa-dash')}<circle cx="318" cy="198" r="2.6" class="efa-led"/>${line('M326,198 H344', 'efa-thin')}${box(312, 206, 38, 8, 1.5, 'efa-dark')}</g>`;
+        const battery = x => `<g class="efa-battery">${box(x, 246, 48, 42, 4, 'efa-white')}${box(x + 17, 242, 14, 5, 1.5, 'efa-dark')}${box(x + 5, 251, 38, 32, 2, 'efa-screen')}` +
+            `<rect x="${x + 7}" y="253" width="34" height="28" rx="1" class="efa-charge"/>${line(`M${x + 7},262.3 H${x + 41} M${x + 7},271.6 H${x + 41}`, 'efa-split')}` +
+            `<path class="efa-bolt" d="M${x + 26},255 l-8,13 h6 l-2,11 l8,-14 h-6 Z"/></g>`;
+        const generator = `<g class="efa-gen"><g class="efa-smoke"><circle cx="347" cy="236" r="3"/><circle cx="347" cy="236" r="3"/><circle cx="347" cy="236" r="3"/></g>
+            ${line('M347,248 V239', 'efa-pipe')}<g class="efa-genbody">${box(300, 247, 60, 37, 3, 'efa-genbox')}${line('M307,255 V276 M312,255 V276 M317,255 V276 M322,255 V276 M327,255 V276', 'efa-louvre')}${box(335, 254, 19, 12, 1.5, 'efa-screen')}<circle cx="339" cy="272" r="2.4" class="efa-genled"/></g>${box(297, 284, 66, 5, 1, 'efa-dark')}</g>`;
+        return {
+            back: `
+                ${line('M386,290 V60', 'efa-pole')}
+                ${line('M368,74 H400 M374,88 H398', 'efa-arm')}
+                ${line('M372,74 V67 M386,60 V55 M397,74 V67', 'efa-insul')}
+                ${line('M372,67 Q392,72 412,62 M397,67 Q404,68 412,64 M386,55 Q400,60 412,50', 'efa-cable')}
+`,
+            front: (hybrid ? inverter(226, 160, 52, 56) : inverter(230, 84, 46, 46) + board) + meter +
+                (hybrid ? battery(home ? 228 : 220) : '') + (home ? '' : generator)
+        };
+    }
+
     // A path through points, with its corners rounded off
     function route(p) {
         const xy = q => round(q[0]) + ',' + round(q[1]);
@@ -242,7 +338,7 @@
             const a = p[i - 1], b = p[i], c = p[i + 1];
             const ab = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
             const bc = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1;
-            const r1 = Math.min(1, ab / 2) / ab, r2 = Math.min(1, bc / 2) / bc;
+            const r1 = Math.min(6, ab / 2) / ab, r2 = Math.min(6, bc / 2) / bc;
             d += ' L' + xy([b[0] + (a[0] - b[0]) * r1, b[1] + (a[1] - b[1]) * r1]) +
                 ' Q' + xy(b) + ' ' + xy([b[0] + (c[0] - b[0]) * r2, b[1] + (c[1] - b[1]) * r2]);
         }
@@ -262,47 +358,33 @@
         return best;
     }
 
-    // The overlay for one building: the lines, their arrows and the tag leaders
-    function buildOverlay(picture, hybrid) {
-        const at = q => [q[0], q[1] * RATIO];
-        const svg = svgEl('svg', { class: 'ef-svg', viewBox: `0 0 100 ${100 * RATIO}`, 'aria-hidden': 'true', focusable: 'false' });
-        const scene = { svg: svg, flows: {}, tags: {} };
-        const leaders = svgEl('g', { class: 'ef-leaders' }, svg);
+    // The whole scene for one building and system
+    function buildScene(segment, hybrid, id) {
+        const plan = layout(segment, hybrid);
+        const art = equipmentArt(segment, hybrid);
+        const svg = svgEl('svg', { class: 'ef-svg', viewBox: `0 0 ${VIEW.join(' ')}`, 'aria-hidden': 'true', focusable: 'false' });
+        const scene = { svg: svg, flows: {}, tags: plan.tags };
+        const back = svgEl('g', { class: 'ef-art' }, svg);
+        back.innerHTML = skyArt(segment === 'home') + (segment === 'home' ? homeArt(id) : businessArt(id)) + art.back;
         const lines = svgEl('g', { class: 'ef-flows' }, svg);
-        Object.keys(picture.tags).forEach(name => {
-            if (name === 'battery' && !hybrid) return;
-            const from = at(picture.tags[name][0]), to = at(picture.tags[name][1]);
-            svgEl('path', { class: 'ef-leader', d: `M${from.map(round)} L${to.map(round)}` }, leaders);
-            svgEl('circle', { class: 'ef-leader__end', cx: round(to[0]), cy: round(to[1]), r: 0.6 }, leaders);
-            scene.tags[name] = picture.tags[name][0];
-        });
-        const kinds = { pv: 'solar', load: 'mixed', grid: 'grid', batt: 'battery', dg: 'diesel' };
-        Object.keys(picture.flows).forEach(name => {
-            if (name === 'batt' && !hybrid) return;
-            const points = picture.flows[name].map(at);
+        svgEl('g', { class: 'ef-art' }, svg).innerHTML = art.front;
+        const kinds = { pv: 'solar', inv: 'solar', load: 'solar', grid: 'grid', batt: 'battery', dg: 'diesel' };
+        // The cables themselves, always there; the coloured flows run on top
+        Object.keys(plan.flows).forEach(name => svgEl('path', { class: 'ef-cable', d: route(plan.flows[name]) }, lines));
+        Object.keys(plan.flows).forEach(name => {
+            const points = plan.flows[name];
             const d = route(points);
             const g = svgEl('g', { class: 'ef-flow', 'data-flow': name, 'data-kind': kinds[name], 'data-state': 'off' }, lines);
-            ['edge', 'line', 'dots'].forEach(part => svgEl('path', { class: 'ef-flow__' + part, d: d }, g));
+            ['line', 'dots'].forEach(part => svgEl('path', { class: 'ef-flow__' + part, d: d }, g));
             const m = middle(points);
-            const arrow = svgEl('g', { transform: `translate(${round(m.x)} ${round(m.y)}) rotate(${round(m.turn)}) scale(${round(Math.min(1, m.len / 14 + 0.25))})` }, g);
-            svgEl('path', { class: 'ef-flow__arrow', d: 'M-1.1,-1.5 L1.7,0 L-1.1,1.5 Z' }, arrow);
+            const arrow = svgEl('g', { transform: `translate(${round(m.x)} ${round(m.y)}) rotate(${round(m.turn)})` }, g);
+            svgEl('path', { class: 'ef-flow__arrow', d: 'M-5,-7 L7.5,0 L-5,7 Z' }, arrow);
             scene.flows[name] = g;
         });
-        const hub = at(picture.inverter);
-        svgEl('circle', { class: 'ef-hub', cx: round(hub[0]), cy: round(hub[1]), r: 1.05 }, svg);
-        const cut = at(picture.cut);
-        const down = svgEl('g', { class: 'ef-griddown', transform: `translate(${cut.map(round)})` }, svg);
-        svgEl('circle', { class: 'ef-griddown__badge', r: 2.1 }, down);
-        svgEl('path', { class: 'ef-griddown__cross', d: 'M-0.8,-0.8 L0.8,0.8 M0.8,-0.8 L-0.8,0.8' }, down);
+        const down = svgEl('g', { class: 'ef-griddown', transform: `translate(${plan.cut})` }, svg);
+        svgEl('circle', { class: 'ef-griddown__badge', r: 10 }, down);
+        svgEl('path', { class: 'ef-griddown__cross', d: 'M-4,-4 L4,4 M4,-4 L-4,4' }, down);
         return scene;
-    }
-
-    // Fetch a picture and wait until it can be painted without a flash
-    function loadImage(img) {
-        return img.decode ? img.decode() : new Promise((done, fail) => {
-            img.onload = done;
-            img.onerror = fail;
-        });
     }
 
     // ──────────────────────────────────────────────────────────
@@ -342,7 +424,6 @@
         this.playing = !reduceMotion;
         this.paused = false;
         this.visible = false;
-        this.near = false;
         this.timer = null;
         this.build();
         this.render();
@@ -372,11 +453,9 @@
             <div class="ef-body">
                 <div class="ef-stage">
                     <div class="ef-view" aria-hidden="true">
-                        <div class="ef-shots"></div>
                         <div class="ef-canvas"></div>
                         <div class="ef-tags"></div>
                     </div>
-                    <p class="ef-clock" aria-hidden="true"><span class="ef-clock__time"></span><span class="ef-clock__sep"></span><span class="ef-clock__system"></span></p>
                     <div class="ef-scenes" role="group" aria-label="Conditions">
                         <div class="ef-chips"></div>
                         <button type="button" class="ef-play" aria-label="Pause animation">${icon('pause')}</button>
@@ -391,7 +470,6 @@
                 </div>
             </div>`;
         this.stage = root.querySelector('.ef-stage');
-        this.shots = root.querySelector('.ef-shots');
         this.canvas = root.querySelector('.ef-canvas');
         this.tags = root.querySelector('.ef-tags');
         this.chips = root.querySelector('.ef-chips');
@@ -455,65 +533,10 @@
         return SCENARIOS[this.segment][this.system];
     };
 
-    // The picture of one state of the current building, made the first time it is asked for
-    EnergyFlow.prototype.shot = function (sky) {
-        const seg = this.segment, hybrid = this.system === 'hybrid';
-        const picture = PICTURES[seg];
-        const state = picture.states.indexOf(sky);
-        const key = [seg, sky, this.system].join('-');
-        this.made = this.made || {};
-        if (this.made[key]) return this.made[key];
-        const src = PICTURE_DIR + seg + '-' + sky;
-        const node = document.createElement('div');
-        node.className = 'ef-shot';
-        const img = new Image(1200, 900);
-        img.alt = '';
-        img.sizes = '(max-width: 960px) 90vw, 740px';
-        img.srcset = `${src}-720.webp 720w, ${src}.webp 1200w`;
-        img.src = src + '.webp';
-        node.appendChild(img);
-        const waits = [loadImage(img)];
-        if (hybrid) {
-            const box = picture.battery;
-            const strip = PICTURE_DIR + seg + '-battery.webp';
-            const patch = document.createElement('div');
-            patch.className = 'ef-patch';
-            patch.style.cssText = `left:${box[0]}%;top:${box[1]}%;width:${box[2]}%;height:${box[3]}%;` +
-                `background-image:url(${strip});background-size:100% ${picture.states.length * 100}%;` +
-                `background-position:0 ${round(state / (picture.states.length - 1) * 100)}%`;
-            node.appendChild(patch);
-            const probe = new Image();
-            probe.src = strip;
-            waits.push(loadImage(probe));
-        }
-        const made = this.made[key] = { node: node, ready: Promise.all(waits).catch(() => {}) };
-        this.shots.appendChild(node);
-        return made;
-    };
-
-    // Fade to the picture for this scenario, then fetch the one after it.
-    // Nothing is fetched until the widget is close to the screen.
-    EnergyFlow.prototype.paint = function () {
-        if (!this.near) return;
-        const list = this.list();
-        const shot = this.shot(list[this.index].sky);
-        const next = list[(this.index + 1) % list.length].sky;
-        this.wanted = shot;
-        shot.ready.then(() => {
-            if (this.wanted !== shot) return;
-            Array.from(this.shots.children).forEach(node => {
-                node.classList.toggle('was-on', node !== shot.node && node.classList.contains('is-on'));
-                node.classList.toggle('is-on', node === shot.node);
-            });
-            this.root.classList.add('has-picture');
-            this.shot(next);
-        });
-    };
-
     // Lay out the current building and system, then show a scenario
     EnergyFlow.prototype.render = function () {
         const keep = this.current ? this.current.id : this.root.getAttribute('data-scenario');
-        const scene = buildOverlay(PICTURES[this.segment], this.system === 'hybrid');
+        const scene = buildScene(this.segment, this.system === 'hybrid', 'ef-clip-' + (++uid));
         this.scene = scene;
         this.canvas.textContent = '';
         this.canvas.appendChild(scene.svg);
@@ -523,7 +546,6 @@
         this.root.querySelectorAll('[data-segment-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-segment-choice') === this.segment)));
         this.root.querySelectorAll('[data-system-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-system-choice') === this.system)));
         this.root.querySelector('.ef-size').textContent = LABELS[this.segment].size + (this.system === 'hybrid' ? ' solar and battery' : ' on-grid');
-        this.root.querySelector('.ef-clock__system').textContent = (this.segment === 'home' ? 'Home' : 'Business') + ', ' + (this.system === 'hybrid' ? 'hybrid' : 'on-grid');
 
         const list = this.list();
         this.chips.innerHTML = list.map((sc, i) =>
@@ -532,14 +554,13 @@
 
         this.tags.innerHTML = '';
         this.tagEls = {};
-        const names = ['solar', 'load', 'battery', 'grid', 'diesel'].filter(n => scene.tags[n]);
+        const names = ['solar', 'inverter', 'board', 'meter', 'load', 'battery', 'grid', 'diesel'].filter(n => scene.tags[n]);
         names.forEach(name => {
             const tag = document.createElement('div');
             tag.className = 'ef-tag ef-tag--' + name;
-            tag.style.setProperty('--x', scene.tags[name][0] + '%');
-            tag.style.setProperty('--y', scene.tags[name][1] + '%');
-            tag.innerHTML = '<span class="ef-tag__name"></span><strong class="ef-tag__value"></strong>' +
-                (name === 'battery' ? '<span class="ef-tag__charge"><span></span></span>' : '');
+            tag.style.setProperty('--x', round(scene.tags[name][0] / VIEW[0] * 100) + '%');
+            tag.style.setProperty('--y', round(scene.tags[name][1] / VIEW[1] * 100) + '%');
+            tag.innerHTML = '<span class="ef-tag__name"></span><strong class="ef-tag__value"></strong>';
             this.tags.appendChild(tag);
             this.tagEls[name] = tag;
         });
@@ -574,14 +595,16 @@
         root.setAttribute('data-lights', sc.lights);
         root.setAttribute('data-inverter', sc.inverterOff ? 'off' : (sc.solar > 0 || (sc.battery || 0) !== 0 ? 'on' : 'idle'));
         root.setAttribute('data-diesel', sc.diesel ? 'on' : 'off');
+        root.setAttribute('data-meter', sc.grid > 0 ? 'export' : sc.grid < 0 ? 'import' : 'idle');
+        root.style.setProperty('--ef-soc', round((sc.soc || 0) / 100));
         root.classList.toggle('is-instant', !!instant);
-        this.paint();
 
         // Flow directions, widths and speeds
         // Grid and battery routes are drawn from the hub outwards, so export
         // and charging run forwards along them
         const states = {
             pv: sc.solar,
+            inv: sc.solar - (sc.battery || 0),
             load: sc.load,
             grid: sc.grid,
             batt: sc.battery || 0,
@@ -596,13 +619,11 @@
             const share = Math.min(1, Math.abs(value) / peak);
             line.setAttribute('data-state', value > 0.001 ? 'fwd' : value < -0.001 ? 'rev' : 'off');
             if (name === 'load') line.setAttribute('data-kind', source);
-            line.style.setProperty('--ef-w', round(3 + share * 1.5) + 'px');
+            line.style.setProperty('--ef-w', round(3.5 + share * 2) + 'px');
             line.style.setProperty('--ef-dur', round(1.7 - share * 0.8) + 's');
         });
 
-        // The battery's charge, on its tag
         if (this.tagEls.battery) {
-            this.tagEls.battery.style.setProperty('--charge', round((sc.soc || 0) / 100));
             root.setAttribute('data-battery', (sc.battery || 0) > 0 ? 'charging' : (sc.battery || 0) < 0 ? 'discharging' : 'idle');
         }
 
@@ -617,13 +638,15 @@
         };
         setTag('solar', 'Solar', sc.inverterOff ? 'Off' : fmtPower(sc.solar, seg), sc.solar > 0 ? 'on' : 'off');
         setTag('load', L.load, sc.load > 0 ? fmtPower(sc.load, seg) : 'Off', sc.load > 0 ? 'on' : 'off');
+        setTag('inverter', 'Inverter', '', 'on');
+        setTag('board', 'Main board', '', 'on');
+        setTag('meter', 'Net meter', sc.gridDown ? 'No supply' : sc.grid > 0 ? 'Exporting' : sc.grid < 0 ? 'Importing' : 'Idle', sc.gridDown || !sc.grid ? 'off' : 'on');
         setTag('grid', 'Grid', sc.gridDown ? 'Down' : sc.grid > 0 ? 'Export ' + fmtPower(sc.grid, seg) : sc.grid < 0 ? 'Import ' + fmtPower(sc.grid, seg) : 'Idle', sc.gridDown ? 'down' : sc.grid !== 0 ? 'on' : 'off');
         setTag('battery', 'Battery', sc.soc + '%', (sc.battery || 0) !== 0 ? 'on' : 'off');
         setTag('diesel', 'Generator', sc.diesel ? fmtPower(sc.diesel, seg) : 'Off', sc.diesel ? 'on' : 'off');
 
         // The side panel
         const panel = this.panel;
-        root.querySelector('.ef-clock__time').textContent = sc.clock;
         panel.querySelector('.ef-panel__label').textContent = sc.chip + ' · ' + sc.clock;
         panel.querySelector('.ef-panel__title').textContent = sc.title;
         panel.querySelector('.ef-panel__text').textContent = sc.text;
@@ -710,23 +733,11 @@
 
     // Pause the motion and the tour while the widget is off screen
     EnergyFlow.prototype.observe = function () {
-        const approach = () => {
-            this.near = true;
-            this.paint();
-        };
         if (!('IntersectionObserver' in window)) {
-            approach();
             this.visible = true;
             this.schedule();
             return;
         }
-        // The pictures are fetched a little before the widget scrolls into view
-        const close = new IntersectionObserver(entries => {
-            if (!entries.some(entry => entry.isIntersecting)) return;
-            close.disconnect();
-            approach();
-        }, { rootMargin: '500px 0px' });
-        close.observe(this.root);
         new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 this.visible = entry.isIntersecting;
