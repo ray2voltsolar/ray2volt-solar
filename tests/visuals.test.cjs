@@ -123,6 +123,19 @@ test('every scenario balances: solar + diesel = load + battery + grid', () => {
     }
 });
 
+test('every scenario has its picture, large and small', () => {
+    for (const [segment, systems] of Object.entries(SCENARIOS)) {
+        for (const [system, list] of Object.entries(systems)) {
+            for (const sc of list) {
+                for (const size of ['', '-640']) {
+                    const file = `images/r3d/flow/${segment}-${sc.sky}${system === 'hybrid' ? '-kit' : ''}${size}.webp`;
+                    assert.ok(fs.existsSync(path.join(root, file)), file);
+                }
+            }
+        }
+    }
+});
+
 test('the bill falls with solar and never below the fixed charges', () => {
     const { home, business, yearTotals, HOME, BUSINESS, MONTHS } = billMaths();
     assert.equal(MONTHS.length, 12);

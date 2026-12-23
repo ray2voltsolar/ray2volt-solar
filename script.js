@@ -357,27 +357,25 @@ document.addEventListener('DOMContentLoaded', function () {
     // 1b. Light / dark theme toggle
     //     The page head sets html[data-theme] before paint: the visitor's
     //     saved choice, else light. This adds
-    //     the round floating toggle, swaps the theme and
+    //     the round button in the header, swaps the theme and
     //     remembers an explicit choice. Blog pages are fixed to light
     //     (html[data-theme-fixed]) and get no toggle.
     // ──────────────────────────────────────────────────────────
     if (document.documentElement.hasAttribute('data-theme') &&
         !document.documentElement.hasAttribute('data-theme-fixed') &&
         !document.querySelector('[data-theme-toggle]')) {
-        let stack = document.querySelector('.sticky-contact');
-        if (!stack) {
-            stack = document.createElement('div');
-            stack.className = 'sticky-contact';
-            document.body.append(stack);
-        }
         const themeButton = document.createElement('button');
         themeButton.type = 'button';
-        themeButton.className = 'sticky-contact-btn theme-toggle';
+        themeButton.className = 'theme-toggle';
         themeButton.setAttribute('data-theme-toggle', '');
         themeButton.innerHTML =
             '<svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>' +
             '<svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-        stack.prepend(themeButton);
+        // Beside Contact on a wide screen, beside the menu button on a phone
+        const bar = document.querySelector('.header .nav');
+        const menuButton = bar && bar.querySelector('.menu-toggle');
+        if (menuButton) menuButton.before(themeButton);
+        else if (bar) bar.append(themeButton);
     }
 
     const themeToggles = document.querySelectorAll('[data-theme-toggle]');
@@ -468,7 +466,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '<input type="hidden" name="Source Page" value="Quick quote">' +
             '<input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" hidden>' +
             '<fieldset class="form-group pick"><legend>Solar for *</legend><div class="pick__row">' +
-            choice('Home', 'Home') + choice('Business or institution', 'Business') + choice('Factory or industrial unit', 'Factory') + '</div></fieldset>' +
+            choice('Business or institution', 'Business') + choice('Factory or industrial unit', 'Factory') + choice('Home', 'Home') + '</div></fieldset>' +
             '<div class="form-group"><label for="qs-name">Your name *</label><input type="text" id="qs-name" name="Name" class="form-control" autocomplete="name" enterkeyhint="next" required data-error="Please enter your name."></div>' +
             '<div class="form-group"><label for="qs-phone">Phone number *</label><input type="tel" id="qs-phone" name="Phone Number" class="form-control" autocomplete="tel" inputmode="tel" enterkeyhint="send" required data-error="Please enter a 10-digit mobile number."></div>' +
             '<button type="submit" class="btn btn-primary btn-lg btn-block">Get my free quote</button>' +

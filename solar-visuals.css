@@ -111,7 +111,7 @@
 
 .ef-body {
     display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     gap: clamp(1rem, 0.6rem + 1vw, 1.5rem);
     align-items: stretch;
 }
@@ -127,13 +127,13 @@
     background: var(--ef-stage-bg);
 }
 
-/* The model and the tags share one box, so they always line up */
+/* The picture, the light and the tags share one square, so they always line up */
 .ef-view {
     position: relative;
     grid-area: view;
     align-self: start;
     width: 100%;
-    aspect-ratio: 10 / 9;
+    aspect-ratio: 1;
     overflow: hidden;
 }
 
@@ -144,11 +144,6 @@
     pointer-events: none;
 }
 
-.ef-svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
 
 .ef-scenes {
     grid-area: scenes;
@@ -271,79 +266,75 @@
     stroke-linejoin: round;
 }
 
-/* Small white tags on the picture, the same in both themes */
+/* Smoked-glass name plates on the picture, the same in both themes */
 .ef-tag {
+    --k: rgba(255, 255, 255, 0.45);
     position: absolute;
-    left: 0;
-    top: 0;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    padding: 0.375rem 0.625rem;
-    border-radius: 8px;
-    background: var(--ef-paper);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18), 0 4px 14px rgba(15, 23, 42, 0.14);
+    align-items: center;
+    gap: 0.4375rem;
+    padding: 0.3125rem 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 99px;
+    background: rgba(13, 18, 25, 0.78);
+    color: #FFFFFF;
     font-family: var(--font-heading);
-    line-height: 1.15;
+    font-size: 0.875rem;
+    line-height: 1.2;
     white-space: nowrap;
-    will-change: transform;
+    transform: translate(var(--dx, -50%), var(--dy, 0.25rem));
 }
 
-/* Hang below or stand above the thing it names */
-.ef-tag:is(.ef-tag--board, .ef-tag--meter, .ef-tag--load, .ef-tag--diesel) { --dy: 0%; }
-.ef-tag:is(.ef-tag--solar, .ef-tag--inverter, .ef-tag--battery, .ef-tag--grid) { --dy: -100%; }
-.ef-tag--board { --dx: -100%; }
-.ef-tag--inverter { --dx: 0%; }
+.ef-tag--solar { --dy: calc(-100% - 0.375rem); }
+.ef-tag:is(.ef-tag--inverter, .ef-tag--board, .ef-tag--meter) { --dy: calc(-100% - 0.1875rem); padding: 0.1875rem 0.5rem; font-size: 0.8125rem; }
+.ef-tag--inverter { --dx: calc(-100% - 0.5rem); }
+.ef-tag--grid { --dx: 0%; --dy: calc(-100% - 0.375rem); left: auto !important; right: 1.5%; }
+
+.ef-tag--diesel { --dy: 0; top: auto !important; bottom: 1.2%; }
+
+/* On a phone the row above the wall and the row on the ground start from the left edge */
+@media (max-width: 480px) {
+    .ef-tag:is(.ef-tag--inverter, .ef-tag--battery) { --dx: 0%; left: 1.2% !important; }
+    .ef-tag--solar { left: 31% !important; }
+    .ef-tag--meter { left: 69% !important; }
+    .ef-tag--load { left: 46.5% !important; }
+}
+
+@media (max-width: 374px) {
+    .ef-tag--load { --dy: -0.125rem; }
+    .ef-tag--battery { --dy: 0; top: auto !important; bottom: 1.2%; }
+    .ef-tag--diesel { left: 76% !important; }
+}
 
 .ef-tag__name {
     display: inline-flex;
     align-items: center;
-    gap: 0.3125rem;
-    color: var(--ef-ink-soft);
-    font-size: 0.75rem;
+    gap: 0.375rem;
     font-weight: 500;
+    color: rgba(255, 255, 255, 0.86);
 }
 
-.ef-tag__name::before {
+.ef-tag:not(.ef-tag--inverter, .ef-tag--board, .ef-tag--meter) .ef-tag__name::before {
     content: "";
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--k, var(--ef-ink-soft));
+    background: var(--k);
+    box-shadow: 0 0 6px var(--k);
 }
 
-.ef-tag__value {
-    color: var(--ef-ink);
-    font-size: 0.875rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
+.ef-tag__value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ef-tag__value:empty { display: none; }
 
-.ef-tag:is(.ef-tag--inverter, .ef-tag--board, .ef-tag--meter) .ef-tag__value,
-.ef-tag:is(.ef-tag--inverter, .ef-tag--board, .ef-tag--meter) .ef-tag__name::before { display: none; }
-.ef-tag:is(.ef-tag--inverter, .ef-tag--board, .ef-tag--meter) { padding: 0.25rem 0.5rem; }
-.ef-tag:is(.ef-tag--inverter, .ef-tag--board, .ef-tag--meter) .ef-tag__name { color: var(--ef-ink); font-weight: 600; }
-.ef-tag--solar { --k: var(--ef-line-solar); }
-.ef-tag--battery { --k: var(--ef-line-batt); }
-.ef-tag--grid { --k: var(--ef-line-grid); }
-.ef-tag--diesel { --k: var(--ef-line-diesel); }
-
-.ef-tag[data-state="off"] {
-    --k: #B4BCC5;
-}
-
-.ef-tag[data-state="off"] .ef-tag__value {
-    color: var(--ef-ink-soft);
-}
-
-.ef-tag[data-state="down"] {
-    --k: #B3403A;
-}
-
-.ef-tag[data-state="down"] .ef-tag__value {
-    color: #A3342E;
-}
+.ef-tag--solar { --k: #FFB81C; }
+.ef-tag--battery { --k: #48D68A; }
+.ef-tag--grid { --k: #54AAFF; }
+.ef-tag--diesel { --k: #FF8048; }
+.ef-tag--load { --k: #FFFFFF; }
+.ef-tag[data-state="off"] { --k: rgba(255, 255, 255, 0.35); }
+.ef-tag[data-state="off"] .ef-tag__value { color: rgba(255, 255, 255, 0.72); }
+.ef-tag[data-state="down"] { --k: #FF6B6B; }
+.ef-tag[data-state="down"] .ef-tag__value { color: #FF9C98; }
 
 /* The panel that explains the scenario */
 .ef-panel {
@@ -465,16 +456,20 @@
 }
 
 /* ──────────────────────────────────────────────────────────
-   3. The 3D model (flow3d.js)
+   3. The picture and the light on it
    ────────────────────────────────────────────────────────── */
-.ef-canvas {
-    background: linear-gradient(#CFE3F4, #E3EAF0 42%);
-}
+.ef-canvas { background: #232A31; }
 
-.ef-canvas canvas {
+.ef-canvas :is(img, canvas) {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
+}
+
+.ef-canvas canvas,
+.ef-tags {
     opacity: 0;
     transition: opacity 0.6s ease;
 }
@@ -482,12 +477,7 @@
 .has-model .ef-canvas canvas,
 .has-model .ef-tags { opacity: 1; }
 
-.ef-tags {
-    opacity: 0;
-    transition: opacity 0.6s ease 0.2s;
-}
-
-/* No WebGL: the readings and the buttons carry the story */
+/* No picture: the readings and the buttons carry the story */
 .no-model .ef-view { display: none; }
 
 /* ──────────────────────────────────────────────────────────
@@ -552,10 +542,6 @@
 
     .ef-bar {
         gap: 0.5rem;
-    }
-
-    .ef-view {
-        aspect-ratio: 1;
     }
 
     .ef-switch__more {

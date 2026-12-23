@@ -1,8 +1,9 @@
 /* ==========================================================================
    Ray2Volt Solar - Energy flow scenes
-   A 3D model of a home or a business that shows where solar power goes in sun,
-   cloud, evening, night and a power cut, through the inverter, the net meter,
-   the grid and the battery. The model itself is flow3d.js.
+   A realistic picture of a home or a business with its equipment on one wall,
+   and light running along the cables to show where power goes in sun, cloud,
+   evening, night and a power cut. The pictures are rendered by
+   _infographics/render/stage.py, which also prints the anchors in SCENES.
 
    <div class="energy-flow" data-energy-flow data-segment="home"
         data-system="ongrid" data-choices="segment system"></div>
@@ -12,8 +13,7 @@
    data-choices  the switches to show: "segment", "system", both or neither
    data-scenario noon | cloudy | evening | night | holiday | outage
                  the condition shown first (optional)
-   Styles are in solar-visuals.css, the model's source is in
-   _infographics/flow3d/. Every figure is illustrative.
+   Styles are in solar-visuals.css. Every figure is illustrative.
    ========================================================================== */
 (function () {
     'use strict';
@@ -172,24 +172,366 @@
     };
 
     // ──────────────────────────────────────────────────────────
-    // 2. The 3D model, fetched when the widget is about to be seen.
-    //    Without WebGL the widget keeps its controls and readings.
+    // 2. The picture and the light on its cables.
+    //    Positions are percentages of the square picture. Light takes the
+    //    colour of the source it comes from: solar, grid, battery, generator.
     // ──────────────────────────────────────────────────────────
     const TAGS = ['solar', 'inverter', 'board', 'battery', 'meter', 'load', 'grid', 'diesel'];
-    const SCENE_SRC = new URL('flow3d.js', document.currentScript ? document.currentScript.src : location.href).href;
-    let loading = null;
+    const FOLDER = new URL('images/r3d/flow/', document.currentScript ? document.currentScript.src : location.href).href;
+    const SCENES = {
+        home: {
+            lines: {
+                window: [[32.2, 79.5], [56.7, 80.9], [56.8, 67.4], [31.9, 66.1]],
+                array: [[6.0, 38.5], [85.1, 41.2], [86.5, 13.3], [18.8, 12.2]],
+                solar: [[79.2, 40.6], [18.2, 38.5], [17.9, 42.6], [17.9, 45.3], [18.4, 49.2]],
+                feed: [[25.8, 54.9], [38.9, 55.5]],
+                load: [[44.0, 61.7], [44.1, 66.7]],
+                meter: [[49.2, 55.9], [63.3, 56.6]],
+                grid: [[72.6, 57.0], [81.8, 57.4], [82.1, 47.2], [82.1, 46.0], [82.4, 38.9], [82.5, 36.9], [85.4, 34.0], [88.4, 30.1], [91.4, 25.4], [94.4, 19.7], [95.8, 10.7]],
+                soc: [[17.9, 81.5], [19.1, 81.5], [18.8, 72.1], [17.6, 72.0]],
+                battery: [[19.1, 60.5], [19.4, 67.8]]
+            },
+            tags: { solar: [40, 12.7], grid: [95.8, 10.7], battery: [18.6, 85.9], load: [44.2, 81.0], inverter: [18.4, 49.1], board: [44, 49.7], meter: [67.8, 50.3] }
+        },
+        business: {
+            lines: {
+                window: [[30.9, 81.0], [57.2, 82.6], [57.4, 67.7], [30.6, 66.3]],
+                array: [[6.7, 39.1], [82.5, 41.8], [84.2, 14.8], [18.9, 13.7]],
+                solar: [[76.6, 41.2], [18.9, 39.2], [17.9, 42.6], [17.9, 45.3], [18.4, 49.2]],
+                feed: [[25.8, 54.9], [38.9, 55.5]],
+                load: [[44.0, 61.7], [44.1, 66.9]],
+                meter: [[49.2, 55.9], [63.3, 56.6]],
+                grid: [[72.6, 57.0], [81.8, 57.4], [82.1, 47.2], [82.1, 46.0], [82.4, 38.9], [82.5, 36.9], [85.4, 34.0], [88.4, 30.1], [91.4, 25.4], [94.4, 19.7], [95.8, 10.7]],
+                soc: [[17.9, 81.5], [19.1, 81.5], [18.8, 72.1], [17.6, 72.0]],
+                battery: [[19.1, 60.5], [19.4, 67.8]],
+                diesel: [[62.8, 74.7], [63.0, 65.3], [47.0, 64.5], [47.0, 61.9]]
+            },
+            tags: { diesel: [71, 92.6], solar: [40, 14], grid: [95.8, 10.7], battery: [18.6, 85.9], load: [43.9, 82.6], inverter: [18.4, 49.1], board: [44, 49.7], meter: [67.8, 50.3] }
+        }
+    };
+    const LIGHT = { solar: [255, 184, 28], grid: [84, 170, 255], battery: [72, 214, 138], diesel: [255, 128, 72] };
+    const RED = '#E5484D';
 
-    function loadScene() {
-        if (!loading) {
-            loading = new Promise((done, fail) => {
-                const script = document.createElement('script');
-                script.src = SCENE_SRC;
-                script.onload = () => done(window.R2VFlow3D);
-                script.onerror = fail;
-                document.head.appendChild(script);
+    // How brightly the rooms are lit, as a shade laid over the opening
+    const SHADE = { day: 0, on: 0, idle: 0.42, essential: 0.3, off: 0.8 };
+    const LINES = ['solar', 'battery', 'feed', 'load', 'meter', 'grid', 'diesel'];
+    const ease = (a, b, k) => a + (b - a) * k;
+
+    // What each line carries: kW, positive along the line, and the mix of sources in it
+    function flows(sc) {
+        const bat = sc.battery || 0;
+        const dg = sc.diesel || 0;
+        const inverter = sc.solar - bat;
+        const roof = { solar: sc.solar, battery: Math.max(0, -bat) };
+        const all = { solar: Math.max(0, sc.solar - Math.max(0, bat) - Math.max(0, sc.grid)), battery: roof.battery, grid: Math.max(0, -sc.grid), diesel: dg };
+        const trade = sc.grid >= 0 ? { solar: 1 } : { grid: 1 };
+        return {
+            solar: [sc.solar, { solar: 1 }],
+            battery: [bat, bat >= 0 ? { solar: 1 } : { battery: 1 }],
+            feed: [inverter, roof],
+            load: [sc.load, all],
+            meter: [sc.grid, trade],
+            grid: [sc.grid, trade],
+            diesel: [dg, { diesel: 1 }]
+        };
+    }
+
+    // A line with softened corners, cut into short even steps
+    function trace(points, size) {
+        const p = points.map(q => [q[0] * size / 100, q[1] * size / 100]);
+        const out = [p[0]];
+        for (let i = 1; i < p.length - 1; i++) {
+            const [a, b, c] = [p[i - 1], p[i], p[i + 1]];
+            const ab = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            const bc = Math.hypot(c[0] - b[0], c[1] - b[1]);
+            const r = Math.min(size * 0.022, ab / 2, bc / 2);
+            const s = [b[0] + (a[0] - b[0]) * r / ab, b[1] + (a[1] - b[1]) * r / ab];
+            const e = [b[0] + (c[0] - b[0]) * r / bc, b[1] + (c[1] - b[1]) * r / bc];
+            for (let t = 0; t <= 1; t += 0.125) {
+                const u = 1 - t;
+                out.push([u * u * s[0] + 2 * u * t * b[0] + t * t * e[0], u * u * s[1] + 2 * u * t * b[1] + t * t * e[1]]);
+            }
+        }
+        out.push(p[p.length - 1]);
+        const step = Math.max(1.5, size / 260);
+        const even = [out[0]];
+        let left = step;
+        for (let i = 1; i < out.length; i++) {
+            let [x, y] = out[i - 1];
+            let d = Math.hypot(out[i][0] - x, out[i][1] - y);
+            while (d >= left) {
+                x += (out[i][0] - x) * left / d;
+                y += (out[i][1] - y) * left / d;
+                even.push([x, y]);
+                d -= left;
+                left = step;
+            }
+            left -= d;
+        }
+        even.push(out[out.length - 1]);
+        return { points: even, step: step };
+    }
+
+    function Picture(host) {
+        const canvas = document.createElement('canvas');
+        const pen = canvas.getContext('2d');
+        if (!pen) return null;
+        host.append(canvas);
+        const lines = {};
+        const now = { shade: 0, soc: 0, sun: 0, down: 0 };
+        let goal = null;
+        let scene = null;
+        let size = 0;
+        let ratio = 1;
+        let photo = null;
+        let running = false;
+        let frame = 0;
+        let last = 0;
+        let beat = 0;
+        LINES.forEach(n => { lines[n] = { level: 0, phase: 0, mix: {}, tint: LIGHT.solar.slice() }; });
+
+        const rgba = (c, a) => `rgba(${c[0] | 0}, ${c[1] | 0}, ${c[2] | 0}, ${a})`;
+        const follow = points => {
+            pen.beginPath();
+            points.forEach((p, i) => (i ? pen.lineTo(p[0], p[1]) : pen.moveTo(p[0], p[1])));
+        };
+        const shape = corners => {
+            follow(corners.map(p => [p[0] * size / 100, p[1] * size / 100]));
+            pen.closePath();
+        };
+
+        function fit() {
+            size = host.clientWidth;
+            ratio = Math.min(2, window.devicePixelRatio || 1);
+            canvas.width = canvas.height = Math.round(size * ratio);
+            if (scene) LINES.forEach(n => { lines[n].path = SCENES[scene].lines[n] ? trace(SCENES[scene].lines[n], size) : null; });
+        }
+
+        // Which source a pulse belongs to, shared out so the mix along a line is right
+        function source(mix, k) {
+            const total = Object.values(mix).reduce((a, b) => a + b, 0) || 1;
+            let at = (((k * 0.61803) % 1) + 1) % 1 * total;
+            for (const n in mix) {
+                at -= mix[n];
+                if (at < 0) return n;
+            }
+            return Object.keys(mix)[0];
+        }
+
+        // A soft round glow in one colour, drawn once and reused
+        const blobs = {};
+        function blob(c) {
+            if (blobs[c]) return blobs[c];
+            const b = document.createElement('canvas');
+            b.width = b.height = 64;
+            const q = b.getContext('2d');
+            const g = q.createRadialGradient(32, 32, 0, 32, 32, 32);
+            [[0, 1], [0.25, 0.55], [0.55, 0.16], [1, 0]].forEach(([at, a]) => g.addColorStop(at, rgba(c, a)));
+            q.fillStyle = g;
+            q.fillRect(0, 0, 64, 64);
+            return (blobs[c] = b);
+        }
+
+        function draw() {
+            const w = Math.max(1.5, size * 0.0046);
+            pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+            pen.clearRect(0, 0, size, size);
+            pen.lineCap = pen.lineJoin = 'round';
+            if (now.shade > 0.01) {
+                shape(SCENES[scene].lines.window);
+                pen.fillStyle = `rgba(8, 11, 15, ${now.shade})`;
+                pen.fill();
+            }
+            // sunlight gathering down the panels
+            if (now.sun > 0.02) {
+                const a = SCENES[scene].lines.array;
+                const top = a[2][1] * size / 100;
+                const low = a[0][1] * size / 100;
+                const at = top + (low - top) * (((beat * 0.2) % 1) * 1.7 - 0.35);
+                const g = pen.createLinearGradient(0, at - size * 0.1, 0, at + size * 0.05);
+                g.addColorStop(0, rgba(LIGHT.solar, 0));
+                g.addColorStop(0.75, rgba(LIGHT.solar, 0.2 * now.sun));
+                g.addColorStop(1, rgba(LIGHT.solar, 0));
+                shape(a);
+                pen.fillStyle = g;
+                pen.fill();
+            }
+            LINES.forEach(n => {
+                const line = lines[n];
+                if (!line.path || (n === 'battery' && !goal.kit)) return;
+                const pts = line.path.points;
+                const on = Math.min(1, Math.abs(line.level) * 14);
+                // the cable at rest
+                if (on < 1) {
+                    follow(pts);
+                    pen.strokeStyle = `rgba(214, 224, 234, ${0.3 * (1 - on)})`;
+                    pen.lineWidth = w * 0.6;
+                    pen.stroke();
+                }
+                if (on < 0.02) return;
+                // a steady line of light in the colour of the main source
+                pen.globalAlpha = on;
+                follow(pts);
+                [[10, 0.025], [8.6, 0.03], [7.3, 0.035], [6.1, 0.045], [5, 0.055], [4, 0.07], [3.1, 0.09], [2.3, 0.13], [1.6, 0.22], [1, 1]].forEach(([k, a]) => {
+                    pen.lineCap = k > 1 ? 'butt' : 'round';
+                    pen.strokeStyle = rgba(line.tint, a);
+                    pen.lineWidth = w * k;
+                    pen.stroke();
+                });
+                // brighter waves travelling along it, with long soft tails
+                const gap = size * 0.2 / line.path.step;
+                const tail = gap * 0.85;
+                const way = line.level < 0 ? -1 : 1;
+                const total = pts.length - 1;
+                const at = i => pts[way > 0 ? i : total - i];
+                for (let k = Math.floor(-line.phase / gap) - 1; k * gap + line.phase < total + tail; k++) {
+                    const head = k * gap + line.phase;
+                    const c = LIGHT[source(line.mix, k)];
+                    const ends = i => Math.max(0, Math.min(1, i / 12, (total - i) / 8));
+                    for (let j = 0; j < 5; j++) {
+                        const i = Math.round(head - j * tail * 0.07);
+                        if (i < 0 || i > total) continue;
+                        const r = w * (7.5 - j * 0.7);
+                        pen.globalAlpha = on * ends(i) * (0.34 - j * 0.05);
+                        pen.drawImage(blob(c), at(i)[0] - r, at(i)[1] - r, r * 2, r * 2);
+                    }
+                    pen.globalAlpha = on;
+                    // from the tail to the head, each step laid over the last, so no joins show
+                    for (let j = Math.ceil(tail); j >= 0; j--) {
+                        const i = Math.floor(head - j);
+                        if (i < 1 || i > total) continue;
+                        const f = Math.pow(1 - j / tail, 2) * ends(i) * Math.min(1, (j + 1) / 5);
+                        if (f < 0.01) continue;
+                        const near = Math.min(1, f * 3);
+                        pen.strokeStyle = rgba(c.map((v, n) => ease(ease(line.tint[n], v, near), 255, f * 0.85)), 1);
+                        pen.lineWidth = w * (1 + 0.7 * f);
+                        pen.beginPath();
+                        pen.moveTo(at(i - 1)[0], at(i - 1)[1]);
+                        pen.lineTo(at(i)[0], at(i)[1]);
+                        pen.stroke();
+                    }
+                }
+                pen.globalAlpha = 1;
+            });
+            // charge in the battery
+            const b = SCENES[scene].lines.soc;
+            if (b && now.soc > 0) {
+                const t = now.soc;
+                const up = (lo, hi) => [ease(lo[0], hi[0], t), ease(lo[1], hi[1], t)];
+                pen.save();
+                pen.shadowColor = rgba(LIGHT.battery, 0.9);
+                pen.shadowBlur = size * 0.02 * ratio;
+                shape([b[0], b[1], up(b[1], b[2]), up(b[0], b[3])]);
+                pen.fillStyle = rgba(LIGHT.battery, 1);
+                pen.fill();
+                pen.restore();
+            }
+            // the grid has failed
+            if (now.down > 0.02) {
+                const p = lines.grid.path.points;
+                const [x, y] = p[Math.floor(p.length * 0.66)];
+                const r = Math.max(9, size * 0.026) * (0.6 + 0.4 * now.down);
+                pen.globalAlpha = now.down;
+                pen.beginPath();
+                pen.arc(x, y, r, 0, 7);
+                pen.fillStyle = RED;
+                pen.fill();
+                pen.beginPath();
+                [[-1, 1], [1, 1]].forEach(([i, j]) => {
+                    pen.moveTo(x - i * r * 0.36, y - j * r * 0.36);
+                    pen.lineTo(x + i * r * 0.36, y + j * r * 0.36);
+                });
+                pen.strokeStyle = '#FFFFFF';
+                pen.lineWidth = r * 0.22;
+                pen.stroke();
+                pen.globalAlpha = 1;
+            }
+        }
+
+        function advance(dt, k) {
+            now.shade = ease(now.shade, goal.shade, k);
+            now.soc = ease(now.soc, goal.soc, k);
+            now.sun = ease(now.sun, goal.sun, k);
+            now.down = ease(now.down, goal.down, k);
+            beat += dt;
+            LINES.forEach(n => {
+                const line = lines[n];
+                const to = goal.lines[n];
+                // a line that turns round dims to nothing first
+                const turning = line.level * to.level < 0;
+                line.level = ease(line.level, turning ? 0 : to.level, turning ? Math.min(1, k * 2) : k);
+                if (turning && Math.abs(line.level) < 0.02) line.level = 0;
+                if (!turning) {
+                    line.mix = to.mix;
+                    line.tint = line.tint.map((v, i) => ease(v, to.tint[i], k));
+                }
+                if (line.path) {
+                    const gap = size * 0.2 / line.path.step;
+                    line.phase = (line.phase + dt * size / line.path.step * (0.1 + 0.13 * Math.sqrt(Math.abs(line.level))));
+                    if (line.phase > gap * 1e4) line.phase = 0;
+                }
             });
         }
-        return loading;
+
+        function tick(t) {
+            frame = 0;
+            const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+            last = t;
+            advance(dt, 1 - Math.exp(-dt * 5));
+            draw();
+            if (running) frame = requestAnimationFrame(tick);
+        }
+
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(() => {
+                if (Math.abs(host.clientWidth - size) < 0.5) return;
+                fit();
+                if (goal) draw();
+            }).observe(host);
+        }
+
+        return {
+            // Load one picture and fade it in over the last
+            photo(name, instant) {
+                const src = FOLDER + name + (host.clientWidth * (window.devicePixelRatio || 1) > 760 ? '' : '-640') + '.webp';
+                if (photo && photo.src === src) return Promise.resolve();
+                const next = new Image();
+                next.alt = '';
+                next.decoding = 'async';
+                next.src = src;
+                photo = next;
+                return next.decode().then(() => {
+                    if (photo !== next) return;
+                    const old = host.querySelectorAll('img');
+                    canvas.before(next);
+                    if (!instant) next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduceMotion ? 0 : 700, easing: 'ease' });
+                    setTimeout(() => old.forEach(img => img.remove()), instant || reduceMotion ? 0 : 750);
+                });
+            },
+            show(kind, sc, peak, instant) {
+                const f = flows(sc);
+                goal = { kit: sc.soc !== undefined, shade: SHADE[sc.lights] || 0, soc: (sc.soc || 0) / 100, sun: sc.solar / peak, down: sc.gridDown ? 1 : 0, lines: {} };
+                LINES.forEach(n => {
+                    const [kw, mix] = f[n];
+                    const main = Object.keys(mix).sort((a, b) => mix[b] - mix[a])[0];
+                    goal.lines[n] = { level: Math.abs(kw) < 0.01 ? 0 : kw / peak, mix: mix, tint: LIGHT[main] };
+                });
+                if (scene !== kind) {
+                    scene = kind;
+                    fit();
+                }
+                if (instant || !running) {
+                    LINES.forEach(n => { lines[n].level = goal.lines[n].level; });
+                    advance(0, 1);
+                    draw();
+                }
+            },
+            run(on) {
+                running = on && !reduceMotion;
+                last = 0;
+                if (running && !frame) frame = requestAnimationFrame(tick);
+            }
+        };
     }
 
     const round = n => Math.round(n * 100) / 100;
@@ -359,7 +701,10 @@
         this.tagEls = {};
         TAGS.filter(n => (n !== 'battery' || this.system === 'hybrid') && (n !== 'diesel' || this.segment === 'business')).forEach(name => {
             const tag = document.createElement('div');
+            const at = SCENES[this.segment].tags[name];
             tag.className = 'ef-tag ef-tag--' + name;
+            tag.style.left = at[0] + '%';
+            tag.style.top = at[1] + '%';
             tag.innerHTML = '<span class="ef-tag__name"></span><strong class="ef-tag__value"></strong>';
             this.tags.appendChild(tag);
             this.tagEls[name] = tag;
@@ -390,7 +735,10 @@
         const peak = Math.max.apply(null, list.map(x => Math.max(x.solar, x.load, Math.abs(x.grid), Math.abs(x.battery || 0), x.diesel || 0)));
 
         root.classList.toggle('is-instant', !!instant);
-        if (this.model) this.model.show(seg, this.system, sc, instant);
+        if (this.model) {
+            this.model.show(seg, sc, peak, instant);
+            this.model.photo(this.photoName(sc), instant);
+        }
 
         // Where most of the load's power comes from
         const source = sc.solar >= Math.max(-sc.grid, -(sc.battery || 0), sc.diesel || 0) && sc.solar > 0 ? 'solar'
@@ -410,12 +758,10 @@
         setTag('load', L.load, sc.load > 0 ? fmtPower(sc.load, seg) : 'Off', sc.load > 0 ? 'on' : 'off');
         setTag('inverter', 'Inverter', '', 'on');
         setTag('board', 'Main board', '', 'on');
-setTag('meter', 'Net meter', '', 'on');
+        setTag('meter', 'Net meter', '', 'on');
         setTag('grid', 'Grid', sc.gridDown ? 'Down' : sc.grid > 0 ? 'Export ' + fmtPower(sc.grid, seg) : sc.grid < 0 ? 'Import ' + fmtPower(sc.grid, seg) : 'Idle', sc.gridDown ? 'down' : sc.grid !== 0 ? 'on' : 'off');
         setTag('battery', 'Battery', sc.soc + '%', (sc.battery || 0) !== 0 ? 'on' : 'off');
         setTag('diesel', 'Generator', sc.diesel ? fmtPower(sc.diesel, seg) : 'Off', sc.diesel ? 'on' : 'off');
-
-        if (this.model) this.model.place();
 
         // The side panel
         const panel = this.panel;
@@ -505,34 +851,26 @@ setTag('meter', 'Net meter', '', 'on');
         this.schedule();
     };
 
-    // Build the 3D model, hang the tags on it and show the current scenario
-    EnergyFlow.prototype.start = function () {
-        loadScene().then(create => {
-            const model = create(this.canvas);
-            if (!model) throw new Error('no WebGL');
-            this.model = model;
-            TAGS.forEach(name => {
-                model.tags[name] = (x, y, w) => {
-                    const tag = this.tagEls[name];
-                    if (!tag) return;
-                    const half = tag.offsetWidth / 2 + 4;
-                    // the ones that stand above their part stay inside the picture
-                    if (['solar', 'inverter', 'battery', 'grid'].includes(name)) y = Math.max(y, tag.offsetHeight + 4);
-                    if (name === 'board' || name === 'inverter') {      // these stand to one side of a cable
-                        tag.style.transform = `translate(${round(x)}px, ${round(y)}px) translate(var(--dx), var(--dy))`;
-                        return;
-                    }
-                    tag.style.transform = `translate(${round(Math.min(w - half, Math.max(half, x)))}px, ${round(y)}px) translate(-50%, var(--dy))`;
-                };
-            });
-            model.show(this.segment, this.system, this.current, true);
-            model.place();
-            this.move();
-            this.root.classList.add('has-model');
-        }).catch(() => this.root.classList.add('no-model'));
+    EnergyFlow.prototype.photoName = function (sc) {
+        return this.segment + '-' + sc.sky + (this.system === 'hybrid' ? '-kit' : '');
     };
 
-    // The model moves only while it can be seen and is not paused
+    // Put up the picture and the light, then fetch the other conditions
+    EnergyFlow.prototype.start = function () {
+        const model = Picture(this.canvas);
+        if (!model) return this.root.classList.add('no-model');
+        this.model = model;
+        const sc = this.current;
+        const list = this.list();
+        const peak = Math.max.apply(null, list.map(x => Math.max(x.solar, x.load, Math.abs(x.grid), Math.abs(x.battery || 0), x.diesel || 0)));
+        model.show(this.segment, sc, peak, true);
+        model.photo(this.photoName(sc), true).then(() => {
+            this.root.classList.add('has-model');
+            this.move();
+        }, () => this.root.classList.add('no-model'));
+    };
+
+    // The light moves only while it can be seen and is not paused
     EnergyFlow.prototype.move = function () {
         if (this.model) this.model.run(this.visible && !this.paused && !document.hidden);
     };
@@ -545,7 +883,7 @@ setTag('meter', 'Net meter', '', 'on');
             this.schedule();
             return;
         }
-        // Fetch the model a little before the widget scrolls into view
+        // Fetch the picture a little before the widget scrolls into view
         const close = new IntersectionObserver(entries => {
             if (!entries.some(entry => entry.isIntersecting)) return;
             close.disconnect();

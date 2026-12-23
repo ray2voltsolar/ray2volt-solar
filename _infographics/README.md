@@ -6,7 +6,7 @@ folder is published (Jekyll skips folders that start with an underscore).
 | File | What it makes |
 |---|---|
 | `render/` | The 3D pictures in `images/r3d`: Blender scenes in Python (see below) |
-| `flow3d/` | `flow3d.js`, the live 3D model behind `energy-flow.js` (three.js; `npm install && npm run build`) |
+| `render/stage.py` | `images/r3d/flow/`, the pictures behind `energy-flow.js`, and the anchors its lines of light follow (`stage.py assets <png folder>`) |
 | `icons.py` | `images/ig-icons.svg`, used as `<use href="images/ig-icons.svg#name">` |
 | `kit.py` | Python functions that return the HTML for a page |
 | `examples.py` | `scratchpads/examples.html`, one of everything |

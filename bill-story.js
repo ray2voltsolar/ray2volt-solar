@@ -239,8 +239,8 @@
         this.root.innerHTML = `
             <div class="bs-bar">
                 ${this.withSwitch ? `<div class="ef-switch bs-switch" role="group" aria-label="Bill for">
-                    <button type="button" data-bill-segment="home">Home</button>
                     <button type="button" data-bill-segment="business">Business</button>
+                    <button type="button" data-bill-segment="home">Home</button>
                 </div>` : ''}
                 <div class="bs-input">
                     <label class="bs-input__label" for="${id}-range"><span class="bs-input__name"></span><span class="bs-input__value" aria-hidden="true"></span></label>

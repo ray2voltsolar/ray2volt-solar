@@ -7,7 +7,6 @@
 .raycare-page :is(a, button, input, summary, [tabindex]):focus-visible { outline: 3px solid var(--h-sky); outline-offset: 5px; }
 .raycare-page [id] { scroll-margin-top: 110px; }
 .raycare-page .btn .rc-icon { width: 18px; height: 18px; }
-.raycare-page .sticky-contact { left: auto; right: 1.5rem; bottom: 5rem; }
 .rc-hero { padding-bottom: 3rem; }
 .rc-hero h1 { font-size: clamp(2.4rem, 1.3rem + 3vw, 3.8rem); max-width: 15ch; }
 .rc-hero .hero-content { gap: 3.5rem; }
