@@ -1,6 +1,6 @@
 # Ray2Volt Solar Private Limited
 
-> Rooftop solar for businesses, industry and homes across Andhra Pradesh, India, from branches in Srikalahasti, Tirupati, Nagari and Puttur. Ray2Volt Solar designs, installs and maintains on-grid and hybrid rooftop plants for factories, hospitals, hotels, cold storage, schools, warehouses and offices, and for homes under PM Surya Ghar. It handles APSPDCL net-metering and subsidy paperwork, and offers bank-loan support and RESCO for eligible projects. 1,000+ installations across Andhra Pradesh.
+> Rooftop solar for businesses, industry and homes across Andhra Pradesh, India, from a registered office in Srikalahasti and branches in Tirupati, Nagari and Puttur. Ray2Volt Solar designs, installs and maintains on-grid and hybrid rooftop plants for factories, hospitals, hotels, cold storage, schools, warehouses and offices, and for homes under PM Surya Ghar. It handles APSPDCL net-metering and subsidy paperwork, and offers bank-loan support and RESCO for eligible projects. 1,000+ installations across Andhra Pradesh.
 
 Contact: +91 9666068140 | sales@ray2voltsolar.com
 Office: 1-278, J.K.Nagar, Revenue Ward No-1, Pichatur Road, Srikalahasti, Tirupati District, 517644, Andhra Pradesh, India
@@ -71,7 +71,7 @@ Business hours: Monday to Saturday, 9:00 AM to 6:00 PM IST
 ## Existing customers
 
 - [Request a Solar Service Visit](https://ray2voltsolar.com/service-request.html): Already have a solar system from Ray2Volt Solar? Tell us what's wrong, from low generation to an inverter alarm, and we'll call you about a service visit.
-- [Warranty and Claims](https://ray2voltsolar.com/warranty.html): What the warranties on a Ray2Volt Solar system cover, including workmanship, and how to make a claim.
+- [Solar Warranty Guide](https://ray2voltsolar.com/warranty.html): How the warranties on a Ray2Volt Solar system work: 25-year panel performance, 12-year panel product, 5-year inverter, 10-year lithium battery and 5 years of free service, who answers for each part, and how to claim.
 
 ## Subsidy and policy guides
 
@@ -94,7 +94,7 @@ Business hours: Monday to Saturday, 9:00 AM to 6:00 PM IST
 - [Tier-1 Solar Panel Brands in India (2026): Waaree, Adani, Tata & Premier](https://ray2voltsolar.com/blog/tier-1-solar-panel-brands-india.html): In-depth comparison of India's top Tier-1 solar panel brands for 2026: Waaree Energies, Adani Solar, Tata Power Solar, and Premier Energies. ALMM, TOPCon vs Mono PERC, and DCR rules.
 - [Top Solar Inverter Brands in India (2026): Deye, Sungrow, Growatt & Polycab](https://ray2voltsolar.com/blog/top-solar-inverter-brands-india.html): Engineering comparison of the best solar inverters in India for 2026: Deye, Sungrow, Growatt, and Polycab. Efficiency, MPPT count, failure rates, warranties, and service support.
 - [Solar Plus Battery Storage in 2026: Is a Hybrid System Worth It Yet?](https://ray2voltsolar.com/blog/solar-battery-storage-worth-it.html): Lithium prices have fallen but batteries still change the maths. When backup genuinely pays for itself, how to size a battery bank, and when to skip it entirely.
-- [Solar Warranties Decoded: Product, Performance, and Workmanship Cover](https://ray2voltsolar.com/blog/solar-panel-warranties-decoded.html): A 30-year number on a brochure means very little on its own. Here is what each warranty layer really covers, who honours it, and the clauses that void your claim.
+- [Solar Warranties Decoded: Product, Performance, and Workmanship Cover](https://ray2voltsolar.com/blog/solar-panel-warranties-decoded.html): A 25-year number on a brochure means very little on its own. Here is what each warranty layer really covers, who honours it, and the clauses that void your claim.
 - [Solar Panel Maintenance: A Practical Cleaning and Upkeep Guide for India](https://ray2voltsolar.com/blog/solar-panel-maintenance-guide.html): Dust, bird droppings, and monsoon shading quietly eat 5–20% of your generation. A realistic cleaning schedule, safety rules, and the annual checks that actually matter.
 - [Solar Carports and EV Charging: Powering Your Fleet From the Roof](https://ray2voltsolar.com/blog/solar-carports-ev-charging.html): Parking areas are unused generation space. How solar carports work structurally, what they cost versus a rooftop plant, and how they pair with EV charging loads.
 

@@ -1,5 +1,5 @@
 // Owner-approved facts stay consistent sitewide: node --test tests/content.test.cjs
-// The facts come from the owner's answers of 23 Sep 2026 (scale, warranty, branches, products).
+// The facts come from the owner's answers of 23 Sep 2026 (scale, branches, products) and December 2026 (warranty).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -51,6 +51,20 @@ test('Pichatur is not listed as a branch or operating point', () => {
 
 test('no superseded inverter warranty (7 years)', () => {
     assert.deepEqual(offenders(/7[- ]year inverter|7 years on-grid/i, notCaseStudy), []);
+});
+
+// Tags removed, so a claim split across elements still reads as one phrase.
+const plain = body => body.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+const phrases = pattern => pages.flatMap(p => (plain(p.body).match(pattern) || []).map(m => `${p.file}: ${m}`));
+
+test('panel performance warranty is 25 years, never 30', () => {
+    assert.deepEqual(phrases(/\b30[- ]?(years?|yrs?)\b[- ](panel |module )?(performance|warranty|of cover)/gi), []);
+    assert.deepEqual(phrases(/performance( warranty| cover)?,? (is |of |lasts |term is )?30[- ]?(years?|yrs?)/gi), []);
+    assert.deepEqual(phrases(/warrant[^.]{0,60}\byear[- ]30\b/gi), []);
+});
+
+test('inverter warranty is 5 years, never 8 to 10', () => {
+    assert.deepEqual(phrases(/\b8\s?(to|-|–)\s?10[- ]?(years?|yrs?)/gi), []);
 });
 
 test('no products Ray2Volt does not supply are offered', () => {
