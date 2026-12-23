@@ -48,76 +48,6 @@
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="visual.css">
     
-    <style>
-        .thank-you-section {
-            min-height: calc(100vh - 90px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 4rem 1rem;
-            margin-top: 90px;
-        }
-        
-        @media (max-width: 768px) {
-            .thank-you-section {
-                margin-top: 70px;
-            }
-        }
-        
-        .thank-you-content {
-            max-width: 600px;
-            padding: 3rem;
-            border-radius: var(--radius-lg);
-            background: var(--h-surface);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--h-line);
-            box-shadow: var(--h-card-shadow);
-        }
-        
-        .thank-you-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 2rem auto;
-            background: var(--h-green);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--h-ink);
-            box-shadow: var(--h-card-shadow);
-            animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
-        
-        .thank-you-content h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--h-ink);
-        }
-        
-        .thank-you-content p {
-            color: var(--h-muted);
-            font-size: 1.1rem;
-            margin-bottom: 2.5rem;
-        }
-        
-        @keyframes bounceIn {
-            0% { transform: scale(0); opacity: 0; }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.6s 0.3s forwards;
-        }
-        
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
 </head>
 
 <body class="lean" data-lead-confirmation="thank-you">
@@ -209,9 +139,9 @@
                     <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
             </div>
-            <div class="fade-in-up">
+            <div>
                 <h1>Thank you.</h1>
-                <p>We've received your request successfully. Our solar experts will review your details and get back to you within 48 hours.</p>
+                <p>We have your request. Our team will go through your details and get back to you within 48 hours.</p>
                 <ol class="ig-steps n3 "><li class="c-sun"><span class="ig-dot c-sun "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#check"/></svg></span><em>1</em><b>Request received</b><span>Done.</span></li><li class="c-sky"><span class="ig-dot c-sky "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#search"/></svg></span><em>2</em><b>We review it</b><span>Our solar experts look at your details.</span></li><li class="c-green"><span class="ig-dot c-green "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#call"/></svg></span><em>3</em><b>We get back to you</b><span>Within 48 hours.</span></li></ol>
                 <div class="hero-buttons flex-center">
                     <a href="/" class="btn btn-primary">Return to home</a>

@@ -2330,3 +2330,78 @@ html:has(.quote-sheet[open]) { overflow: hidden; }
     .ig .ig-matrix.ig-matrix.is-us tbody td:last-child { background: var(--ig-sun-bg); }
     .ig .ig-matrix.ig-matrix.is-us td::before { content: attr(data-label); display: block; }
 }
+
+/* == One scale for every page ==
+   Radii: 20px cards, 16px tiles and folds, 12px controls, pills for buttons.
+   Buttons: 54px main, 48px normal, 44px small. Headings: 44/32 page title,
+   30/24 section, 20/18 card, 16 small card. Change sizes here, not per page. */
+.btn { min-height: 48px; padding-block: 0.5rem; font-size: 0.9375rem; line-height: 1.25; transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+html .btn.btn-lg { min-height: 54px; padding: 0.5rem 1.75rem; font-size: 0.9375rem; }
+html .btn.btn-sm { min-height: 44px; padding: 0.375rem 1.125rem; font-size: 0.875rem; }
+html .btn.btn-block { width: 100%; }
+html body :is(.btn, .hero-buttons .btn, .home-hero__actions .btn, .rc-plan .btn) { font-size: 0.9375rem; }
+html body .btn.btn-sm { font-size: 0.875rem; }
+
+html body :is(.page-header, .post-header, .hero, .home-hero, .rc-hero, .thank-you-content, .ci-thank-you-content, .offer-content) h1 { font-size: 2.75rem; font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; }
+html:not([lang="en"]) body :is(.page-header, .hero) h1 { line-height: 1.45; letter-spacing: normal; }
+html body :is(.home-segment, .home-pay__item, .rc-service, .rc-plan-preview, .rc-health__scope, .industry-card-body, .branch-card, .ig-list, .contact-social, .hero-stat, .ef-panel, .bs-year) > :is(h3, h4),
+html body :is(.industry-card-body h3, .contact-social h4, .bs-year__title, .ef-panel__title, .hero-stat h3) { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.015em; }
+html body :is(.home-guide, .blog-card-body, .team-card) h3 { font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.01em; }
+
+.ig-tile, .ig-tiles.is-pairs .ig-tile { border-radius: 16px; }
+html body :is(.card, .panel, .card.form-card, .card:has(form), .form-wrapper) { border-radius: 20px; }
+html body .form-control:not(.unit-input .form-control) { border-radius: 12px; }
+html body :is(.pick .pick__row span) { border-radius: 12px; }
+html body :is(.faq-item, .blog details, details) > summary { font-size: 1rem; }
+html body details.ig-more > summary { font-size: 0.9375rem; }
+
+@media (max-width: 768px) {
+    html body :is(.page-header, .post-header, .hero, .home-hero, .rc-hero, .thank-you-content, .ci-thank-you-content, .offer-content) h1 { font-size: 2rem; }
+    html body :is(.home-segment, .home-pay__item, .rc-service, .rc-plan-preview, .rc-health__scope, .industry-card-body, .branch-card, .ig-list, .contact-social, .hero-stat, .ef-panel, .bs-year) > :is(h3, h4),
+    html body :is(.industry-card-body h3, .contact-social h4, .bs-year__title, .ef-panel__title, .hero-stat h3) { font-size: 1.125rem; }
+    html body :is(.home-guide, .blog-card-body, .team-card) h3 { font-size: 1rem; }
+}
+
+/* == Offer pages: the offer, then the form == */
+.claim-section { min-height: 60vh; padding: 4rem 1rem; }
+.claim-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 2rem 4rem; align-items: center; width: 100%; max-width: 1160px; margin: 0 auto; }
+.offer-badge { display: inline-block; margin-bottom: 1rem; padding: 0.375rem 0.875rem; border: 1px solid var(--h-gold-tile-line); border-radius: 999px; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; }
+.offer-title { margin-bottom: 1rem; color: var(--h-ink); }
+.offer-title span { color: var(--h-gold-ink); }
+.offer-subtitle { margin-bottom: 1.5rem; font-size: 1.125rem; line-height: 1.6; color: var(--h-body); }
+.trust-box { display: flex; align-items: center; gap: 0.875rem; width: fit-content; padding: 1rem; border: 1px solid var(--ig-line); border-radius: 16px; }
+.trust-text { font-size: 0.9375rem; line-height: 1.5; color: var(--h-body); }
+.trust-text strong { display: block; color: var(--h-ink); }
+.form-header { margin-bottom: 1.25rem; text-align: center; }
+.form-header h2 { margin-bottom: 0.25rem; font-size: 1.5rem; line-height: 1.25; }
+.form-header p { margin: 0; font-size: 0.9375rem; color: var(--h-muted); }
+.claim-form-card .form-group { margin-bottom: 1rem; }
+.claim-form-card .form-group label { display: block; }
+.claim-step[hidden] { display: none; }
+.claim-progress { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 0 0 1.25rem; padding: 0 0 1rem; border-bottom: 1px solid var(--h-line); counter-reset: claim-step; list-style: none; }
+.claim-progress li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.375rem; counter-increment: claim-step; font-size: 0.8125rem; font-weight: 600; text-align: center; color: var(--h-muted); }
+.claim-progress li::before { content: counter(claim-step); position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--h-line); border-radius: 50%; background: var(--h-surface-strong); font-size: 0.8125rem; font-weight: 700; }
+.claim-progress li::after { content: ''; position: absolute; top: 13px; right: 50%; width: 100%; height: 2px; background: var(--h-line); }
+.claim-progress li:first-child::after { display: none; }
+.claim-progress li:is(.is-active, .is-complete) { color: var(--h-ink); }
+.claim-progress li:is(.is-active, .is-complete)::before { border-color: var(--h-gold); background: var(--h-gold); color: var(--h-on-gold); }
+.claim-progress li.is-complete::before { content: "✓"; }
+.claim-progress li.is-complete + li::after { background: var(--h-gold); }
+.has-error .form-control.form-control { border-color: var(--h-error); }
+.field-error { display: none; margin-top: 0.375rem; font-size: 0.875rem; color: var(--h-error); }
+.has-error .field-error { display: block; }
+.claim-nav { display: flex; gap: 0.625rem; margin-top: 1rem; }
+.claim-nav .btn-primary { flex: 1; }
+.claim-step > .btn { margin-top: 0.5rem; }
+
+/* == Thank-you pages == */
+.thank-you-section { display: grid; place-items: center; padding: 4rem 1rem; }
+.thank-you-content { width: min(100%, 640px); padding: 2.5rem; border: 1px solid var(--ig-line); border-radius: 20px; background: var(--h-surface-strong); box-shadow: var(--ig-shadow); text-align: center; }
+.thank-you-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 1.25rem; border-radius: 50%; }
+.thank-you-content h1 { margin-bottom: 0.75rem; color: var(--h-ink); }
+.thank-you-content p { margin-bottom: 1.5rem; color: var(--h-body); }
+
+@media (max-width: 992px) {
+    .claim-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .claim-section { padding-inline: 1rem; }
+}
