@@ -105,74 +105,11 @@
             margin: 0 0 1.5rem;
         }
 
-        .step-label {
-            display: block;
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: var(--h-ink);
-            margin-bottom: 1.25rem;
-            text-align: center;
-            font-family: var(--font-heading);
-        }
-
-        /* Segmented Control / Selector - Dark Mode Adapted */
-        .type-selector {
-            display: flex;
-            gap: 0.5rem;
-            background: var(--h-field-bg);
-            border: 1px solid var(--h-line);
-            padding: 0.375rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-        }
-
-        .type-option {
-            flex: 1;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .type-option input {
-            position: absolute;
-            opacity: 0;
-            cursor: pointer;
-            height: 0;
-            width: 0;
-        }
-
-        .type-btn {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 0.875rem 1rem;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--h-muted);
-            border-radius: 8px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            user-select: none;
-        }
-
-        .type-option input:checked+.type-btn {
-            background: linear-gradient(135deg, var(--secondary-gold) 0%, var(--secondary-dark) 100%);
-            color: var(--h-on-gold);
-            box-shadow: var(--h-card-shadow);
-        }
-
         .form-inputs {
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
-        }
-
-        /* Subtle Animations */
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            gap: 1rem;
+            margin-bottom: 1.5rem;
         }
     </style>
 </head>
@@ -261,11 +198,11 @@
     <section class="simple-quote-section">
         <div class="quote-duo">
             <div class="quote-side"><img src="images/r3d/town.webp" srcset="images/r3d/town-640.webp 640w, images/r3d/town.webp 1200w" sizes="(max-width: 860px) 92vw, 560px" alt="Aerial view of a small town with solar panels on its roofs" width="1200" height="900" fetchpriority="high">
-<ol class="ig-steps n3 "><li class="c-sun"><span class="ig-dot c-sun "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#pen"/></svg></span><em>1</em><b>Tell us about you</b><span>Your name and number, home or business.</span></li><li class="c-sky"><span class="ig-dot c-sky "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#call"/></svg></span><em>2</em><b>We call you</b><span>And ask about your bill and roof.</span></li><li class="c-green"><span class="ig-dot c-green "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#doc"/></svg></span><em>3</em><b>You get a quote</b><span>Itemised, for your site.</span></li></ol>
+<ol class="ig-steps n3 "><li class="c-sun"><span class="ig-dot c-sun "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#pen"/></svg></span><em>1</em><b>Tell us about you</b><span>Business or home, your name and number.</span></li><li class="c-sky"><span class="ig-dot c-sky "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#call"/></svg></span><em>2</em><b>We call you</b><span>And ask about your bill and roof.</span></li><li class="c-green"><span class="ig-dot c-green "><svg class="ig-i" aria-hidden="true"><use href="images/ig-icons.svg#doc"/></svg></span><em>3</em><b>You get a quote</b><span>Itemised, for your site.</span></li></ol>
             </div>
             <div class="quote-container card form-card">
             <h1 class="quote-heading">Get a free solar quote</h1>
-            <form id="quote-form" action="https://api.web3forms.com/submit" method="POST">
+            <form id="quote-form" novalidate action="https://api.web3forms.com/submit" method="POST">
                 <input type="hidden" name="access_key" value="b3d2b2c1-4237-4de1-8879-9048dfa1beb8">
                 <input type="hidden" name="subject" value="New Quote Request - Ray2Volt Solar">
                 <input type="hidden" name="from_name" value="Ray2Volt Solar Website">
@@ -273,22 +210,16 @@
                 <input type="hidden" name="Source Page" value="Get Quote">
                 <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
-                <!-- 1. What do you need solar for -->
-                <div class="form-step">
-                    <label class="step-label">What do you need solar for?</label>
-                    <div class="type-selector">
-                        <label class="type-option">
-                            <input type="radio" name="Property Type" value="Residential" required checked>
-                            <span class="type-btn">Residential</span>
-                        </label>
-                        <label class="type-option">
-                            <input type="radio" name="Property Type" value="Commercial" required>
-                            <span class="type-btn">Commercial</span>
-                        </label>
-                    </div>
-                </div>
-
                 <div class="form-inputs">
+                    <!-- 1. What do you need solar for -->
+                    <fieldset class="form-group pick">
+                        <legend>Solar for *</legend>
+                        <div class="pick__row">
+                            <label><input type="radio" name="Property Type" value="Commercial" required><span>Business</span></label>
+                            <label><input type="radio" name="Property Type" value="Residential" required><span>Home</span></label>
+                        </div>
+                    </fieldset>
+
                     <!-- 2. Your Name -->
                     <div class="form-group">
                         <label for="name">Your Name *</label>
