@@ -5,6 +5,11 @@
 //   1. Say it in the policy, in plain words.
 //   2. Add it to the lists below, with words the policy now uses for it.
 //   3. Change "Last updated" on the page, <lastmod> in sitemap.xml and REVIEWED below.
+//
+// It cannot see three things, so look at them by hand whenever the policy is reviewed:
+//   - tags added or switched on inside Google Tag Manager, Google Ads or Google Analytics;
+//   - the two separate sites, 3d.ray2voltsolar.com and solarsavingscalculator.ray2voltsolar.com;
+//   - what the team collects away from the website, and who it is passed to.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -19,12 +24,13 @@ const pages = ['', 'blog/', 'te/', 'share/'].flatMap(folder => fs.readdirSync(pa
 const scripts = fs.readdirSync(root).filter(name => name.endsWith('.js'));
 // What people edit: pages without the built CSS, and the scripts themselves
 const code = new Map([...pages.map(name => [name, source(read(name))]), ...scripts.map(name => [name, read(name)])]);
+const styles = new Map(fs.readdirSync(root).filter(name => name.endsWith('.css')).map(name => [name, read(name)]));
 
 const main = source(read('privacy-policy.html')).match(/<main[\s\S]*<\/main>/)[0];
 const policy = main.replace(/<[^>]+>/g, ' ').replace(/&#8217;/g, '’').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 // The date and fingerprint of the text last checked against the site and the law
-const REVIEWED = { date: '24 December 2026', text: 'PENDING' };
+const REVIEWED = { date: '24 December 2026', text: '0ef83747ee76' };
 
 // Field on a form -> words in the policy that cover it
 const FIELDS = {
@@ -39,7 +45,7 @@ const FIELDS = {
     'Daytime Electricity Use': 'daytime power use', 'Roof Type': 'roof details', 'Roof Availability': 'roof details', 'Available Roof Space': 'roof details',
     'Requirement[]': 'what you need, when', 'Readiness Timeline': 'what you need, when', 'Funding Direction': 'how you plan to pay',
     // Bill, quote check, power audit, service, tenders
-    'Sending Bill By': 'How you will send the bill or quote', 'Sending Quote By': 'How you will send the bill or quote', 'Quote For': 'what you need solar for',
+    'Sending Bill By': 'How you will send the bill or quote', 'Sending Quote By': 'How you will send the bill or quote', 'Quote For': 'what the quote is for',
     'System Size Quoted': 'the size you were quoted', 'Preferred Date': 'the date and branch you prefer', 'Nearest Branch': 'the date and branch you prefer',
     'Issue Type': 'The problem', 'System Size': 'your system size', 'RayCare Plan': 'your RayCare plan',
     'Organisation': 'Your organisation or business and its type', 'Organisation Type': 'Your organisation or business and its type',
@@ -54,12 +60,15 @@ const FIELDS = {
     'Recruitment contact consent': 'when you agreed to be contacted',
     // Sent with a form without being typed
     'Source Page': 'the page you were on', 'Landing Page URL': 'the first page you opened',
-    'gclid': 'Google’s click reference', 'gbraid': 'Google’s click reference', 'wbraid': 'Google’s click reference',
+    'gclid': 'the click reference from Google or Facebook', 'gbraid': 'the click reference from Google or Facebook', 'wbraid': 'the click reference from Google or Facebook',
     'utm_source': 'the campaign name', 'utm_medium': 'the campaign name', 'utm_campaign': 'the campaign name', 'utm_term': 'the campaign name', 'utm_content': 'the campaign name',
+    // The RayCare price estimate, carried to the request form in the page address
+    'capacity': 'your plant size goes with you in the page address',
     // The WhatsApp sheet
-    'for': 'go into a WhatsApp message', 'bill': 'go into a WhatsApp message', 'name': 'go into a WhatsApp message', 'town': 'go into a WhatsApp message'
+    'for': 'go to WhatsApp as a ready-written message', 'bill': 'go to WhatsApp as a ready-written message', 'name': 'go to WhatsApp as a ready-written message', 'town': 'go to WhatsApp as a ready-written message'
 };
-const NOT_PERSONAL = new Set(['access_key', 'subject', 'from_name', 'redirect', 'botcheck']);
+// The keys that run a form, and the factory/home picture switch, which is not sent
+const NOT_PERSONAL = new Set(['access_key', 'subject', 'from_name', 'redirect', 'botcheck', 'hero-view']);
 
 // Saved in the browser -> words in the policy that cover it
 const SAVED = {
@@ -79,22 +88,29 @@ function covered(list, name, where) {
     assert.ok(policy.includes(list[name]), `the policy no longer says "${list[name]}", which covers "${name}" (${where})`);
 }
 
-const formsIn = text => [...text.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/g)].map(([, tag, body]) => ({ tag, body }));
+const FORM = /<form\b([^>]*)>([\s\S]*?)<\/form>/g;
+const FIELD = /<(?:input|select|textarea)\b[^>]*>/g;
+const formsIn = text => [...text.matchAll(FORM)].map(([, tag, body]) => ({ tag, body }));
+const isCalculator = form => /data-calc=/.test(form.tag); // Calculators send nothing
 const sends = form => /web3forms|data-r2v-form/.test(form.tag);
 
 test('every detail a form asks for or sends is in the policy', () => {
     let forms = 0;
     for (const [file, text] of code) {
         for (const form of formsIn(text)) {
-            if (/data-calc=/.test(form.tag)) continue; // Calculators send nothing
+            if (isCalculator(form)) continue;
             forms++;
-            for (const [field] of form.body.matchAll(/<(?:input|select|textarea)\b[^>]*>/g)) {
-                const name = (field.match(/\bname="([^"]*)"/) || [])[1];
-                assert.ok(name, `${file}: a form field without a name: ${field.slice(0, 120)}`);
-                if (!NOT_PERSONAL.has(name)) covered(FIELDS, name, file);
+            for (const [field] of form.body.matchAll(FIELD)) {
+                assert.match(field, /\bname=/, `${file}: a form field without a name: ${field.slice(0, 120)}`);
             }
         }
-        assert.doesNotMatch(text, /<input\b[^>]*type="file"/, `${file} takes files; the policy says no form does`);
+        // Named fields anywhere, since one outside its <form> can still be sent with it
+        const rest = text.replace(FORM, (whole, tag, body) => isCalculator({ tag }) ? '' : whole);
+        for (const [field] of rest.matchAll(FIELD)) {
+            const [, , name] = field.match(/\bname=(["'])(.*?)\1/) || [];
+            if (name && !name.includes('${') && !NOT_PERSONAL.has(name)) covered(FIELDS, name, file);
+        }
+        assert.doesNotMatch(text, /type\s*=\s*["']?file\b/, `${file} takes files; the policy says no form does`);
     }
     assert.ok(forms >= 16, `only ${forms} forms found`);
 });
@@ -102,10 +118,14 @@ test('every detail a form asks for or sends is in the policy', () => {
 test('what scripts add to a form is in the policy', () => {
     const added = new Set();
     for (const file of ['script.js', 'careers.js']) {
-        for (const [, name] of code.get(file).matchAll(/payload\[?['.]([\w ]+)'?\]?\s*=/g)) added.add(name.trim());
-        for (const [name] of code.get(file).matchAll(/\b(utm_\w+|gclid|gbraid|wbraid|fbclid)\b/g)) added.add(name);
+        const text = code.get(file);
+        for (const [, name] of text.matchAll(/payload(?:\.|\[["'])([\w ]+?)(?:["']\])?\s*=(?!=)/g)) added.add(name);
+        for (const [, name] of text.matchAll(/payload\[(\w+(?:\[0\]\.name)?)\]\s*=(?!=)/g)) assert.match(name, /^(key|boxes\[0\]\.name)$/, `${file} adds a value this test cannot name: ${name}`);
+        const [, tags] = text.match(/\[([^\]]*'utm_source'[^\]]*)\]/); // The list of ad and campaign tags
+        for (const [, name] of tags.matchAll(/["'](\w+)["']/g)) added.add(name);
+        assert.doesNotMatch(text, /Object\.assign\(\s*payload|formData\.(?:append|set)\(|addEventListener\(\s*["']formdata/, `${file} adds to a form in a way this test cannot read`);
     }
-    const LIST = { ...FIELDS, 'Page URL': 'the page you were on', 'form_id': 'the page you were on', 'Consent recorded at': 'records when you agreed', 'fbclid': 'the campaign name' };
+    const LIST = { ...FIELDS, 'Page URL': 'the page you were on', 'form_id': 'the page you were on', 'Consent recorded at': 'records when you agreed', 'fbclid': 'the click reference from Google or Facebook' };
     for (const name of added) if (!NOT_PERSONAL.has(name)) covered(LIST, name, 'a script');
     assert.ok(added.has('Page URL') && added.has('gclid') && added.has('Consent recorded at'));
 });
@@ -117,6 +137,10 @@ test('everything saved in the browser is in the policy, and our code sets no coo
         for (const [, name] of text.matchAll(/(?:local|session)Storage\.setItem\(\s*'([^']+)'/g)) found.add(name);
         for (const [, name] of text.matchAll(/\b[A-Z]+_KEY\s*=\s*'([^']+)'/g)) found.add(name);
         for (const [, name] of text.matchAll(/'(r2v-\w+-\d+)'/g)) found.add(name);
+        // Read by the page, or through script.js's own helper: every name must be a quoted one or a *_KEY
+        for (const [, arg] of text.matchAll(/\bwriteStore\(\s*([^,]+),/g)) assert.match(arg, /_KEY$|^key$/, `${file} saves under a name this test cannot read: ${arg}`);
+        assert.doesNotMatch(text, /(?:local|session)Storage(?:\[|\.(?!getItem|setItem|removeItem)\w)|=\s*(?:window\.)?(?:local|session)Storage\b(?!\.)/, `${file} uses browser storage in a way this test cannot read`);
+        if (file !== 'sw.js') assert.doesNotMatch(text, /\bcaches\./, `${file}; only sw.js keeps copies`);
         for (const [, arg] of text.matchAll(/(?:local|session)Storage\.setItem\(\s*([^',\s]+)/g)) assert.match(arg, /_KEY$|^key$/, `${file} saves under a name this test cannot read: ${arg}`);
     }
     for (const name of found) if (!TEST_ONLY.has(name)) covered(SAVED, name, 'the site');
@@ -134,7 +158,13 @@ test('pages load from, and send to, only the companies the policy names', () => 
             ...[...text.matchAll(/url\(["']?https?:\/\/([^/"')]+)/g)]
         ].map(match => match[1]).filter(host => host !== 'ray2voltsolar.com');
         for (const host of hosts) if (host !== 'wa.me') covered(SERVICES, host, file);
+        // In a script, any other address at all: wa.me opens a chat, w3.org is the name of the SVG format
+        if (file.endsWith('.js')) for (const [, host] of text.matchAll(/["'`(](?:https?|wss?)?:?\/\/([\w.-]+\.[a-z]{2,})/g)) {
+            if (!['wa.me', 'www.w3.org', 'ray2voltsolar.com'].includes(host)) covered(SERVICES, host, file);
+        }
+        assert.doesNotMatch(text, /<(?:script|img|iframe|video|audio|embed|object)\b[^>]*\b(?:src|data)=(?:'|"\/\/|[^"'\s>])/, `${file}: write src="…" in full, so this test can read it`);
     }
+    for (const [file, text] of styles) assert.doesNotMatch(text, /(?:url\(\s*["']?|@import\s*["'])(?:https?:)?\/\//, `${file} loads something from another company`);
     for (const word of ['Google Analytics', 'Google Ads', 'GitHub', 'WhatsApp', '3d.ray2voltsolar.com', 'solarsavingscalculator.ray2voltsolar.com']) assert.ok(policy.includes(word), word);
     // The tag can pass scrambled contact details to Google: the policy says so, with Google's own page
     assert.match(policy, /scrambled code \(a SHA-256 hash\)/);
@@ -149,7 +179,7 @@ test('every form that sends details links to the policy and promises no more tha
 });
 
 test('the policy has the parts Indian law asks for, and no unfinished ones', () => {
-    for (const part of ['What our forms ask for', 'How we use your details', 'Who receives your details', 'How long we keep them', 'How we protect them', 'What you can ask us to do', 'within one month', 'Under 18s', 'Ray2Volt Solar Private Limited', 'sales@ray2voltsolar.com']) {
+    for (const part of ['What our forms ask for', 'How we use your details', 'Who receives your details', 'How long we keep your details', 'How we protect your details', 'What you can ask us to do', 'within one month', 'Under 18s', 'Ray2Volt Solar Private Limited', 'sales@ray2voltsolar.com']) {
         assert.ok(policy.includes(part), part);
     }
     assert.doesNotMatch(policy, /to confirm|\[|\bTBC\b|TODO|lorem/i);

@@ -515,8 +515,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 e.preventDefault();
                 // Lay out the sections in between first, so the jump lands true
                 document.documentElement.classList.add('all-laid-out');
-                const headerHeight = header ? header.offsetHeight : 0;
-                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                // Stop clear of the fixed bar, or at the gap the section asks for if that is larger
+                const bar = header ? header.getBoundingClientRect().bottom + 16 : 0;
+                const gap = Math.max(bar, parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - gap;
 
                 window.scrollTo({
                     top: targetPosition,
