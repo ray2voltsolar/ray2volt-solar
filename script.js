@@ -470,7 +470,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '<div class="form-group"><label for="qs-name">Your name *</label><input type="text" id="qs-name" name="Name" class="form-control" autocomplete="name" enterkeyhint="next" required data-error="Please enter your name."></div>' +
             '<div class="form-group"><label for="qs-phone">Phone number *</label><input type="tel" id="qs-phone" name="Phone Number" class="form-control" autocomplete="tel" inputmode="tel" enterkeyhint="send" required data-error="Please enter a 10-digit mobile number."></div>' +
             '<button type="submit" class="btn btn-primary btn-lg btn-block">Get my free quote</button>' +
-            '<p class="form-note mb-0">We use these details only to reply to you. <a class="text-link" href="' + base + 'privacy-policy.html">Privacy policy</a></p></form>' +
+            '<p class="form-note mb-0">We use these details to reply to you. Our <a class="text-link" href="' + base + 'privacy-policy.html">privacy policy</a> explains the rest.</p></form>' +
             '<div class="form-success" data-success-for="quick-quote" tabindex="-1" hidden><h3>Thank you, we have your details</h3><p>We\'ll call you on the number you gave. Send your electricity bill on WhatsApp and we can size your plant faster.</p>' +
             '<a class="btn btn-wa" data-wa-direct href="https://wa.me/919666068140?text=Hi%20Ray2Volt%20Solar%2C%20here%20is%20my%20electricity%20bill." target="_blank" rel="noopener">Send the bill on WhatsApp</a></div>';
         document.body.append(sheet);

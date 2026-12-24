@@ -27,4 +27,6 @@ and Tag Manager loads after the page has opened.
 
 - Facts, warranty terms and wording: `blog/_SPEC.md`, section 5. Infographics: `_infographics/README.md`.
 - `visual.css` loads last and holds the one scale for headings, buttons and corners.
+- Privacy: a new form field, saved item or outside service must be covered in `privacy-policy.html`, with a new
+  "Last updated" date. `node --test tests/privacy.test.cjs` fails until it is, and says what to change.
 - Run all tests before publishing: `for f in tests/*.cjs; do node --test $f; done`

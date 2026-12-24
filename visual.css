@@ -2382,6 +2382,7 @@ html body details.ig-more > summary { font-size: 0.9375rem; }
 .field-error { display: none; margin-top: 0.375rem; font-size: 0.875rem; color: var(--h-error); }
 .has-error .field-error { display: block; }
 .claim-nav { display: flex; gap: 0.625rem; margin-top: 1rem; }
+.claim-nav .btn { width: auto; }
 .claim-nav .btn-primary { flex: 1; }
 .claim-step > .btn { margin-top: 0.5rem; }
 
