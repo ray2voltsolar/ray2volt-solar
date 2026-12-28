@@ -57,10 +57,20 @@ test('no superseded inverter warranty (7 years)', () => {
 const plain = body => body.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 const phrases = pattern => pages.flatMap(p => (plain(p.body).match(pattern) || []).map(m => `${p.file}: ${m}`));
 
-test('panel performance warranty is 25 years, never 30', () => {
-    assert.deepEqual(phrases(/\b30[- ]?(years?|yrs?)\b[- ](panel |module )?(performance|warranty|of cover)/gi), []);
-    assert.deepEqual(phrases(/performance( warranty| cover)?,? (is |of |lasts |term is )?30[- ]?(years?|yrs?)/gi), []);
-    assert.deepEqual(phrases(/warrant[^.]{0,60}\byear[- ]30\b/gi), []);
+test('panel performance warranty is 30 years, never 25', () => {
+    assert.deepEqual(phrases(/(?<!to )\b25[- ]?(years?|yrs?)\b[- ](on (the )?)?(panel |module )?(performance|warranty|of cover|promise)/gi), []);
+    assert.deepEqual(phrases(/(performance|power output)( warranty| cover)?,? (is |of |lasts |term is )?25[- ]?(years?|yrs?)/gi), []);
+    assert.deepEqual(phrases(/warrant[^.]{0,60}\byear[- ]25\b/gi), []);
+    assert.deepEqual(phrases(/\byear[- ]25\b[^.]{0,60}warrant/gi), []);
+    assert.deepEqual(phrases(/\byears? \d+ to 25\b[^.]{0,60}(performance|warrant)/gi), []);
+    assert.deepEqual(phrases(/\b(89\.4|84\.8)(%| percent)/gi), []);
+});
+
+test('the panel warranty is shown as 30 years where the terms are listed', () => {
+    for (const file of ['index.html', 'warranty.html', 'commercial.html', 'residential.html']) {
+        const page = pages.find(p => p.file === file);
+        assert.match(plain(page.body), /30[- ](years?|yrs?)/i, file);
+    }
 });
 
 test('panel product warranty is 10 years, never 12', () => {
