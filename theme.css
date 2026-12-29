@@ -1077,7 +1077,7 @@ a.card {
     overflow: hidden;
 }
 
-.industry-card > img {
+.industry-card img {
     border-radius: 0;
 }
 
@@ -1676,11 +1676,18 @@ select.form-control option {
     .theme-toggle { width: 34px; height: 34px; }
 }
 
+/* Reserve the theme button's place before the deferred script runs. */
 @media (min-width: 769px) {
-    .nav:has(> .theme-toggle) .nav-menu { margin-left: auto; }
+    :root[data-theme]:not([data-theme-fixed]) .nav .nav-menu { margin-left: auto; }
+    :root[data-theme]:not([data-theme-fixed]) .nav:not(:has(> .theme-toggle))::after {
+        content: "";
+        flex: none;
+        width: calc(40px + 0.5rem);
+    }
 }
 
 @media (min-width: 769px) and (max-width: 1180px) {
+    :root[data-theme]:not([data-theme-fixed]) .nav:not(:has(> .theme-toggle))::after { width: calc(36px + 0.25rem); }
     .theme-toggle { width: 36px; height: 36px; margin-left: 0.25rem; }
 }
 

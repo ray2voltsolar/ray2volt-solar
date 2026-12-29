@@ -494,19 +494,27 @@
         return {
             // Load one picture and fade it in over the last
             photo(name, instant) {
-                const src = FOLDER + name + (host.clientWidth * (window.devicePixelRatio || 1) > 760 ? '' : '-640') + '.webp';
+                // Match the rendered canvas, which already accounts for screen
+                // density. Let the browser choose one supported format before decoding.
+                const large = canvas.width > 760;
+                const src = FOLDER + name + (large ? '' : '-640') + '.webp';
                 if (photo && photo.src === src) return Promise.resolve();
+                const picture = document.createElement('picture');
+                const avif = document.createElement('source');
+                avif.type = 'image/avif';
+                avif.srcset = FOLDER + name + (large ? '-1120w' : '-640w') + '.avif';
                 const next = new Image();
                 next.alt = '';
                 next.decoding = 'async';
+                picture.append(avif, next);
                 next.src = src;
                 photo = next;
                 return next.decode().then(() => {
                     if (photo !== next) return;
-                    const old = host.querySelectorAll('img');
-                    canvas.before(next);
+                    const old = host.querySelectorAll('picture');
+                    canvas.before(picture);
                     if (!instant) next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduceMotion ? 0 : 700, easing: 'ease' });
-                    setTimeout(() => old.forEach(img => img.remove()), instant || reduceMotion ? 0 : 750);
+                    setTimeout(() => old.forEach(layer => layer.remove()), instant || reduceMotion ? 0 : 750);
                 });
             },
             show(kind, sc, peak, instant) {

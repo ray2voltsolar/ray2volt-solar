@@ -115,6 +115,10 @@ body {
     color: var(--ig-text);
 }
 
+/* Keep the image itself as the flex/grid item when the build adds AVIF. */
+.scene-picture { display: contents; }
+.scene-picture > source { display: none; }
+
 /* Page heading with its scene on the right */
 .page-header > .has-art {
     display: grid;
@@ -128,7 +132,7 @@ body {
     grid-column: 1;
 }
 
-.has-art > .page-art {
+.has-art .page-art {
     grid-column: 2;
     grid-row: 1 / span 12;
     align-self: center;
@@ -151,7 +155,7 @@ body {
     box-shadow: 0 30px 60px -38px rgba(18, 38, 63, 0.5);
 }
 
-.has-art > .page-art { max-width: 560px; }
+.has-art .page-art { max-width: 560px; }
 .page-header > .has-art { grid-template-rows: 1fr repeat(10, auto) 1fr; }
 .page-header > .has-art > .breadcrumb { align-self: end; }
 
@@ -165,7 +169,7 @@ body {
         grid-template-rows: none;
     }
 
-    .has-art > .page-art {
+    .has-art .page-art {
         grid-column: 1;
         grid-row: auto;
         max-width: none;
@@ -262,6 +266,11 @@ body {
     content: "";
     position: absolute;
     background: url("images/r3d/cta.webp") center / cover no-repeat;
+    background-image: image-set(
+        url("images/r3d/cta-640w.avif") type("image/avif") 1x,
+        url("images/r3d/cta-960w.avif") type("image/avif") 2x,
+        url("images/r3d/cta.webp") type("image/webp") 1x
+    );
 }
 
 @media (min-width: 861px) {
@@ -695,8 +704,8 @@ a.ig-tile { transition: transform 200ms ease, border-color 200ms ease, box-shado
 a.ig-tile:hover { transform: translateY(-3px); border-color: var(--ig-sun); box-shadow: 0 18px 32px -20px rgba(18, 48, 90, 0.5); }
 
 /* Tiles led by a scene (sectors, choices) */
-.ig-tile:has(> .ig-tile__art) { overflow: hidden; }
-.ig-tile > .ig-tile__art { display: block; justify-self: stretch; width: calc(100% + 2.25rem); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin: -1.125rem -1.125rem 0.625rem; border-radius: 0; background: var(--ig-soft); }
+.ig-tile:has(.ig-tile__art) { overflow: hidden; }
+.ig-tile .ig-tile__art { display: block; justify-self: stretch; width: calc(100% + 2.25rem); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin: -1.125rem -1.125rem 0.625rem; border-radius: 0; background: var(--ig-soft); }
 
 .ig .ig-steps,
 .ig-steps {
@@ -1676,7 +1685,7 @@ body :is(.simple-quote-section, .thank-you-section, .ci-thank-you-section, .clai
     .biz .ig-donut > div:first-child { flex-basis: 180px; }
     .biz .section > .container > .swipe:last-child { margin-bottom: -1rem; }
     .biz .container > :is(.swipe, .ig-tiles:has(.ig-tile__art)) + * { margin-top: 0.25rem; }
-    .biz :is(.swipe, .branch-grid, .ig-tiles:has(> .ig-tile > .ig-tile__art)) { padding-inline: calc(50vw - 50%); scroll-padding-inline: var(--container-padding); }
+    .biz :is(.swipe, .branch-grid, .ig-tiles:has(> .ig-tile .ig-tile__art)) { padding-inline: calc(50vw - 50%); scroll-padding-inline: var(--container-padding); }
     .biz .is-repeat .ig-scene:not(:has(.ig-pin)) { display: none; }
     .biz .is-repeat .ig-scene:not(:has(.ig-pin)) + p { margin-top: 0; }
     .biz .ig-grid.is-4 .ig-gauge b { margin-top: -2.25rem; font-size: 1.5rem; }
@@ -2111,7 +2120,7 @@ body.blog .key-takeaways h2 { color: var(--ig-sun-ink) !important; letter-spacin
 
     /* Rows of cards swipe sideways, with the next card peeking in */
     .home-segments, .home-pay, .home-guides, .swipe,
-    .ig-tiles:has(> .ig-tile > .ig-tile__art),
+    .ig-tiles:has(> .ig-tile .ig-tile__art),
     .related-grid {
         display: flex;
         gap: 0.875rem;
@@ -2125,10 +2134,10 @@ body.blog .key-takeaways h2 { color: var(--ig-sun-ink) !important; letter-spacin
     }
 
     :is(.home-segments, .home-pay, .home-guides, .swipe, .related-grid)::-webkit-scrollbar,
-    .ig-tiles:has(> .ig-tile > .ig-tile__art)::-webkit-scrollbar { display: none; }
+    .ig-tiles:has(> .ig-tile .ig-tile__art)::-webkit-scrollbar { display: none; }
 
     :is(.home-segments, .home-pay, .home-guides, .swipe, .related-grid) > *,
-    .ig-tiles:has(> .ig-tile > .ig-tile__art) > * {
+    .ig-tiles:has(> .ig-tile .ig-tile__art) > * {
         flex: 0 0 min(82%, 320px);
         scroll-snap-align: start;
         margin: 0;
@@ -2190,8 +2199,10 @@ body.blog .callout[class] { border: 1px solid var(--ig-line); border-radius: 14p
 .home-hero__visual:has(.hero-pick) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.875rem 1rem; align-content: center; }
 .hero-pick { position: relative; grid-column: 1 / -1; min-width: 0; }
 .hero-pick > input { position: absolute; bottom: 0.75rem; left: 0.75rem; width: 1px; height: 1px; margin: 0; opacity: 0; }
-.hero-pick > img { display: block; width: 100%; height: auto; }
+.hero-pick img { display: block; width: 100%; height: auto; }
 #hero-factory:checked ~ .hero-pick__home,
+#hero-factory:checked ~ picture .hero-pick__home,
+#hero-home:checked ~ picture .hero-pick__factory,
 #hero-home:checked ~ .hero-pick__factory { display: none; }
 .hero-pick__tabs { position: absolute; z-index: 2; bottom: 0.75rem; left: 0.75rem; display: flex; padding: 2px; border-radius: 99px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22); }
 .hero-pick__tabs label { position: relative; margin: 0; padding: 0.3125rem 0.6875rem; border-radius: 99px; font: 600 0.75rem/1.25 var(--font-heading); color: #55616F; cursor: pointer; }
@@ -2416,6 +2427,14 @@ html body details.ig-more > summary { font-size: 0.9375rem; }
 
 /* Sections below the first screens are laid out only as they come near */
 html:not(.all-laid-out) :is(.section:nth-of-type(n + 4), .post-body > :is(.ig, .ig-grid, .ig-tiles, .table-wrap, .faq-list):nth-child(n + 8)) { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+/* Long technical guides have thousands of MathML and SVG nodes. Avoid
+   typesetting distant equations before Quick read folds them away. */
+@media screen {
+    html:not(.all-laid-out) .post-body > :is(.equation, .qr-extra, p:has(math), ul:has(math), ol:has(math)):nth-child(n + 8) {
+        content-visibility: auto;
+        contain-intrinsic-block-size: auto 120px;
+    }
+}
 html.all-laid-out * { content-visibility: visible; }
 
 /* Telugu letters stand taller, so its headings need more room between lines */

@@ -144,6 +144,7 @@
             let leadsOn = false;
             let afterEquation = false;
             const extra = [];
+            let words = 0;
             part.items.forEach(function (el) {
                 const count = wordsIn(el);
                 total += count;
@@ -158,10 +159,9 @@
                 leadsOn = keep && (isEquation ? /:\s*$/.test(el.textContent)
                     : el.matches('p') && !/[.!?)"'\u201d\u2019]\s*$/.test(el.textContent));
                 if (keep) kept += count;
-                else extra.push(el);
+                else { extra.push(el); words += count; }
             });
             // A heading or two with nothing under it is not worth a button
-            const words = extra.reduce(function (sum, el) { return sum + wordsIn(el); }, 0);
             if (words < FOLD_MIN_WORDS) {
                 kept += words;
                 return;

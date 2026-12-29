@@ -12,6 +12,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { pictures } from './pictures.mjs';
 import { PurgeCSS } from 'purgecss';
 import { transformSync as minify } from 'esbuild';
 
@@ -48,47 +49,30 @@ const styles = file => cssText[file] ??= read(file)
     .replace(/url\((['"]?)(?!data:|#|\/|https?:)([^'")]+)\1\)/g, 'url(/$2)');
 
 async function pageCss(files, html, scripts) {
-    const [{ css }] = await new PurgeCSS().purge({
+    // Extract selectors from markup and executable code only.
+    // A link to blog.html used to include blog-only styles on every page.
+    const markup = html.replace(/<!--[^]*?-->|<script type="application\/ld\+json">[^]*?<\/script>/g, '')
+        .match(/<script\b[^>]*>[^]*?<\/script>|<[a-z][^>]*>/gi).join(' ')
+        .replace(/\s(?:href|src|srcset|sizes|alt|title|action)="[^"]*"/g, '');
+    // Script selectors also mention templates on which they do nothing.
+    const classes = new Set([...markup.matchAll(/\sclass="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)));
+    const templates = ['blog', 'home', 'hero', 'hero-image', 'home-hero', 'page-header', 'claim-section', 'simple-quote-section'];
+    // SVG fill/stroke attributes and page-specific styles also use CSS tokens.
+    const purge = new PurgeCSS();
+    purge.variablesStructure.addVariableUsageInProperties(html.matchAll(/var\(\s*(--[\w-]+)/g));
+    const dynamic = [/^data-theme$/, /^is-/, /^has-/, /^no-/];
+    if (scripts.includes('energy-flow.js')) dynamic.push(/^ef-/);
+    if (scripts.includes('bill-story.js')) dynamic.push(/^bs-/);
+    const [{ css }] = await purge.purge({
         css: [{ raw: files.map(styles).join('\n') }],
-        content: [{ raw: html, extension: 'html' }, ...scripts.map(name => ({ raw: read(name), extension: 'js' }))],
+        content: [{ raw: markup, extension: 'html' }, ...scripts.map(name => ({ raw: read(name), extension: 'js' }))],
         defaultExtractor: text => text.match(/[\w-]+/g) || [],
         // Classes put together in script, such as 'ef-' + name
-        safelist: { greedy: [/data-theme/], standard: [/^ef-/, /^bs-/, /^is-/, /^has-/, /^no-/] },
-        fontFace: false, keyframes: false, variables: false
+        safelist: { standard: dynamic },
+        blocklist: templates.filter(name => !classes.has(name)),
+        fontFace: false, keyframes: true, variables: true
     });
     return minify(css, { loader: 'css', minify: true, charset: 'utf8', legalComments: 'none' }).code.trim();
-}
-
-// ── Pictures ─────────────────────────────────────────────────
-// Offer the in-between size, and let sharp phone screens take a picture of
-// about 2.3 dots a pixel: a larger one looks the same and takes twice as long
-const PHONE = '(max-width: 860px) and (min-resolution: 2.5dppx) ';
-function pictures(html) {
-    const sizes = (tag, width) => tag.replace(/(sizes|imagesizes)="(?!\(max-width: 860px\) and)([^"]*9[0-9]vw|[^"]*100vw)([^"]*)"/, `$1="${PHONE}${width}, $2$3"`);
-    return html.replace(/<(?:img|source|link)\b[^>]*(?:srcset|imagesrcset)="[^"]*"[^>]*>/g, tag => {
-        if (/images\/r3d\//.test(tag)) {
-            return sizes(tag.replace(/(?<=[\s"])([^\s"]*images\/r3d\/[\w-]+)-640\.webp 640w, (?!\1-828)/, '$1-640.webp 640w, $1-828.webp 828w, '), '62vw');
-        }
-        if (/images\/blog\//.test(tag)) {
-            const card = /, 400px"/.test(tag);
-            return sizes(tag.replace(/="((?:\.\.\/)?images\/blog\/[\w-]+)-800w\.webp 800w/, '="$1-640w.webp 640w, $1-800w.webp 800w'), card ? '48vw' : '62vw');
-        }
-        return tag;
-    });
-}
-
-// Start the picture at the top of the page before anything else asks for it.
-// It is always the first one marked fetchpriority="high" in the body.
-function firstPicture(html) {
-    html = html.replace(/[ \t]*<link rel="preload"[^>]*\bas="image"[^>]*>\n/g, '');
-    const body = html.indexOf('<body');
-    const img = html.slice(body).match(/(?:<source type="image\/webp" ([^>]*)>\s*)?<img\b([^>]*fetchpriority="high"[^>]*)>/);
-    if (!img) return html;
-    const set = (img[1] || img[2]).match(/\bsrcset="([^"]*)"/)?.[1];
-    const sizes = (img[1] || img[2]).match(/\bsizes="([^"]*)"/)?.[1];
-    if (!set || !sizes) return html;
-    const tag = `    <link rel="preload" as="image" type="image/webp" imagesrcset="${set}" imagesizes="${sizes}" fetchpriority="high">\n`;
-    return html.replace(/^[ \t]*<link rel="stylesheet"/m, () => tag + '    <link rel="stylesheet"');
 }
 
 // ── Pages ────────────────────────────────────────────────────
@@ -97,13 +81,25 @@ const pages = ['', 'blog/', 'te/', 'share/'].flatMap(folder => fs.readdirSync(pa
 
 async function build(page) {
     const built = read(page);
-    let html = firstPicture(pictures(source(built)));
-    const up = page.includes('/') ? '../' : '';
+    let html = pictures(source(built), page, root);
     const links = [...html.matchAll(/^[ \t]*<link rel="stylesheet" href="([^"?:]+\.css)">\n/gm)];
     const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="(?:\.\.\/)?([\w-]+\.js)"/g)].map(match => match[1]);
 
     html = html.replace(/(<script\b[^>]*\bsrc=")((?:\.\.\/)?)([\w-]+\.js)"/g,
         (all, start, folder, name) => `${start}${folder}min/${name}?v=${script(name)}"`);
+
+    // Some forms read campaign data from inline code and need synchronous
+    // scripts. Start those requests early without moving their execution.
+    const blocking = [...html.matchAll(/<script src="((?:\.\.\/)?min\/[\w-]+\.js\?v=[\w-]+)"><\/script>/g)];
+    if (blocking.length) {
+        const hints = blocking.map(([, src]) => `    <link rel="preload" as="script" href="${src}" data-built>\n`).join('');
+        html = html.replace(/^[ \t]*<link rel="stylesheet"/m, match => hints + match);
+    }
+
+    // Template scripts are inert until their widget approaches the viewport.
+    // Keep them in the script list above for both versioning and CSS extraction.
+    html = html.replace(/<script src="min\/(energy-flow|bill-story)\.js\?v=[\w-]+" defer><\/script>/g,
+        '<template data-widget="$1">$&</template>');
 
     if (links.length) {
         const css = await pageCss(links.map(link => path.posix.normalize(path.posix.join(path.posix.dirname(page), link[1]))),

@@ -1133,7 +1133,7 @@ form .form-control:hover {
     flex-direction: column;
 }
 
-.industry-card>img {
+.industry-card img {
     width: 100%;
     height: 180px;
     object-fit: cover;

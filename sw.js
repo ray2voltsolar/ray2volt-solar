@@ -12,6 +12,20 @@ const PICTURES = 'r2v-pictures-1';
 const LIMIT = { [PAGES]: 60, [FILES]: 40, [PICTURES]: 90 };
 const DAY = 864e5;
 
+// A tap, a browser prerender and a menu warm-up can all ask for the same
+// document. Keep one live response until its copy has reached Cache Storage.
+const warming = new Map();
+function warm(key) {
+    if (warming.has(key)) return warming.get(key).saved;
+    // Use the browser's HTTP cache, especially for the page already on screen.
+    const response = fetch(key, { priority: 'low' });
+    const saved = response.then(result => {
+        if (good(result)) return store(PAGES, key, result.clone());
+    }).catch(() => {}).finally(() => warming.delete(key));
+    warming.set(key, { response, saved });
+    return saved;
+}
+
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => event.waitUntil((async () => {
     for (const name of await caches.keys()) if (name.startsWith('r2v-') && !LIMIT[name]) await caches.delete(name);
@@ -35,10 +49,10 @@ async function refresh(key, had) {
     if (response.status === 404 || response.status === 410) await (await caches.open(PAGES)).delete(key);
     if (!good(response)) return false;
     const tag = response.headers.get('etag');
-    if (had && tag && tag === had.headers.get('etag')) return false;
-    const [now, before] = await Promise.all([response.clone().text(), had ? had.text() : '']);
+    if (tag && tag === had.headers.get('etag')) return false;
+    const [now, before] = await Promise.all([response.clone().text(), had.text()]);
     await store(PAGES, key, response);
-    return Boolean(had) && now !== before;
+    return now !== before;
 }
 
 async function page(event, url) {
@@ -46,6 +60,11 @@ async function page(event, url) {
     const key = url.origin + url.pathname;
     const had = await caches.match(key, { cacheName: PAGES });
     if (!had) {
+        const pending = warming.get(key);
+        if (pending) {
+            const result = await pending.response;
+            if (good(result)) return result.clone();
+        }
         const response = await fetch(event.request);
         if (good(response)) event.waitUntil(store(PAGES, key, response.clone()));
         return response;
@@ -62,7 +81,7 @@ async function page(event, url) {
 // Which box a request belongs in: scripts and fonts, pictures, or none
 function box(url) {
     if ((url.pathname.startsWith('/min/') && url.search) || /^\/fonts\/.*\.woff2$/.test(url.pathname)) return FILES;
-    return /^\/images\/.*\.(webp|svg|png|jpe?g)$/.test(url.pathname) ? PICTURES : '';
+    return /^\/images\/.*\.(avif|webp|svg|png|jpe?g)$/.test(url.pathname) ? PICTURES : '';
 }
 
 async function file(event, name, oldest) {
@@ -84,29 +103,37 @@ self.addEventListener('fetch', event => {
     let answer;
     if (request.mode === 'navigate') {
         if (isPage(url)) answer = page(event, url);
-    } else if (box(url)) {
-        answer = file(event, box(url), box(url) === FILES ? Infinity : DAY);
+    } else {
+        const name = box(url);
+        if (name) answer = file(event, name, name === FILES ? Infinity : DAY);
     }
     // Whatever goes wrong with the copies, the live site is still there
     if (answer) event.respondWith(answer.catch(() => fetch(request)));
 });
 
+async function keepPages(paths) {
+    for (const path of paths.slice(0, 12)) {
+        const url = new URL(path, location.origin);
+        if (url.origin !== location.origin || !isPage(url)) continue;
+        const key = url.origin + url.pathname;
+        if (!await caches.match(key, { cacheName: PAGES })) await warm(key);
+    }
+}
+
+// On first install the worker missed the current page's requests. Copy only
+// resources already in the HTTP cache. Don't download them all over again.
+async function keepFiles(files) {
+    for (const name of new Set(files.slice(0, 40))) {
+        const url = new URL(name, location.origin);
+        url.hash = '';
+        const cache = box(url);
+        if (url.origin !== location.origin || !cache || await caches.match(url.href, { cacheName: cache })) continue;
+        const response = await fetch(url.href, { cache: 'only-if-cached', mode: 'same-origin' }).catch(() => null);
+        if (response && good(response)) await store(cache, url.href, response);
+    }
+}
+
 self.addEventListener('message', event => {
     if (!event.data || !Array.isArray(event.data.keep)) return;
-    event.waitUntil((async () => {
-        for (const path of event.data.keep.slice(0, 12)) {
-            const url = new URL(path, location.origin);
-            if (url.origin !== location.origin || !isPage(url)) continue;
-            const key = url.origin + url.pathname;
-            if (!await caches.match(key, { cacheName: PAGES })) await refresh(key).catch(() => {});
-        }
-        // Already on the device from the page that is open, so this costs no data
-        for (const name of (event.data.files || []).slice(0, 40)) {
-            const url = new URL(name, location.origin);
-            url.hash = '';
-            if (url.origin !== location.origin || !box(url) || await caches.match(url.href, { cacheName: box(url) })) continue;
-            const response = await fetch(url.href).catch(() => null);
-            if (response && good(response)) await store(box(url), url.href, response);
-        }
-    })());
+    event.waitUntil(Promise.all([keepPages(event.data.keep), keepFiles(event.data.files || [])]));
 });

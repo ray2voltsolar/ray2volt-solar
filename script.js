@@ -411,8 +411,8 @@ document.addEventListener('DOMContentLoaded', function () {
     //     forms and the footer. It replaces a page's floating button on phones.
     // ──────────────────────────────────────────────────────────
     if ('IntersectionObserver' in window &&
-        document.querySelector('.footer') &&
-        document.documentElement.lang === 'en') {
+        document.documentElement.lang === 'en' && document.querySelector('.footer') &&
+        !document.querySelector('.simple-quote-section, .claim-section')) {
         const bar = document.createElement('nav');
         const inBlog = /\/blog\//.test(location.pathname);
         const quote = document.querySelector('#business-proposal') ? '#business-proposal' : (inBlog ? '../' : '') + 'get-quote.html';
@@ -422,23 +422,21 @@ document.addEventListener('DOMContentLoaded', function () {
             '<a href="https://wa.me/919666068140" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-12.2 7.45L3 21l2.05-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>' +
             '<a class="phone-bar__main" href="' + quote + '">Get a free quote</a>';
 
-        // Pages that are themselves a quote form do not need it
-        if (!document.querySelector('.simple-quote-section, .claim-section')) {
-            document.body.append(bar);
-            const near = new Set();
-            const place = function () {
-                const show = window.scrollY > window.innerHeight * 0.7 && near.size === 0;
-                bar.classList.toggle('is-shown', show);
-                bar.inert = !show;
-            };
-            const watch = new IntersectionObserver(entries => {
-                entries.forEach(entry => near[entry.isIntersecting ? 'add' : 'delete'](entry.target));
-                place();
-            });
-            document.querySelectorAll('.footer, form').forEach(el => watch.observe(el));
-            window.addEventListener('scroll', place, { passive: true });
-            bar.inert = true;
-        }
+        document.body.append(bar);
+        const near = new Set();
+        const place = function () {
+            const show = window.scrollY > window.innerHeight * 0.7 && near.size === 0;
+            if (bar.inert === !show) return;
+            bar.classList.toggle('is-shown', show);
+            bar.inert = !show;
+        };
+        const watch = new IntersectionObserver(entries => {
+            entries.forEach(entry => near[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+            place();
+        });
+        document.querySelectorAll('.footer, form').forEach(el => watch.observe(el));
+        window.addEventListener('scroll', place, { passive: true });
+        bar.inert = true;
     }
 
     // ──────────────────────────────────────────────────────────
@@ -446,56 +444,60 @@ document.addEventListener('DOMContentLoaded', function () {
     //     place: three answers, no page change. The link still works as a
     //     link without JavaScript, or in a new tab.
     // ──────────────────────────────────────────────────────────
-    (function () {
-        const links = 'a[href$="get-quote.html"], a[href$="#business-proposal"], a[data-quote]';
-        if (!window.HTMLDialogElement || document.documentElement.lang !== 'en' ||
-            !document.querySelector(links) || document.getElementById('quote-form')) return;
+    const quoteLinks = 'a[href$="get-quote.html"], a[href$="#business-proposal"], a[data-quote]';
+    const inlineQuote = window.HTMLDialogElement && document.documentElement.lang === 'en' &&
+        !document.getElementById('quote-form') && document.querySelector(quoteLinks);
+    if (inlineQuote) {
+        let sheet;
+        function buildQuote() {
+            sheet = document.createElement('dialog');
+            const base = /\/blog\//.test(location.pathname) ? '../' : '';
+            const choice = (value, label) => '<label><input type="radio" name="Solar For" value="' + value + '" required data-error="Please choose where you need solar."><span>' + label + '</span></label>';
+            sheet.className = 'quote-sheet';
+            sheet.setAttribute('aria-labelledby', 'qs-title');
+            sheet.innerHTML =
+                '<div class="quote-sheet__head"><h2 id="qs-title" tabindex="-1" autofocus>Get a free quote</h2>' +
+                '<button type="button" class="quote-sheet__close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+                '<form class="form-stack" data-r2v-form="quick-quote" novalidate>' +
+                '<input type="hidden" name="access_key" value="b3d2b2c1-4237-4de1-8879-9048dfa1beb8">' +
+                '<input type="hidden" name="subject" value="New Quote Request - Ray2Volt Solar">' +
+                '<input type="hidden" name="from_name" value="Ray2Volt Solar Website">' +
+                '<input type="hidden" name="Source Page" value="Quick quote">' +
+                '<input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" hidden>' +
+                '<fieldset class="form-group pick"><legend>Solar for *</legend><div class="pick__row">' +
+                choice('Business or institution', 'Business') + choice('Factory or industrial unit', 'Factory') + choice('Home', 'Home') + '</div></fieldset>' +
+                '<div class="form-group"><label for="qs-name">Your name *</label><input type="text" id="qs-name" name="Name" class="form-control" autocomplete="name" enterkeyhint="next" required data-error="Please enter your name."></div>' +
+                '<div class="form-group"><label for="qs-phone">Phone number *</label><input type="tel" id="qs-phone" name="Phone Number" class="form-control" autocomplete="tel" inputmode="tel" enterkeyhint="send" required data-error="Please enter a 10-digit mobile number."></div>' +
+                '<button type="submit" class="btn btn-primary btn-lg btn-block">Get my free quote</button>' +
+                '<p class="form-note mb-0">We use these details to reply to you. Our <a class="text-link" href="' + base + 'privacy-policy.html">privacy policy</a> explains the rest.</p></form>' +
+                '<div class="form-success" data-success-for="quick-quote" tabindex="-1" hidden><h3>Thank you, we have your details</h3><p>We\'ll call you on the number you gave. Send your electricity bill on WhatsApp and we can size your plant faster.</p>' +
+                '<a class="btn btn-wa" data-wa-direct href="https://wa.me/919666068140?text=Hi%20Ray2Volt%20Solar%2C%20here%20is%20my%20electricity%20bill." target="_blank" rel="noopener">Send the bill on WhatsApp</a></div>';
+            document.body.append(sheet);
+            setupForm(sheet.querySelector('form'));
+            sheet.querySelector('.quote-sheet__close').addEventListener('click', () => sheet.close());
+            sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
 
-        const sheet = document.createElement('dialog');
-        const base = /\/blog\//.test(location.pathname) ? '../' : '';
-        const choice = (value, label) => '<label><input type="radio" name="Solar For" value="' + value + '" required data-error="Please choose where you need solar."><span>' + label + '</span></label>';
-        sheet.className = 'quote-sheet';
-        sheet.setAttribute('aria-labelledby', 'qs-title');
-        sheet.innerHTML =
-            '<div class="quote-sheet__head"><h2 id="qs-title" tabindex="-1" autofocus>Get a free quote</h2>' +
-            '<button type="button" class="quote-sheet__close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
-            '<form class="form-stack" data-r2v-form="quick-quote" novalidate>' +
-            '<input type="hidden" name="access_key" value="b3d2b2c1-4237-4de1-8879-9048dfa1beb8">' +
-            '<input type="hidden" name="subject" value="New Quote Request - Ray2Volt Solar">' +
-            '<input type="hidden" name="from_name" value="Ray2Volt Solar Website">' +
-            '<input type="hidden" name="Source Page" value="Quick quote">' +
-            '<input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" hidden>' +
-            '<fieldset class="form-group pick"><legend>Solar for *</legend><div class="pick__row">' +
-            choice('Business or institution', 'Business') + choice('Factory or industrial unit', 'Factory') + choice('Home', 'Home') + '</div></fieldset>' +
-            '<div class="form-group"><label for="qs-name">Your name *</label><input type="text" id="qs-name" name="Name" class="form-control" autocomplete="name" enterkeyhint="next" required data-error="Please enter your name."></div>' +
-            '<div class="form-group"><label for="qs-phone">Phone number *</label><input type="tel" id="qs-phone" name="Phone Number" class="form-control" autocomplete="tel" inputmode="tel" enterkeyhint="send" required data-error="Please enter a 10-digit mobile number."></div>' +
-            '<button type="submit" class="btn btn-primary btn-lg btn-block">Get my free quote</button>' +
-            '<p class="form-note mb-0">We use these details to reply to you. Our <a class="text-link" href="' + base + 'privacy-policy.html">privacy policy</a> explains the rest.</p></form>' +
-            '<div class="form-success" data-success-for="quick-quote" tabindex="-1" hidden><h3>Thank you, we have your details</h3><p>We\'ll call you on the number you gave. Send your electricity bill on WhatsApp and we can size your plant faster.</p>' +
-            '<a class="btn btn-wa" data-wa-direct href="https://wa.me/919666068140?text=Hi%20Ray2Volt%20Solar%2C%20here%20is%20my%20electricity%20bill." target="_blank" rel="noopener">Send the bill on WhatsApp</a></div>';
-        document.body.append(sheet);
+            // Phones: keep the sheet above the on-screen keyboard
+            const view = window.visualViewport;
+            if (view) {
+                const lift = () => sheet.style.setProperty('--keyboard', Math.max(0, Math.round(window.innerHeight - view.height - view.offsetTop)) + 'px');
+                view.addEventListener('resize', lift);
+                view.addEventListener('scroll', lift);
+            }
+        }
 
         document.addEventListener('click', function (e) {
-            const link = e.target.closest && e.target.closest(links);
+            const link = e.target.closest && e.target.closest(quoteLinks);
             if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
             e.preventDefault();
             e.stopPropagation();
+            if (!sheet) buildQuote();
             sheet.querySelector('[name="Source Page"]').value = 'Quick quote - ' + (location.pathname.split('/').pop() || 'index.html');
             const pick = /^residential/.test(location.pathname.split('/').pop()) && sheet.querySelector('[value="Home"]');
             if (pick && !sheet.querySelector(':checked')) pick.checked = true;
             sheet.showModal();
         }, true);
-        sheet.querySelector('.quote-sheet__close').addEventListener('click', () => sheet.close());
-        sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
-
-        // Phones: keep the sheet above the on-screen keyboard
-        const view = window.visualViewport;
-        if (view) {
-            const lift = () => sheet.style.setProperty('--keyboard', Math.max(0, Math.round(window.innerHeight - view.height - view.offsetTop)) + 'px');
-            view.addEventListener('resize', lift);
-            view.addEventListener('scroll', lift);
-        }
-    })();
+    }
 
     // ──────────────────────────────────────────────────────────
     // 2. Header reference (fixed bar, no scroll effects)
@@ -815,7 +817,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    document.querySelectorAll('form[data-r2v-form]').forEach(function (form) {
+    function setupForm(form) {
         const formId = form.getAttribute('data-r2v-form');
         const fields = Array.from(form.querySelectorAll('input, select, textarea'))
             .filter(field => field.type !== 'hidden' && field.name !== 'botcheck');
@@ -889,9 +891,23 @@ document.addEventListener('DOMContentLoaded', function () {
                     );
                 });
         });
-    });
+    }
+    document.querySelectorAll('form[data-r2v-form]').forEach(setupForm);
 
     // ──────────────────────────────────────────────────────────
+    // Fetch the two interactive illustrations only near their first use.
+    // Each script handles all instances, including a direct jump to a later one.
+    document.querySelectorAll('template[data-widget]').forEach(template => {
+        const load = () => template.replaceWith(template.content.cloneNode(true));
+        if (!('IntersectionObserver' in window)) return load();
+        const near = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            near.disconnect();
+            load();
+        }, { rootMargin: '900px 0px' });
+        document.querySelectorAll('[data-' + template.dataset.widget + ']').forEach(el => near.observe(el));
+    });
+
     // 6. Infographics (visual.css): bars grow and lines draw once, when
     //     they scroll into view. Without this class they are simply there.
     // ──────────────────────────────────────────────────────────
@@ -943,7 +959,8 @@ document.addEventListener('DOMContentLoaded', function () {
         // page, so there it waits until they start back up
         const phone = window.matchMedia('(max-width: 860px)');
         let isScrollBtnVisible = false;
-        let lastY = window.scrollY;
+        // Avoid forcing layout after the header and form controls were added.
+        let lastY = 0;
         let goingUp = false;
 
         window.addEventListener('scroll', function () {
@@ -1144,17 +1161,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // A thank-you page counts an enquiry when it opens, so it never opens early
         const LEAVE = /thank-you|ray2volt-3d/;
+        // A quote link that opens here won't need a separate page.
+        const skip = '[target="_blank"], [download], [data-no-prefetch]' + (inlineQuote ? ', ' + quoteLinks : '');
         const pages = {
             source: 'document',
             where: {
                 and: [
                     { href_matches: '/*' },
                     { not: { href_matches: ['/*thank-you*', '/*ray2volt-3d*', '/*.pdf'] } },
-                    { not: { selector_matches: '[target="_blank"], [download], [data-no-prefetch]' } }
+                    { not: { selector_matches: skip } }
                 ]
             }
         };
-        if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+        const prerender = HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules');
+        if (prerender) {
             const rules = document.createElement('script');
             rules.type = 'speculationrules';
             rules.textContent = JSON.stringify({ prerender: [{ ...pages, eagerness: 'moderate' }] });
@@ -1168,11 +1188,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!wanted || !('serviceWorker' in navigator)) return;
 
         const page = a => {
+            if (a.matches(skip)) return null;
             const url = new URL(a.href, location.href);
             return url.origin === location.origin && url.pathname !== location.pathname && !LEAVE.test(url.pathname) &&
-                /(\/|\.html)$/.test(url.pathname) && a.target !== '_blank' ? url.pathname : null;
+                /(\/|\.html)$/.test(url.pathname) ? url.pathname : null;
         };
-        const keep = (paths, files) => navigator.serviceWorker.ready.then(worker => worker.active.postMessage({ keep: paths, files: files || [] }));
+        const keep = (paths, files = []) => navigator.serviceWorker.ready
+            .then(worker => worker.active.postMessage({ keep: paths, files }))
+            .catch(() => { /* storage or registration unavailable */ });
 
         let touched = false;
         ['pointerdown', 'keydown', 'scroll'].forEach(type =>
@@ -1180,21 +1203,44 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const begin = () => {
             navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(() => {
-                // This page and what it is made of, then the main menu and the header's own buttons
-                const links = [...document.querySelectorAll('.nav-menu > li > a[href], .hero a[href], .home-hero a[href], .page-header a[href]')].map(page).filter(Boolean);
-                const parts = performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.startsWith(location.origin + '/'));
-                keep([LEAVE.test(location.pathname) ? '' : location.pathname, ...new Set(links)].filter(Boolean).slice(0, 12), parts.slice(0, 40));
+                const paths = LEAVE.test(location.pathname) ? [] : [location.pathname];
+                // Leave a constrained connection free for the page being read.
+                if (link.effectiveType !== '3g' && !(link.downlink < 2)) {
+                    const links = document.querySelectorAll('.nav-menu > li > a[href], .hero a[href], .home-hero a[href], .page-header a[href]');
+                    paths.push(...[...links].map(page).filter(Boolean));
+                }
+                const parts = performance.getEntriesByType('resource').map(entry => entry.name)
+                    .filter(name => name.startsWith(location.origin + '/'));
+                keep([...new Set(paths)].slice(0, 12), parts.slice(0, 40));
             }).catch(() => { /* the site works the same without it */ });
         };
-        const later = () => (window.requestIdleCallback || setTimeout)(begin, { timeout: 4000 });
-        if (document.readyState === 'complete') later();
+        const later = () => {
+            if (window.requestIdleCallback) window.requestIdleCallback(begin, { timeout: 4000 });
+            else setTimeout(begin, 0);
+        };
+        // A speculative page must not start another round of prefetches.
+        if (document.prerendering) document.addEventListener('prerenderingchange', later, { once: true });
+        else if (document.readyState === 'complete') later();
         else window.addEventListener('load', later, { once: true });
 
-        document.addEventListener('touchstart', event => {
+        const anticipate = event => {
             const a = event.target.closest && event.target.closest('a[href]');
             const path = a && page(a);
             if (path) keep([path]);
-        }, { passive: true });
+        };
+        document.addEventListener('touchstart', anticipate, { passive: true });
+        document.addEventListener('focusin', anticipate);
+        // On browsers without native prerender, wait for the pointer to settle.
+        if (!prerender) {
+            let timer;
+            document.addEventListener('pointerover', event => {
+                if (event.pointerType !== 'mouse') return;
+                const a = event.target.closest('a[href]');
+                if (!a) return;
+                clearTimeout(timer);
+                timer = setTimeout(() => { if (a.matches(':hover')) anticipate(event); }, 90);
+            });
+        }
 
         // The page on screen came from the visitor's own copy and a newer one has
         // just arrived: show it, unless they have already begun to read or type
