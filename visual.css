@@ -2401,9 +2401,11 @@ body.blog .footer-social a { color: var(--h-muted); }
 }
 
 /* Beside a taller card, the two sides share the height */
-@container (max-width: 560px) {
-    body[class] .ig-grid > .ig > .ig-versus { grid-template-rows: 1fr auto 1fr; }
-    body[class] .ig-grid > .ig > .ig-versus > .ig-side { align-content: center; }
+@media (min-width: 861px) {
+    @container (max-width: 560px) {
+        body[class] .ig-grid > .ig > .ig-versus { grid-template-rows: 1fr auto 1fr; }
+        body[class] .ig-grid > .ig > .ig-versus > .ig-side { align-content: center; }
+    }
 }
 
 /* The readings beside the live picture fill its height */
@@ -2435,6 +2437,16 @@ figure.ig + .qr-fold > h3:first-child, .qr-fold + .qr-fold > h3:first-child { ma
 .trust-box { width: 100%; }
 .is-form ~ .section .panel > h2 { margin-bottom: 0.875rem; }
 html body :is(.band-sky, .band-sun) + .cta { padding-top: 4.5rem; }
+
+/* Offer pages line up with the header and footer, and the form starts beside the headline */
+@media (min-width: 861px) {
+    .claim-section { padding-inline: var(--container-padding); }
+    .claim-grid { max-width: calc(var(--container-max) - 2 * var(--container-padding)); align-items: start; }
+}
+
+@media (min-width: 1600px) {
+    .claim-grid { max-width: calc(1360px - 2 * var(--container-padding)); }
+}
 
 @media (min-width: 861px) {
     .has-art .page-art { justify-self: end; }
@@ -2495,6 +2507,10 @@ html[lang="te"] body :is(.ig b, .ig-vs, .ig-tile b, .ig-steps b, .ig-side > stro
 }
 
 /* Tablets: no lone tile, no half-empty row */
+@media (min-width: 701px) and (max-width: 1100px) {
+    .home-tools > .home-tool:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 @media (min-width: 641px) and (max-width: 860px) {
     .ig-tiles.k4, .ig-stats:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ig-grid > .ig .ig-callouts > .ig-plot { max-width: 24rem; margin-inline: auto; }
