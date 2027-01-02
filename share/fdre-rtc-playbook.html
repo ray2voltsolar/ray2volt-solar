@@ -212,7 +212,7 @@ h4 { font-size: var(--text-section); }
 p { margin: 0; }
 .lede { font-size: var(--text-subtitle); color: var(--color-text-muted); max-width: var(--measure); line-height: 1.45; }
 .prose { font-size: var(--text-section); line-height: 1.55; max-width: var(--measure); display: flex; flex-direction: column; gap: var(--space-3); color: var(--color-text); }
-.prose ul, .prose ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--space-1-5); }
+.prose ul, .prose ol, ul.prose, ol.prose { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--space-1-5); }
 .muted { color: var(--color-text-muted); }
 .faint { color: var(--color-text-faint); }
 .small { font-size: var(--text-small); }
@@ -321,6 +321,7 @@ tr.ex-star td { background: var(--color-accent-soft); }
 .link-btn { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-size: var(--text-small); font-weight: var(--weight-medium); color: var(--color-accent-text); cursor: pointer; }
 .link-btn:hover { text-decoration: underline; }
 #exTable td .pill { margin-top: 2px; }
+@media (max-width: 360px) { #exTable td .pill { height: auto; white-space: normal; } }
 tr.pl-b td { font-weight: var(--weight-strong); background: var(--color-bg-side); }
 tr.pl-s td { color: var(--color-text-muted); }
 tr.pl-s td:first-child { padding-left: var(--space-6); font-weight: var(--weight-regular); }
@@ -401,6 +402,7 @@ details[open] > summary { margin-bottom: var(--space-3); }
 /* Formula */
 .formula { font-family: var(--font-mono); font-size: var(--text-small); background: var(--color-fill); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); overflow-x: auto; line-height: 1.7; white-space: pre; color: var(--color-text); }
 .formula .fl { display: block; padding-left: var(--hang); text-indent: calc(-1 * var(--hang)); }
+@media (max-width: 860px) { .formula { white-space: pre-wrap; } }
 
 /* Battery gauge */
 .batt { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-small); }
@@ -633,7 +635,7 @@ input[type="range"] { touch-action: pan-y; }
   <div class="grid-3">
     <div class="card"><span class="card-title">Why developers want these contracts</span><p class="card-text">A 25-year contract with a central-government counterparty, a tariff close to double plain solar, and operating margins near 90%: once built, the plant has almost no fuel or variable cost. It behaves like a long-dated annuity, which is why pension funds, infrastructure funds and InvITs pay a premium for operating portfolios.</p></div>
     <div class="card"><span class="card-title">Where the returns come from</span><p class="card-text">Mostly from leverage. The project on its own earns around <strong id="bizPrIrr">–</strong> (project IRR). Borrowing 70–75% of the cost at about 9% lifts the owner's return to <strong id="bizEqIrr">–</strong>. On top of that: excess energy sold on the exchanges, cheaper refinancing once the plant has a track record, and selling a stake after commissioning to a buyer who accepts a lower return.</p></div>
-    <div class="card"><span class="card-title">What erodes them</span><p class="card-text">Three things, in order of size. Construction cost: on this model, every 5% of capex overrun costs about <strong id="bizCapexHit">–</strong> of equity IRR. Commissioning late: three months costs about <strong id="bizDelayHit">–</strong>. Winter penalties, if the plant is sized too lean. The first two are decided before the plant ever runs, which is why the build phase sets most of the return.</p></div>
+    <div class="card"><span class="card-title">What erodes them</span><p class="card-text">Three things. Construction cost: on this model, every 5% of capex overrun costs about <strong id="bizCapexHit">–</strong> of equity IRR. Commissioning late: three months costs about <strong id="bizDelayHit">–</strong>. Winter penalties, if the plant is sized too lean. The first two are decided before the plant ever runs, which is why the build phase sets most of the return.</p></div>
   </div>
   <div class="grid-2">
     <div class="card"><span class="card-title">The one idea to hold onto</span><p class="card-text">Sunlight and wind arrive on their own schedule. A firm contract asks for power on the buyer's schedule. The whole business is the gap between those two schedules: how much extra plant, how much storage and how much risk it takes to close it, and what that is worth to the buyer.</p></div>
@@ -686,7 +688,8 @@ input[type="range"] { touch-action: pan-y; }
     <div class="card"><span class="card-title">Renewable purchase obligation</span><p class="small muted" style="line-height:1.5">Each DISCOM must source a rising share of its energy from renewables (around 30% in 2025–26, climbing towards 43% by 2030), with separate sub-targets for wind, hydro and, under recent rules, energy storage. Missing it costs money. This obligation is the policy pull behind every renewable tender.</p></div>
   </div>
   <div class="card">
-    <div class="card-head"><div><span class="card-title">The merit order: which plants run, and what the last one costs</span><span class="card-sub">Illustrative all-India stack of dispatchable plants, cheapest first. Solar and wind are not on it because they run whenever the resource is there, at near-zero marginal cost, which pushes the stack to the right.</span></div></div>
+    <div class="card-head"><div><span class="card-title">The merit order: which plants run, and what the last one costs</span><span class="card-sub">Illustrative all-India stack of dispatchable plants, cheapest first. Solar and wind are not on it because they run whenever the resource is there, at near-zero marginal cost, which pushes the stack to the right. Width is capacity; height is cost per kWh.</span></div></div>
+    <div class="legend"><span><i class="sw" style="background:var(--c-neutral)"></i>Nuclear (far left) and coal</span><span><i class="sw" style="background:var(--c-wind)"></i>Hydro</span><span><i class="sw" style="background:var(--c-orange)"></i>Imported coal, then gas</span><span><i class="sw" style="background:var(--color-danger)"></i>Diesel and peakers</span></div>
     <div class="chart" id="merit" style="height:280px"></div>
     <p class="small muted">Plants are switched on cheapest first, like seats filled on a bus. The last plant needed sets the price for everyone in that block. At noon, once solar has taken its share, the need is small and a cheap pithead coal plant is the last one on. At 8 pm the need is large and an expensive gas or imported-coal plant is the last one on. The difference between those two prices is the whole story of firm renewables.</p>
   </div>
@@ -714,14 +717,14 @@ input[type="range"] { touch-action: pan-y; }
     <div class="card"><span class="card-title">Base, peak and ramp</span><p class="card-text"><strong>Base load</strong> is the demand that never goes away, the level at 3 am. The <strong>peak</strong> is the highest point of the day. A <strong>ramp</strong> is how fast demand, or the gap other plants must fill, rises or falls, in MW per hour. Steep ramps are hard for slow plants like coal to follow, which is the first hint of why storage will matter.</p></div>
   </div>
   <div class="card">
-    <div class="card-head"><div><span class="card-title">An all-India summer day</span><span class="card-sub">Illustrative demand in GW. Hover for the value at each hour.</span></div></div>
+    <div class="card-head"><div><span class="card-title">An all-India summer day</span><span class="card-sub">Illustrative demand in GW. Point at or tap the chart for the value at each hour.</span></div></div>
     <div class="chart" id="loadChart" style="height:280px"></div>
     <div class="grid-3">
       <div class="kpi"><span class="k-label">Night base load</span><span class="k-value" id="ldBase">–</span><span class="k-note">Around 3–4 am</span></div>
       <div class="kpi"><span class="k-label">Evening peak</span><span class="k-value" id="ldPeak">–</span><span class="k-note">Around 8–9 pm</span></div>
       <div class="kpi"><span class="k-label">Peak ÷ base</span><span class="k-value" id="ldRatio">–</span><span class="k-note">Capacity needed for only a few hours</span></div>
     </div>
-    <p class="small muted">Two humps: a morning peak as offices and industry start, and a bigger evening peak as lighting, cooking and air-conditioning overlap. The evening one is the expensive one, because the sun has set.</p>
+    <p class="small muted">Two humps: a daytime peak while offices and industry run, and a slightly bigger evening peak as lighting, cooking and air-conditioning overlap. The evening one is the expensive one, because the sun has set.</p>
   </div>
   <div class="callout info">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 5v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -922,7 +925,7 @@ input[type="range"] { touch-action: pan-y; }
   </div>
   <div class="grid-2">
     <div class="card">
-      <div><span class="card-title">Usable capacity over 25 years</span><br><span class="card-sub">LFP battery with two augmentation rounds. The contract needs the grey floor every year.</span></div>
+      <div><span class="card-title">Usable capacity over 25 years</span><br><span class="card-sub">LFP battery with two augmentation rounds. Each one tops it up when it nears the grey floor, the level the contract needs.</span></div>
       <div class="legend"><span><i class="sw line" style="background:var(--c-bess)"></i>Usable energy</span><span><i class="sw line" style="background:var(--color-text-muted)"></i>Required by sizing</span></div>
       <div class="chart" id="degChart" style="height:240px"></div>
     </div>
@@ -1634,7 +1637,7 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let uid = 0;
 function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 function txt(parent, x, y, s, attrs){ const t = el('text', Object.assign({x, y}, attrs || {}), parent); t.textContent = s; return t; }
-function makeSvg(box){ const w = Math.max(160, box.clientWidth || 600), h = box.clientHeight || 260; box.innerHTML = ''; const svg = el('svg', {width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img'}); box.appendChild(svg); return {svg, w, h}; }
+function makeSvg(box, height){ const w = Math.max(160, box.clientWidth || 600), h = height || box.clientHeight || 260; box.innerHTML = ''; const svg = el('svg', {width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img'}); box.appendChild(svg); return {svg, w, h}; }
 const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / ((d1 - d0) || 1) * (r1 - r0);
 function niceTicks(min, max, n){ n = n || 5; const span = (max - min) || 1; const s0 = span / n; const mag = Math.pow(10, Math.floor(Math.log10(s0))); const e = s0 / mag; const step = (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1) * mag; const out = []; for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(8)); return out; }
 const numberFormats = new Map();
@@ -1769,7 +1772,7 @@ function drawDuck(){
   el('circle', {cx: x(minT), cy: y(minNet), r: 4, style: 'fill:var(--color-accent);stroke:var(--color-surface);stroke-width:2'}, svg);
   txt(svg, x(minT), y(minNet) + 18, Math.round(minNet) + ' GW', {'text-anchor': 'middle', class: 't-strong'});
   $('#duckMin').textContent = Math.round(minNet) + ' GW';
-  $('#duckRamp').innerHTML = '+' + Math.round(ramp) + '<small>GW in 3 h</small>';
+  $('#duckRamp').innerHTML = '+' + Math.round(ramp) + ' GW';
   $('#duckPeak').textContent = Math.round(peak) + ' GW';
   // hover
   const cross = el('line', {y1: m.t, y2: h - m.b, style: 'stroke:var(--color-text-faint);stroke-width:1;opacity:0'}, svg);
@@ -1804,7 +1807,7 @@ function drawLoad(){
   pts.forEach(p => { if (p.d < base){ base = p.d; bT = p.t; } if (p.d > peak){ peak = p.d; pT = p.t; } if (p.t > 7 && p.t < 14 && p.d > mp){ mp = p.d; mT = p.t; } });
   const mark = (t, v, label, dy, anchor = 'middle', lx = x(t)) => { el('circle', {cx: x(t), cy: y(v), r: 4.5, style: 'fill:var(--color-accent);stroke:var(--color-surface);stroke-width:2'}, svg); txt(svg, lx, y(v) + dy, label, {'text-anchor': anchor, class: 't-strong'}); };
   const narrow = w < 520;
-  mark(bT, base, 'Base ' + Math.round(base) + ' GW', 18); mark(mT, mp, narrow ? 'Morning' : 'Morning peak', -10);
+  mark(bT, base, 'Base ' + Math.round(base) + ' GW', 18); mark(mT, mp, narrow ? 'Daytime' : 'Daytime peak', -10);
   if (narrow) mark(pT, peak, 'Peak ' + Math.round(peak) + ' GW', -10, 'end', Math.min(x(pT) + 28, w - m.r));
   else mark(pT, peak, 'Evening peak ' + Math.round(peak) + ' GW', -10);
   $('#ldBase').textContent = Math.round(base) + ' GW'; $('#ldPeak').textContent = Math.round(peak) + ' GW'; $('#ldRatio').textContent = (peak / base).toFixed(2) + '×';
@@ -1841,8 +1844,8 @@ function drawMerit(){
   yAxis(svg, y, [0, 3, 6, 9, 12], m.l, w - m.r, v => '₹' + v);
   const cols = ['var(--c-neutral)', 'var(--c-wind)', 'var(--c-neutral)', 'var(--c-neutral)', 'var(--c-orange)', 'var(--c-orange)', 'var(--color-danger)'];
   let acc = 0;
-  MERIT.forEach(([n, gw, c], i) => { const r = el('rect', {x: x(acc) + 1, y: y(c), width: Math.max(1, x(acc + gw) - x(acc) - 2), height: y(0) - y(c), rx: 3, style: `fill:${cols[i]};fill-opacity:.85`}, svg); hoverable(r, `<div class="tt">${n}</div>${trow('Capacity', gw + ' GW')}${trow('Marginal cost', '₹' + c.toFixed(1) + '/kWh')}${trow('Cumulative', (acc + gw) + ' GW')}`); if (gw >= 30 || (w > 700 && gw >= 14)) txt(svg, x(acc + gw / 2), y(c) - 5, n, {'text-anchor': 'middle', style: 'font-size:10px'}); acc += gw; });
-  [0, 50, 100, 150, 200, 250].forEach(g => { if (g <= tot) txt(svg, x(g), h - 8, g + ' GW', {'text-anchor': 'middle'}); });
+  MERIT.forEach(([n, gw, c], i) => { const r = el('rect', {x: x(acc) + 1, y: y(c), width: Math.max(1, x(acc + gw) - x(acc) - 2), height: y(0) - y(c), rx: 3, style: `fill:${cols[i]};fill-opacity:.85`}, svg); hoverable(r, `<div class="tt">${n}</div>${trow('Capacity', gw + ' GW')}${trow('Marginal cost', '₹' + c.toFixed(1) + '/kWh')}${trow('Cumulative', (acc + gw) + ' GW')}`); if (gw >= 30 || (w > 700 && gw >= 14)){ const end = n === 'Imported coal', room = x(n === 'Pithead coal' ? 120 : acc + gw) - x(acc), name = n.length * 5.3 < room || end ? n : n.replace('Pithead coal', 'Pithead').replace('Coal, long haul', 'Long haul'); txt(svg, end ? x(240) - 5 : x(acc) + 3, y(c) - 5, name, {'text-anchor': end ? 'end' : 'start', style: 'font-size:10px'}); } acc += gw; });
+  (w < 300 ? [0, 100, 200] : [0, 50, 100, 150, 200, 250]).forEach(g => { if (g <= tot) txt(svg, x(g), h - 8, g + ' GW', {'text-anchor': 'middle'}); });
   const need = (gw, label, col) => { let a2 = 0, cost = 0; for (const [n, g, c] of MERIT){ if (gw <= a2 + g){ cost = c; break; } a2 += g; cost = c; } el('line', {x1: x(gw), x2: x(gw), y1: m.t - 4, y2: h - m.b, style: `stroke:${col};stroke-width:1.5;stroke-dasharray:4 3`}, svg); const right = gw > tot * 0.6; txt(svg, w < 520 ? w - m.r : x(gw) + (right ? -5 : 5), w < 520 ? (right ? m.t - 6 : m.t - 18) : m.t - 8, `${label}: ${gw} GW → ₹${cost.toFixed(1)}`, {'text-anchor': w < 520 || right ? 'end' : 'start', class: 't-strong', style: 'font-size:10px'}); };
   need(120, w < 520 ? 'Noon' : 'Noon need after solar', 'var(--color-accent)'); need(240, w < 520 ? '8 pm' : '8 pm need', 'var(--color-danger)');
 }
@@ -1959,8 +1962,9 @@ const GANTT = [
 ];
 function drawGantt(){
   const box = $('#gantt'); const narrow = box.clientWidth < 600;
-  box.style.height = narrow ? (GANTT.length * 40 + 56) + 'px' : '420px';
-  const {svg, w, h} = makeSvg(box);
+  const height = narrow ? GANTT.length * 40 + 56 : 420;
+  box.style.height = height + 'px';
+  const {svg, w, h} = makeSvg(box, height);
   const m = narrow ? {l: 4, r: 8, t: 26, b: 26} : {l: 190, r: 14, t: 24, b: 26};
   const x = lin(0, 30, m.l, w - m.r); const rowH = (h - m.t - m.b) / GANTT.length;
   const g = el('g', {class: 'grid'}, svg);
@@ -1969,7 +1973,7 @@ function drawGantt(){
     const yy = m.t + i * rowH;
     const bh = narrow ? 10 : Math.min(16, rowH - 8);
     const by = narrow ? yy + rowH - bh - 7 : yy + (rowH - bh) / 2;
-    if (narrow){ const lx = x(s) + 2 < w - 150 ? x(s) : Math.max(m.l, x(e) - 2); txt(svg, lx, by - 5, name, {'text-anchor': x(s) + 2 < w - 150 ? 'start' : 'end', class: 't-strong'}); }
+    if (narrow){ const fits = x(s) + name.length * 6.2 < x(24) - 6; txt(svg, fits ? x(s) : x(Math.min(e, 23.5)), by - 5, name, {'text-anchor': fits ? 'start' : 'end', class: 't-strong'}); }
     else txt(svg, m.l - 10, yy + rowH / 2 + 4, name, {'text-anchor': 'end', class: 't-strong'});
     const r = el('rect', {x: x(s), y: by, width: Math.max(4, x(e) - x(s)), height: bh, rx: Math.min(4, bh / 2), style: `fill:${col}`}, svg);
     hoverable(r, `<div class="tt">${name}</div>${trow('Window', `month ${s} → ${e}`)}`);
@@ -2450,18 +2454,22 @@ function drawTornado(){
     ['Solar resource ±5%', () => solveWith(null, {solarScale: 0.95}), () => solveWith(null, {solarScale: 1.05})],
     ['Penalty multiple ±50%', () => solveWith({penMult: FIN.penMult * 0.5}), () => solveWith({penMult: FIN.penMult * 1.5})],
   ].map(([l, a, b]) => { const lo = a(), hi = b(); return {l, lo, hi, span: Math.abs(hi - base) + Math.abs(lo - base)}; }).sort((p, q) => q.span - p.span);
-  const box = $('#tornado'); const {svg, w, h} = makeSvg(box);
-  const narrow = w < 520;
-  const m = {l: narrow ? 112 : 170, r: 46, t: 22, b: 22};
-  const ext = Math.max(0.05, ...vars.map(v => Math.max(Math.abs(v.lo - base), Math.abs(v.hi - base)))) * 1.1;
+  const box = $('#tornado'); const narrow = box.clientWidth < 520;
+  const height = narrow ? vars.length * 40 + 48 : 330;
+  box.style.height = height + 'px';
+  const {svg, w, h} = makeSvg(box, height);
+  // On a phone each name sits above its bar, so the bars get the full width.
+  const m = narrow ? {l: 4, r: 4, t: 26, b: 22} : {l: 170, r: 46, t: 22, b: 22};
+  const ext = Math.max(0.05, ...vars.map(v => Math.max(Math.abs(v.lo - base), Math.abs(v.hi - base)))) * (narrow ? 1.35 : 1.15);
   const x = lin(base - ext, base + ext, m.l, w - m.r);
-  const rowH = (h - m.t - m.b) / vars.length, bh = Math.min(18, rowH - 8);
+  const rowH = (h - m.t - m.b) / vars.length, bh = narrow ? 14 : Math.min(18, rowH - 8);
   const tk = niceTicks(base - ext, base + ext, narrow ? 4 : 6);
   const g = el('g', {class: 'grid'}, svg); tk.forEach(t => { el('line', {x1: x(t), x2: x(t), y1: m.t, y2: h - m.b}, g); txt(svg, x(t), h - 6, '₹' + t.toFixed(2), {'text-anchor': 'middle'}); });
   vars.forEach((v, i) => {
-    const yy = m.t + i * rowH + (rowH - bh) / 2;
-    txt(svg, m.l - 8, yy + bh / 2 + 4, v.l, {'text-anchor': 'end', class: 't-strong', style: narrow ? 'font-size:10px' : ''});
+    const yy = m.t + i * rowH + (narrow ? rowH - bh - 4 : (rowH - bh) / 2);
+    txt(svg, narrow ? 0 : m.l - 8, narrow ? yy - 6 : yy + bh / 2 + 4, v.l, {'text-anchor': narrow ? 'start' : 'end', class: 't-strong'});
     [v.lo, v.hi].forEach(val => { const d = val - base; if (Math.abs(d) < 1e-4) return; const col = d > 0 ? 'var(--c-orange)' : 'var(--c-wind)'; const x0 = Math.min(x(base), x(val)), x1 = Math.max(x(base), x(val)); el('rect', {x: x0, y: yy, width: Math.max(1, x1 - x0), height: bh, rx: 3, style: `fill:${col}`}, svg); txt(svg, d > 0 ? x1 + 4 : x0 - 4, yy + bh / 2 + 4, (d > 0 ? '+' : '−') + Math.abs(d).toFixed(2), {'text-anchor': d > 0 ? 'start' : 'end', style: 'font-size:10px'}); });
+    if (v.span < 2e-4) txt(svg, x(base) + 6, yy + bh / 2 + 4, 'No change', {style: 'font-size:10px'});
     const hit = el('rect', {x: 0, y: m.t + i * rowH, width: w, height: rowH, style: 'fill:transparent'}, svg);
     hoverable(hit, `<div class="tt">${v.l}</div>${trow('Low case', '₹' + v.lo.toFixed(2))}${trow('Base', '₹' + base.toFixed(2))}${trow('High case', '₹' + v.hi.toFixed(2))}`);
   });
@@ -2523,7 +2531,7 @@ function drawIrrCurve(){
   const good = pts.filter(p => isFinite(p[1]) && p[1] <= 0.35 && p[1] >= lo);
   el('path', {d: good.map((p, i) => (i ? 'L' : 'M') + x(p[0]) + ',' + y(p[1])).join(''), style: 'fill:none;stroke:var(--color-accent);stroke-width:2;stroke-linejoin:round'}, svg);
   const cur = FR.run(WON).eqIRR;
-  if (isFinite(cur)){ el('circle', {cx: x(WON), cy: y(Math.min(0.35, cur)), r: 5, style: 'fill:var(--color-accent);stroke:var(--color-surface);stroke-width:2'}, svg); txt(svg, x(WON) + (WON > 6 ? -8 : 8), y(Math.min(0.35, cur)) + (cur > FIN.eqIRR ? -8 : 16), `₹${WON.toFixed(2)} → ${pct(cur, 1)}`, {'text-anchor': WON > 6 ? 'end' : 'start', class: 't-strong'}); }
+  if (isFinite(cur)){ el('circle', {cx: x(WON), cy: y(Math.min(0.35, cur)), r: 5, style: 'fill:var(--color-accent);stroke:var(--color-surface);stroke-width:2'}, svg); txt(svg, x(WON) + (WON > 6 ? -8 : 8), y(Math.min(0.35, cur)) + (WON > 6 ? -10 : 18), `₹${WON.toFixed(2)} → ${pct(cur, 1)}`, {'text-anchor': WON > 6 ? 'end' : 'start', class: 't-strong'}); }
   const cross = el('line', {y1: m.t, y2: h - m.b, style: 'stroke:var(--color-text-faint);opacity:0'}, svg);
   const hit = el('rect', {x: m.l, y: m.t, width: w - m.l - m.r, height: h - m.t - m.b, style: 'fill:transparent;cursor:pointer'}, svg);
   const tAt = e => { const r = svg.getBoundingClientRect(); return Math.round((T0 + (e.clientX - r.left - m.l) / (w - m.l - m.r) * (T1 - T0)) * 20) / 20; };
@@ -2537,7 +2545,7 @@ function drawRevSplit(M){
   const data = [['Equity holders', sum('eq')], ['Loan repayment', sum('princ')], ['Interest to lenders', sum('interest')], ['O&M and insurance', sum('opex')], ['Income tax', sum('tax')], ['Battery augmentation', sum('aug')]];
   $('#revSplitCaption').textContent = `₹${fmt(net)} crore of net revenue over 25 years at ₹${WON.toFixed(2)}/kWh, split by who receives it.`;
   const box = $('#revSplit'); const {svg, w, h} = makeSvg(box);
-  const narrow = w < 460, lw = narrow ? 118 : 150, m = {l: lw, r: 86, t: 6, b: 6};
+  const narrow = w < 460, lw = narrow ? 128 : 150, m = {l: lw, r: 86, t: 6, b: 6};
   const rowH = (h - m.t - m.b) / data.length, bh = Math.min(18, rowH - 10);
   const mx = Math.max(...data.map(d => d[1]));
   const x = lin(0, mx, m.l, w - m.r);

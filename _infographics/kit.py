@@ -214,7 +214,8 @@ class Kit:
         m = float(top or max(total(q) for q in items)) or 1
 
         def draw(W, H, small):
-            L, R, T, B = 10, 10, 30, 46
+            # No blank strip under the labels: room for a second line only when a label has one
+            L, R, T, B = 10, 10, 30, 31 + 15 * max(str(q[0]).count('|') for q in items)
             step = (W - L - R) / len(items)
             bw = min(64, step * .62)
             o = '<path class="ig-base" d="M%s %sH%s"/>' % (L, H - B, W - R)
@@ -249,7 +250,7 @@ class Kit:
         y0, y1 = y or (min(0, min(ys)), max(ys) * 1.08)
 
         def draw(W, H, small):
-            L, R, T, B = (42 if small else 52), (12 if small else 18), (26 if yname else 16), (44 if xname else 28)
+            L, R, T, B = max(42 if small else 52, 14 + 7.4 * max(len(plain(t)) for v, t in yt)), (12 if small else 18), (26 if yname else 16), (44 if xname else 28)
             X = lambda v: L + (v - x0) / float(x1 - x0) * (W - L - R)
             Y = lambda v: H - B - (v - y0) / float(y1 - y0) * (H - T - B)
             o = ''

@@ -551,11 +551,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function validateForm(formElements, e) {
         let isValid = true;
+        let firstWrong = null;
 
         formElements.forEach(({ element, validate, errorMessage }) => {
             if (element) {
                 if (!validate(element.value)) {
                     isValid = false;
+                    firstWrong = firstWrong || element;
                     showError(element, errorMessage);
                 } else {
                     clearError(element);
@@ -565,6 +567,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!isValid && e) {
             e.preventDefault();
+            firstWrong.focus();
         }
 
         return isValid;
@@ -607,14 +610,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!error) {
             error = document.createElement('span');
             error.className = 'error-message';
-            error.style.color = '#F44336';
+            error.style.color = 'var(--h-error, #C62828)';
             error.style.fontSize = '0.875rem';
             error.style.marginTop = '0.25rem';
             formGroup.appendChild(error);
         }
 
         error.textContent = message;
-        input.style.borderColor = '#F44336';
+        input.style.borderColor = 'var(--h-error, #C62828)';
     }
 
     function clearError(input) {
@@ -769,7 +772,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         status.textContent = message;
-        status.style.color = type === 'error' ? '#F44336' : '#10B981';
+        status.style.color = type === 'error' ? 'var(--h-error, #C62828)' : 'var(--ig-green-ink, #1F6B49)';
     }
 
     // ──────────────────────────────────────────────────────────

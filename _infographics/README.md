@@ -61,3 +61,7 @@ The panels are the subject: keep buildings pale and plain, and the array large, 
 4. Keep legal caveats, sources, forms, ids, `data-` attributes and links. Fold long text with `k.more`; do not delete facts.
 5. One axis per chart, short labels (they must fit a phone), plain words, sentence case.
 6. Vary the forms. A page with five bar charts is as dull as a page of paragraphs.
+7. The title says the point, not the topic: "35% fewer units from the grid", not "Grid units". Explain every colour, axis and short form, and put the number inside or beside the part it belongs to.
+8. On a phone every form has one look on every page (in `visual.css`, the `body[class] .ig-…` rules inside `@container (max-width: 560px)`): flows, sums, comparisons and trees stack into one column. Change it there, never for one kind of page.
+9. Times are in am and pm, and a range such as `₹25,200 to ₹45,600` must not break inside a number.
+10. Figures on the pages have been tuned by hand since they were first written. Edit the page; do not write over a figure with a fresh one from the kit.
